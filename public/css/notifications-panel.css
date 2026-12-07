@@ -1,0 +1,59 @@
+#pane-notif .np{display:grid;gap:14px}
+#pane-notif .np-compose{padding:18px}
+#pane-notif .np-compose .ap-ch{margin-bottom:15px}
+#pane-notif .np-fld{margin-bottom:13px}
+#pane-notif .np-lbl{display:block;margin:0 0 7px 2px;color:var(--mut);font:800 11px var(--fb);letter-spacing:.07em;text-transform:uppercase}
+#pane-notif .np-in{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:600 13.5px/1.45 var(--fb);outline:none;box-shadow:inset 0 2px 5px #0000003d;transition:border-color .2s,box-shadow .2s}
+#pane-notif .np-in:focus{border-color:var(--gold);box-shadow:inset 0 2px 5px #0000003d,0 0 0 3px rgb(var(--gold-rgb,244 180 62)/.14)}
+#pane-notif textarea.np-in{min-height:96px;resize:vertical}
+#pane-notif select.np-in{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+#pane-notif .np-two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#pane-notif .np-sw{display:flex;align-items:center;gap:11px;margin:2px 0 15px;cursor:pointer}
+#pane-notif .np-sw input{position:absolute;opacity:0;width:0;height:0}
+#pane-notif .np-sw i{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:var(--line);border:1px solid var(--line);transition:background .2s,border-color .2s}
+#pane-notif .np-sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .2s}
+#pane-notif .np-sw input:checked+i{background:linear-gradient(135deg,var(--gold2,var(--gold)),var(--gold));border-color:transparent}
+#pane-notif .np-sw input:checked+i:after{transform:translateX(18px)}
+#pane-notif .np-sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+#pane-notif .np-sw b{display:block;font:700 12.5px var(--fb)}
+#pane-notif .np-sw small{display:block;margin-top:1px;color:var(--mut);font-size:11px}
+#pane-notif .np-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#pane-notif .np-actions .a-go{width:auto;min-width:190px;flex:1;height:48px;font-size:13.5px}
+#pane-notif .np-view{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--s2);color:var(--text);font:800 12.5px var(--fb);text-decoration:none;box-shadow:var(--e1)}
+#pane-notif .np-view:hover{border-color:var(--gold)}
+#pane-notif .np-view svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pane-notif .np-preview{margin-top:9px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+#pane-notif .np-preview[hidden]{display:none}
+#pane-notif .np-preview img{display:block;width:100%;max-height:220px;object-fit:cover}
+#pane-notif .np-thumb{display:block;width:100%;max-height:160px;object-fit:cover;border:1px solid var(--line);border-radius:11px;margin-top:9px}
+#pane-notif .np-list{display:grid;gap:9px}
+#pane-notif .np-item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;padding:13px;border:1px solid var(--line);border-radius:17px;background:var(--bg);box-shadow:var(--e1);transition:border-color .2s,opacity .2s}
+#pane-notif .np-item[data-off=true]{opacity:.6}
+#pane-notif .np-item[data-priority=urgent]{border-color:rgb(255 77 94/.34)}
+#pane-notif .np-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;border:1px solid rgb(var(--gold-rgb,244 180 62)/.25);background:rgb(var(--gold-rgb,244 180 62)/.08);color:var(--gold)}
+#pane-notif .np-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pane-notif .np-copy{min-width:0}
+#pane-notif .np-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;margin-bottom:3px;color:var(--mut);font:700 9px var(--fb);letter-spacing:.06em;text-transform:uppercase}
+#pane-notif .np-meta b{padding:3px 6px;border-radius:5px;background:rgb(var(--gold-rgb,244 180 62)/.1);border:1px solid rgb(var(--gold-rgb,244 180 62)/.2);color:var(--gold);font-size:9px}
+#pane-notif .np-state{color:var(--mut)}
+#pane-notif .np-state.live{color:var(--ok,#3ddc97)}
+#pane-notif .np-state.off{color:var(--bad,#ff4d5e)}
+#pane-notif .np-time{font-weight:600;letter-spacing:0;text-transform:none}
+#pane-notif .np-title{margin:0;color:var(--text);font:800 13.5px/1.35 var(--fd);overflow-wrap:anywhere}
+#pane-notif .np-msg{margin:4px 0 0;color:var(--mut);font-size:11.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#pane-notif .np-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:9px}
+#pane-notif .np-mini{height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font:800 10.5px var(--fb);cursor:pointer}
+#pane-notif .np-mini:hover{border-color:var(--gold);color:var(--text)}
+#pane-notif .np-mini.red:hover{border-color:var(--bad,#ff4d5e);color:var(--bad,#ff4d5e)}
+#pane-notif .np-mini svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:4px}
+#pane-notif .np-empty{padding:30px 16px;border:1px dashed var(--line);border-radius:17px;text-align:center;color:var(--mut);font-size:12px}
+#pane-notif .np-empty b{display:block;margin-bottom:3px;color:var(--text);font:800 14px var(--fd)}
+#pane-notif .np-skel{height:82px;border-radius:17px;border:1px solid var(--line);background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+#pane-notif .np-count{flex:none;min-width:24px;height:24px;display:grid;place-items:center;padding:0 7px;border-radius:8px;border:1px solid var(--line);background:var(--s2);color:var(--mut);font:800 10.5px var(--fb)}
+#pane-notif .np-count:empty{display:none}
+:root[data-theme=light] #pane-notif .np-in{box-shadow:inset 0 2px 4px #0f172a17}
+@media(max-width:520px){
+  #pane-notif .np-two{grid-template-columns:1fr}
+  #pane-notif .np-actions .a-go{min-width:0;width:100%}
+  #pane-notif .np-view{width:100%}
+}

@@ -1,0 +1,10 @@
+/* XcreenFlix — Início um pouco mais compacto (versão moderada): card de destaque mais baixo,
+   ícones levemente menores, espaçamentos preservados. Carregado só no index.html. */
+
+/* card de destaque: ~20% mais baixo que o original, com respiro embaixo para os pontinhos */
+html body #inicio.hero{height:clamp(440px,62svh,560px);min-height:0}
+html body #inicio .hero-in{bottom:48px;padding:0 22px}
+html body #inicio .hero-logo{margin:0 0 12px}
+html body #inicio .hero-logo img{max-height:64px}
+html body #inicio .hero-title{font-size:clamp(27px,8vw,38px);line-height:1.05}
+html body #inicio .hero-cta .btn-primary{width:min(100%,340px);padding:14px 14px;font-size:16px;border-radius:12px}

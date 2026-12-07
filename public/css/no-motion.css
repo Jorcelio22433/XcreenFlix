@@ -1,0 +1,19 @@
+/* XcreenFlix — sem animações. Só o SHIMMER (esqueleto de carregamento) se move; todo o resto fica parado.
+   Técnica: toda animação/transição termina em ~0 ms, então o estado final aparece na hora (nada fica escondido). */
+*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+
+/* ---- SHIMMER: continua animado ---- */
+.a-sk,.ap-stat.ld b,.ap-row.sk,.ap-sk,.ab i,.ab-bar i,
+.pf-sh,.pf-f .shim,.pf-t .shim,
+.fav-skel i,.fav-skel b,.fav-skel s,.me-card[data-ld] #uName,.me-card[data-ld] #uMail,
+.poster,.ep-still,.eplist-thumb,.dt-poster,.cast-photo,.top10-item img,.hero-thumb,
+.grid:empty:before,.eplist:empty:before,.carousel:empty:before,
+.sk-b,.ep-thumb,.ep-sk:after,.cast-sk:after,
+.ex-spot .pz,.ex-spot.sk,.xp,.xc.sk .xt,.xc.sk .sk2,
+.sk-l,.sk-c,.xfs-sk .xfs-poster,.xfs-sk i,.vr span.ld{animation-duration:1.4s!important;animation-iteration-count:infinite!important}
+
+/* ---- indicadores de carregamento que não são shimmer: viram shimmer (ou somem) ---- */
+@keyframes nmSh{to{background-position:-200% 0}}
+.cast-loading:before,.src-state .spin,.xfw-spin,.spinner,.player .spin,.ui .spin,#v ~ .spin{width:34px!important;height:34px!important;border:0!important;border-radius:12px!important;background:linear-gradient(100deg,#8080802e 30%,#80808080 50%,#8080802e 70%) 0 0/200% 100%!important;animation:nmSh 1.3s linear infinite!important}
+.ex-apply .sp,.gbtn.busy:before,.lg .ring,
+.hero-prog,.sk:before,.ex-prog:after,.xfs-bar:after,.ab:before,.ap-bar:after,.ep-sk-bar{display:none!important}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>try{var __t=localStorage.getItem("xf-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="/js/fit.js"></script><script src="/js/perf.js"></script><script src="/js/lock.js"></script><meta name="theme-color" content="#000000">
+<title>Notificações — XcreenFlix</title>
+<meta name="description" content="Acompanhe novidades, atualizações, conteúdos e avisos importantes do XcreenFlix.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="XcreenFlix"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Notificações — XcreenFlix"><meta property="og:description" content="Acompanhe novidades, atualizações, conteúdos e avisos importantes do XcreenFlix."><meta property="og:image" content="https://xcreenflix.vercel.app/assets/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Notificações — XcreenFlix"><meta name="twitter:description" content="Acompanhe novidades, atualizações, conteúdos e avisos importantes do XcreenFlix."><meta name="twitter:image" content="https://xcreenflix.vercel.app/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/notifications.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/js/nav.js"></script>
+<link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/polish.css"><link rel="stylesheet" href="/css/motion.css"><link rel="stylesheet" href="/css/icons-compact.css">
+</head>
+<body data-no-bell>
+<header class="top nt-top">
+  <a class="back" id="ntBack" href="/index.html?app=1&amp;nosplash=1" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <h1 class="ttl">Notificações</h1>
+  <span class="sp"></span>
+  <button class="nt-readall" id="ntReadAll" type="button" hidden>Marcar todas</button>
+</header>
+
+<main class="nt-page">
+  <section class="nt-hero" id="ntHero" data-state="loading" aria-labelledby="ntHeadline">
+    <span class="nt-orb" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+      <i id="ntHeroDot"></i>
+    </span>
+    <div class="nt-hero-copy">
+      <h2 id="ntHeadline">Carregando…</h2>
+      <p id="ntSub">Buscando as novidades do XcreenFlix</p>
+    </div>
+    <div class="nt-hero-stat" aria-live="polite"><b id="ntUnread">0</b></div>
+  </section>
+
+  <section class="nt-push" id="ntPush" hidden aria-live="polite">
+    <span class="nt-push-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span>
+    <span class="nt-push-copy"><strong id="ntPushTitle">Ativar notificações?</strong><span id="ntPushText">Recebe avisos de novos conteúdos mesmo com o site fechado.</span></span>
+    <button class="nt-push-btn" id="ntPushBtn" type="button">Ativar</button>
+  </section>
+
+  <div class="nt-toolbar">
+    <div class="nt-filters" id="ntFilters" role="group" aria-label="Filtrar notificações">
+      <button type="button" class="nt-filter on" data-filter="all">Todas <b data-count="all">0</b></button>
+      <button type="button" class="nt-filter" data-filter="unread">Não lidas <b data-count="unread">0</b></button>
+      <button type="button" class="nt-filter" data-filter="announcement">Avisos <b data-count="announcement">0</b></button>
+      <button type="button" class="nt-filter" data-filter="update">Atualizações <b data-count="update">0</b></button>
+      <button type="button" class="nt-filter" data-filter="content">Conteúdos <b data-count="content">0</b></button>
+      <button type="button" class="nt-filter" data-filter="security">Segurança <b data-count="security">0</b></button>
+    </div>
+  </div>
+
+  <section class="nt-list" id="ntList" aria-live="polite" aria-busy="true">
+    <div class="nt-skel"><i></i><span><b></b><s></s><em></em></span></div>
+    <div class="nt-skel"><i></i><span><b></b><s></s><em></em></span></div>
+    <div class="nt-skel"><i></i><span><b></b><s></s><em></em></span></div>
+  </section>
+
+  <p class="nt-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Seus avisos ficam guardados neste aparelho. As notificações lidas continuam disponíveis no histórico.</span></p>
+</main>
+
+<nav class="bottom" aria-label="Navegação principal">
+  <a href="/index.html"><span class="ico"><svg class="ni ni-home" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V19a1.5 1.5 0 0 0 1.5 1.5h3V15h4v5.5h3a1.5 1.5 0 0 0 1.5-1.5V9.6"/></svg></span>Início</a><a href="/jogos/"><span class="ico"><svg class="ni ni-trophy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6"/></svg></span>Jogos</a><a href="/generos.html"><span class="ico"><svg class="ni ni-tag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg></span>Gêneros</a><a href="/shots.html"><span class="ico"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg></span>Shots</a><a href="/favoritos.html"><span class="ico"><svg class="ni ni-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>Favoritos</a><a class="active" href="/conta.html"><span class="ico"><svg class="ni ni-user" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.4a6.5 6.5 0 0 1 11.6 0"/></svg></span>Conta</a>
+</nav>
+
+<script>
+(function(){
+  var a=document.getElementById('ntBack');if(!a)return;
+  a.addEventListener('click',function(e){
+    if(history.length<2)return;
+    var ref=null;try{ref=new URL(document.referrer)}catch(err){}
+    if(!ref||ref.origin!==location.origin)return;
+    if(/^\/(?:splash|open|app-login|manutencao|player)(?:[./]|$)/.test(ref.pathname))return;
+    e.preventDefault();history.back();
+  });
+})();
+</script>
+<script src="/js/web-push.js" defer></script>
+<script type="module" src="/js/notifications.js"></script>
+</body>
+</html>

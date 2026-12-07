@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>try{var __t=localStorage.getItem("xf-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="/js/fit.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Admin — XcreenFlix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/maintenance-panel.css">
+<link rel="stylesheet" href="/css/popup.css">
+<link rel="stylesheet" href="/css/popup-panel.css">
+<link rel="stylesheet" href="/css/notifications-panel.css">
+<script src="/js/nav.js"></script>
+<style>
+:root{--ok:#3ddc97;--bad:#ff4d5e}
+/* barras (topo e menu inferior): no tema claro usam o mesmo branco translúcido do app, em vez do preto de fallback */
+:root[data-theme=light]{--nav:#ffffffe6}
+:root[data-theme=light] .ap-nav{box-shadow:0 -1px 0 var(--line),0 -10px 26px -18px #0f172a59}
+:root[data-theme=light] .a-top,:root[data-theme=light] .ap-bar{box-shadow:0 1px 0 var(--line),0 12px 28px -18px #0f172a59}
+/* Painel de chaves — mesmo tema do app: cores do tema, elevação (--e1/--e2/--e3) e animações */
+@keyframes aIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes aPop{35%{transform:scale(.92)}70%{transform:scale(1.05)}}
+@keyframes aShine{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(380%) skewX(-18deg)}}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aToast{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+body{padding-bottom:0}
+body:before{display:block}
+:root[data-theme=light] body:before{background:radial-gradient(70% 42% at 88% -6%,#fff,transparent 70%),radial-gradient(60% 40% at 0 102%,#dfe3ec,transparent 72%)}
+.a-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:62px;padding:0 max(16px,calc((100vw - 640px)/2));background:var(--nav,#000000d9);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+.a-top .brand{font-size:20px}
+.a-chip{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e1);color:var(--mut);font:700 12px var(--fb);transition:border-color .2s,color .2s,transform .15s}
+.a-chip:hover{border-color:var(--gold);color:var(--text)}.a-chip:active{transform:scale(.94)}
+.a-chip svg{width:15px;height:15px}
+.a-wrap{max-width:640px;margin:0 auto;padding:22px 16px calc(60px + env(safe-area-inset-bottom,0px))}
+.a-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.a-head>div{flex:1;min-width:0}
+.a-head h1{margin:0;font:800 28px/1.1 var(--fd);letter-spacing:-.02em}
+.a-head p{margin:7px 0 0;color:var(--mut);font-size:14px}
+.a-ibtn{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e1);color:var(--text);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .2s,box-shadow .2s}
+.a-ibtn svg{width:19px;height:19px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.a-ibtn:hover{border-color:var(--gold);box-shadow:var(--e2)}.a-ibtn:active{transform:scale(.86)}
+.a-ibtn.spin svg{animation:aSpin .8s linear infinite}
+/* cartão do formulário */
+.a-card{position:relative;overflow:hidden;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e2);animation:aIn .5s cubic-bezier(.2,.9,.25,1) both}
+.a-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 100% 0,rgb(var(--gold-rgb,244 180 62)/.10),transparent 60%)}
+.a-card>*{position:relative}
+.a-lbl{display:block;margin:0 0 9px 2px;color:var(--mut);font:800 11.5px var(--fb);letter-spacing:.08em;text-transform:uppercase}
+.a-field{display:flex;align-items:center;gap:11px;height:58px;padding:0 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg);box-shadow:inset 0 2px 6px #00000055;color:var(--mut);transition:border-color .2s,box-shadow .2s,color .2s}
+:root[data-theme=light] .a-field{box-shadow:inset 0 2px 5px #0f172a1a}
+.a-field:focus-within{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 2px 6px #00000055,0 0 0 3px rgb(var(--gold-rgb,244 180 62)/.17)}
+.a-field svg{flex:none;width:21px;height:21px}
+.a-field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text);font:700 16px var(--fb)}
+.a-field input::placeholder{color:var(--mut);font-weight:500}
+.a-gap{height:20px}
+/* validade (segmentado) */
+.a-seg{--idx:3;position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:999px;background:var(--s2);border:1px solid var(--line);box-shadow:inset 0 2px 6px #0006}
+:root[data-theme=light] .a-seg{box-shadow:inset 0 2px 5px #0f172a1f}
+.a-seg:before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold-d,var(--gold)));box-shadow:0 1px 0 #fff9 inset,0 6px 14px -4px rgb(var(--gold-rgb,244 180 62)/.6),0 2px 3px #0006;transform:translateX(calc(var(--idx)*100%));transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
+.a-seg button{position:relative;z-index:1;height:42px;padding:0;border:0;border-radius:999px;background:none;color:var(--mut);font:800 13px var(--fb);white-space:nowrap;cursor:pointer;transition:color .25s}
+.a-seg button.on{color:#1a1206}
+.a-hint{display:flex;align-items:flex-start;gap:9px;margin:18px 2px 20px;color:var(--mut);font:600 12.5px/1.45 var(--fb)}
+.a-hint svg{flex:none;width:17px;height:17px;margin-top:1px;color:var(--gold)}
+/* botões */
+.a-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:56px;border:1px solid var(--gold2);border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold-d,var(--gold)));color:#1a1206;font:800 15px var(--fb);letter-spacing:.01em;cursor:pointer;box-shadow:0 1px 0 #fff9 inset,0 -2px 0 #0000001f inset,0 12px 24px -8px rgb(var(--gold-rgb,244 180 62)/.7),0 2px 4px #0006;transition:transform .15s,box-shadow .2s,opacity .2s}
+.a-go svg{width:19px;height:19px}
+.a-go:after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:translateX(-140%) skewX(-18deg);animation:aShine 3.4s ease-in-out infinite;pointer-events:none}
+.a-go:active{transform:scale(.97)}.a-go:disabled{opacity:.6}
+.a-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--s2);box-shadow:var(--e1);color:var(--text);font:800 13px var(--fb);cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s}
+.a-btn svg{width:16px;height:16px;flex:none}
+.a-btn:hover{border-color:var(--gold)}.a-btn:active{transform:scale(.95)}
+.a-btn.gold{border-color:var(--gold2);background:linear-gradient(180deg,var(--gold2),var(--gold) 58%,var(--gold-d,var(--gold)));color:#1a1206;box-shadow:0 1px 0 #fff9 inset,0 8px 18px -6px rgb(var(--gold-rgb,244 180 62)/.6),0 2px 4px #0006}
+.a-btn.red{color:var(--bad);border-color:rgb(255 77 94/.35)}.a-btn.red:hover{border-color:var(--bad)}
+.a-btn.sq{width:42px;padding:0}
+.a-btn[disabled]{opacity:.5}
+/* resultado */
+.a-res{margin-top:18px;padding:20px;border-radius:24px;border:1px solid rgb(var(--gold-rgb,244 180 62)/.4);background:var(--s1);box-shadow:var(--e3);animation:aIn .5s cubic-bezier(.2,.9,.25,1) both}
+.a-res[hidden]{display:none}
+.a-ok{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.a-ok .ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgb(61 220 151/.14);color:var(--ok);box-shadow:var(--e1);animation:aPop .5s}
+.a-ok .ic svg{width:22px;height:22px}
+.a-ok h2{margin:0;font:800 18px var(--fd)}
+.a-ok p{margin:2px 0 0;color:var(--mut);font:600 12.5px var(--fb);overflow-wrap:anywhere}
+.a-code{width:100%;min-height:104px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg);box-shadow:inset 0 2px 6px #00000055;color:var(--gold2);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;outline:0}
+.a-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.a-row .a-btn.gold{flex:1}
+.a-use{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.a-use h3{margin:0 0 4px;font:800 14px var(--fd)}
+.a-use p{margin:10px 0 0;color:var(--mut);font:600 12px/1.5 var(--fb)}
+.a-ex{display:flex;align-items:center;gap:8px;margin-top:10px}
+.a-ex code{flex:1;min-width:0;overflow-wrap:anywhere;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--gold2);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+/* registos */
+.a-sec{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.a-sec>div{flex:1;min-width:0}
+.a-sec h2{margin:0;font:800 22px var(--fd);letter-spacing:-.01em}
+.a-sec p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.a-list{display:grid;gap:12px}
+.a-item{position:relative;overflow:hidden;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e2);transition:transform .25s cubic-bezier(.2,.9,.25,1),box-shadow .25s,border-color .25s;animation:aIn .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(min(var(--i,0),8)*50ms)}
+@media(hover:hover){.a-item:hover{transform:translateY(-3px);box-shadow:var(--e3);border-color:rgb(var(--gold-rgb,244 180 62)/.4)}}
+.a-item.off{opacity:.78}
+.a-it{display:flex;align-items:center;gap:12px}
+.a-fav{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:rgb(var(--gold-rgb,244 180 62)/.12);color:var(--gold);box-shadow:var(--e1)}
+.a-fav svg{width:21px;height:21px}
+.a-it h3{flex:1;min-width:0;margin:0;font:800 16px var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-it small{display:block;margin-top:1px;color:var(--mut);font:600 12px var(--fb)}
+.a-tag{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:800 10.5px/1.4 var(--fb);letter-spacing:.05em;text-transform:uppercase;border:1px solid transparent}
+.a-tag.ok{background:rgb(61 220 151/.13);color:var(--ok);border-color:rgb(61 220 151/.3)}
+.a-tag.warn{background:rgb(var(--gold-rgb,244 180 62)/.13);color:var(--gold);border-color:rgb(var(--gold-rgb,244 180 62)/.3)}
+.a-tag.bad{background:rgb(255 77 94/.14);color:var(--bad);border-color:rgb(255 77 94/.35)}
+.a-url{display:block;margin:12px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:11px ui-monospace,SFMono-Regular,Menlo,monospace}
+.a-item .a-row{margin-top:0}
+.a-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:32px 18px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:20px;background:var(--s1);box-shadow:var(--e1)}
+.a-empty b{color:var(--text);font:800 15px var(--fd)}
+.a-sk{height:118px;border-radius:20px;border:1px solid var(--line);background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+/* login / sem permissão */
+.a-box{max-width:420px;margin:60px auto 0;padding:30px 24px;text-align:center;border-radius:26px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e3);animation:aIn .5s cubic-bezier(.2,.9,.25,1) both}
+.a-box .big{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 16px;border-radius:50%;background:rgb(var(--gold-rgb,244 180 62)/.12);color:var(--gold);box-shadow:var(--e1)}
+.a-box.bad .big{background:rgb(255 77 94/.13);color:var(--bad)}
+.a-box .big svg{width:30px;height:30px}
+.a-box h1{margin:0 0 8px;font:800 24px var(--fd)}
+.a-box p{margin:0 0 20px;color:var(--mut);font-size:14px}
+.a-box .a-go{margin-top:4px}
+.a-msg{min-height:18px;margin:12px 0 0!important;color:var(--bad)!important;font-size:12.5px!important}
+/* aviso */
+.a-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:200;display:flex;align-items:center;gap:9px;max-width:calc(100% - 32px);padding:13px 18px;border-radius:999px;background:var(--s2);border:1px solid var(--line);box-shadow:var(--e3);color:var(--text);font:700 13.5px var(--fb);animation:aToast .3s cubic-bezier(.2,.9,.25,1) both}
+.a-toast[hidden]{display:none}
+.a-toast.err{border-color:rgb(255 77 94/.5);color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* ===== Painel (app) — mesmo tema do site: cores, elevação, animações e shimmer ===== */
+@keyframes apGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes aPulse{50%{opacity:.45}}
+.a-wrap{max-width:760px;padding:0 12px calc(96px + env(safe-area-inset-bottom,0px))}
+.ap-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:58px;margin:0 -12px 12px;padding:0 12px;background:var(--nav,#000000d9);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+.ap-ib{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e1);color:var(--mut);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .2s,color .2s}
+.ap-ib svg{width:17px;height:17px}
+.ap-ib:hover{border-color:var(--gold);color:var(--gold)}.ap-ib:active{transform:scale(.86)}
+.ap-ib.spin svg{animation:aSpin .8s linear infinite}
+.ap-ttl{flex:1;min-width:0}
+.ap-ttl h1{margin:0;font:800 15px/1.2 var(--fd);letter-spacing:-.01em}
+.ap-ttl p{margin:1px 0 0;color:var(--mut);font:600 10.5px var(--fb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-pane{animation:aIn .45s cubic-bezier(.2,.9,.25,1) both}
+.a-pane[hidden]{display:none}
+/* indicadores */
+.ap-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.ap-stats{grid-template-columns:repeat(3,1fr)}}
+.ap-stat{--c:var(--gold-rgb,244 180 62);position:relative;overflow:hidden;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e2);animation:aIn .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0)*55ms);transition:transform .25s cubic-bezier(.2,.9,.25,1),border-color .25s}
+@media(hover:hover){.ap-stat:hover{transform:translateY(-3px);border-color:rgb(var(--c)/.45)}}
+.ap-stat:after{content:"";position:absolute;top:-28px;right:-28px;width:96px;height:96px;border-radius:50%;background:rgb(var(--c)/.17);filter:blur(14px);pointer-events:none}
+.ap-stat>*{position:relative;z-index:1}
+.ap-tile{display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:11px;background:rgb(var(--c)/.14);color:rgb(var(--c));box-shadow:var(--e1)}
+.ap-tile svg{width:17px;height:17px}
+.ap-stat small{display:block;color:var(--mut);font:700 11px var(--fb)}
+.ap-stat b{display:block;margin:5px 0 6px;font:800 26px/1 var(--fd);letter-spacing:-.02em}
+.ap-stat em{display:block;font-style:normal;color:var(--mut);font:600 10px var(--fb)}
+.ap-stat.ld b{width:58px;height:26px;border-radius:8px;color:transparent;background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+.c-b{--c:96 165 250}.c-g{--c:61 220 151}.c-p{--c:192 132 252}.c-o{--c:251 146 60}.c-r{--c:255 77 94}.c-m{--c:148 163 184}.c-y{--c:var(--gold-rgb,244 180 62)}
+/* cartões de seção */
+.ap-card{min-width:0;max-width:100%;margin-top:12px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e2);animation:aIn .5s cubic-bezier(.2,.9,.25,1) both}
+.ap-ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ap-ch>svg{flex:none;width:15px;height:15px;color:var(--gold)}
+.ap-ch h2{flex:1;min-width:0;margin:0;font:800 13px var(--fd)}
+.ap-ch .lnk{padding:4px 2px;border:0;background:none;color:var(--gold);font:800 10.5px var(--fb);cursor:pointer}
+.ap-ch .cap{color:var(--mut);font:700 10px var(--fb)}
+.ap-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.ap-row{--c:var(--gold-rgb,244 180 62);min-width:0;max-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--bg);animation:aIn .4s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(min(var(--i,0),10)*35ms);transition:border-color .25s,transform .25s cubic-bezier(.2,.9,.25,1)}
+@media(hover:hover){.ap-row:hover{border-color:rgb(var(--gold-rgb,244 180 62)/.4);transform:translateX(2px)}}
+.ap-av{flex:none;position:relative;display:grid;place-items:center;width:34px;height:34px;overflow:hidden;border-radius:50%;background:rgb(var(--gold-rgb,244 180 62)/.14);color:var(--gold);font:800 13px var(--fd);box-shadow:var(--e1)}
+.ap-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap-av.sq{border-radius:11px}.ap-av.sq svg{width:17px;height:17px}
+.ap-rt .ap-fav{color:#fb7185;font-weight:700}
+.ap-rt .ap-fav svg{vertical-align:-1px;margin-right:5px}
+.ap-rt .ap-fav.none{color:var(--mut);font-weight:600;opacity:.75}
+.ap-rt{flex:1;min-width:0}
+.ap-rt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 12px var(--fb)}
+.ap-rt small{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font:600 10.5px var(--fb)}
+.ap-badge{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid rgb(var(--c)/.28);background:rgb(var(--c)/.14);color:rgb(var(--c));font:800 9.5px/1.3 var(--fb);letter-spacing:.04em}
+.sealk{flex:none;width:13px;height:13px}
+.ap-live{width:6px;height:6px;border-radius:50%;background:rgb(var(--c));animation:aPulse 1.6s ease-in-out infinite}
+.ap-row.sk{height:53px;border:1px solid var(--line);background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+.ap-empty{padding:22px 12px;text-align:center;color:var(--mut);font:600 12px var(--fb)}
+.ap-empty b{display:block;margin-bottom:3px;color:var(--text);font:800 13px var(--fd)}
+/* gráfico de barras */
+.ap-bars{display:flex;gap:8px;height:132px}
+.ap-b1{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.ap-b1 b{font:800 10px var(--fb)}
+.ap-b1 .t{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.ap-b1 i{display:block;width:100%;max-width:32px;min-height:4px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 6px 14px -6px rgb(var(--gold-rgb,244 180 62)/.7);transform-origin:bottom;animation:apGrow .6s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0)*60ms)}
+.ap-b1 i.z{background:var(--s2);box-shadow:none}
+.ap-b1 span{color:var(--mut);font:700 9.5px var(--fb);text-transform:capitalize}
+.ap-sk{height:132px;border-radius:14px;background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+/* rosca */
+.ap-donut{display:flex;align-items:center;gap:20px}
+.ap-donut svg{flex:none;width:108px;height:108px;transform:rotate(-90deg)}
+.ap-donut circle{fill:none;stroke-width:13;transition:stroke-dasharray .9s cubic-bezier(.2,.9,.25,1)}
+.ap-donut .bg{stroke:var(--s2)}
+.ap-leg{flex:1;min-width:0;display:grid;gap:9px}
+.ap-leg div{display:flex;align-items:center;gap:8px;color:var(--mut);font:600 11.5px var(--fb)}
+.ap-leg i{flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--c))}
+.ap-leg span{flex:1}.ap-leg b{color:var(--text);font:800 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+/* usuários: busca e filtros */
+.ap-find{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.ap-find .a-field{height:46px;border-radius:15px}
+.ap-find .a-field input{font-size:14px}
+.a-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.a-pills::-webkit-scrollbar{display:none}
+.a-pill{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e1);color:var(--mut);font:800 12px var(--fb);cursor:pointer;transition:border-color .2s,color .2s,transform .15s}
+.a-pill:hover{border-color:var(--gold);color:var(--text)}.a-pill:active{transform:scale(.94)}
+.a-pill.on{border-color:var(--gold2);background:linear-gradient(180deg,var(--gold2),var(--gold) 58%,var(--gold-d,var(--gold)));color:#1a1206;box-shadow:0 1px 0 #fff9 inset,0 6px 14px -5px rgb(var(--gold-rgb,244 180 62)/.55)}
+.a-count{margin:0 2px 10px;color:var(--mut);font:700 11.5px var(--fb)}
+.a-more{display:flex;justify-content:center;margin-top:12px}
+/* embeds / mais */
+.a-pane>.a-card:first-child,.a-pane>.ap-card:first-child{margin-top:0}
+#pane-embeds .a-card{padding:0;border:0;background:none;box-shadow:none;border-radius:0;animation:none}#pane-embeds .a-card:before{display:none}
+#pane-embeds .a-res{margin-top:12px}
+.ap-me{display:flex;align-items:center;gap:13px}
+.ap-me .ap-av{width:52px;height:52px;font-size:20px}
+.ap-me b{display:block;font:800 15px var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-me small{display:block;margin:2px 0 7px;color:var(--mut);font:600 11.5px var(--fb);overflow:hidden;text-overflow:ellipsis}
+.ap-menu{display:grid;gap:8px;margin-top:12px}
+.ap-mrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:16px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--e1);color:var(--text);text-align:left;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .15s}
+.ap-mrow:hover{border-color:var(--gold)}.ap-mrow:active{transform:scale(.98)}
+.ap-mrow .ap-av{border-radius:11px}.ap-mrow .ap-av svg{width:17px;height:17px}
+.ap-mrow.red{color:var(--bad)}.ap-mrow.red .ap-av{background:rgb(255 77 94/.13);color:var(--bad)}
+.ap-mrow .ap-rt b{font-size:13px}
+.ap-mrow>svg{flex:none;width:16px;height:16px;color:var(--mut)}
+/* menu inferior */
+.ap-nav{--idx:0;position:fixed;left:50%;bottom:0;z-index:50;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:760px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--nav,#000000e6);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-top:1px solid var(--line)}
+.ap-nav:before{content:"";position:absolute;top:-1px;left:8px;width:calc((100% - 16px)/5);height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(calc(var(--idx)*100%));transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
+.ap-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:50px;padding:0;border:0;background:none;color:var(--mut);font:700 10px var(--fb);cursor:pointer;transition:color .2s}
+.ap-nav button svg{width:20px;height:20px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ap-nav button.on{color:var(--gold)}.ap-nav button.on svg{transform:translateY(-2px) scale(1.1)}
+.a-toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* ===== Estatística ===== */
+#pane-stats .st-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#pane-stats .st-toolbar .a-pills{flex:1;min-width:0}
+#stPeriod[hidden]{display:none!important}
+#pane-stats .st-live{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--mut);font:700 10.5px var(--fb);white-space:nowrap}
+#pane-stats .st-live .ap-live{width:6px;height:6px;background:var(--ok)}
+#stChart .ap-bars{gap:4px}
+#stWeekly .ap-bars{gap:6px}
+#stWeekly .ap-b1.tot{margin-left:4px;padding-left:8px;border-left:1px dashed var(--line)}
+#stWeekly .ap-b1.tot b{color:var(--gold)}
+#stWeekly .ap-b1.tot span{color:var(--gold);font-weight:800}
+#pane-stats .st-cycle{margin:-4px 2px 12px;color:var(--mut);font:600 11px/1.4 var(--fb)}
+#pane-stats .st-cycle b{color:var(--text);font-weight:800}
+#pane-stats .st-wk-note{margin:12px 2px 0;color:var(--mut);font:600 11px/1.45 var(--fb)}
+#pane-stats .st-wk-note b{color:var(--text);font-weight:800}
+#pane-stats .st-wk-note .st-wk-final{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+#pane-stats .st-wk-note .st-wk-final small{color:var(--mut);font:700 11px var(--fb)}
+#pane-stats .st-wk-note .st-wk-final b{color:var(--gold);font:800 17px var(--fd)}
+#pane-stats .st-wk-note .st-wk-days,#pane-stats .st-wk-note .st-wk-prev{margin-top:8px;color:var(--mut);font:600 11px/1.45 var(--fb)}
+#stChart .ap-b1 b{font-size:8.5px}
+#stChart .ap-b1 span{font-size:8px}
+.st-rank{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgb(var(--gold-rgb,244 180 62)/.13);color:var(--gold);font:800 11px var(--fd);box-shadow:var(--e1)}
+#pane-stats .ap-row .ap-badge{min-width:34px;justify-content:center}
+#pane-stats .ap-av .st-ico{width:16px;height:16px}
+#pane-stats .st-q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== Shimmer de layout (esqueleto da tela inteira) + animações do site ===== */
+@keyframes xfbar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes xfin{from{opacity:0}}
+@keyframes apRise{from{opacity:0;transform:translateY(16px)}}
+@keyframes apPop{from{opacity:0;transform:scale(.94)}}
+@keyframes apShine{0%,60%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.ab{position:fixed;inset:0;z-index:90;overflow:hidden;background:var(--bg,#0b0b0e);animation:xfin .15s ease-out;transition:opacity .38s ease}
+.ab.out{opacity:0;pointer-events:none}
+.ab:before,.ap-bar:after{content:"";position:absolute;left:0;top:0;height:3px;width:40%;z-index:3;background:linear-gradient(90deg,transparent,var(--gold,#f4b43e),transparent);animation:xfbar 1.1s ease-in-out infinite}
+.ab-bar{display:flex;align-items:center;gap:10px;height:58px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--nav,#000000d9)}
+.ab-w{max-width:760px;margin:0 auto;padding:12px 12px 0}
+.ab i,.ab-bar i{display:block;border-radius:14px;background:var(--sh) 0 0/200% 100%;animation:sh 1.3s linear infinite}
+.ab-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ab-g i{height:121px;border-radius:18px;border:1px solid var(--line)}
+@media(min-width:700px){.ab-g{grid-template-columns:repeat(3,1fr)}}
+.ab-w>i{margin-top:12px;border-radius:18px;border:1px solid var(--line)}
+.ab-nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;height:62px;padding:0 8px;border-top:1px solid var(--line);background:var(--nav,#000000e6)}
+.ab-nav i{width:44px;height:30px;border-radius:10px}
+.ap-bar{overflow:hidden}
+.ap-bar:after{opacity:0;transition:opacity .25s;top:auto;bottom:0;height:2px}
+.busy .ap-bar:after{opacity:1}
+/* entrada em cascata dos cartões de cada aba (reinicia ao trocar de aba) */
+.a-pane:not([hidden])>.ap-card,.a-pane:not([hidden])>.ap-find,.a-pane:not([hidden])>.ap-menu,.a-pane:not([hidden])>.a-count{animation:apRise .5s cubic-bezier(.2,.9,.25,1) both}
+.a-pane:not([hidden])>*:nth-child(2){animation-delay:.06s}.a-pane:not([hidden])>*:nth-child(3){animation-delay:.12s}.a-pane:not([hidden])>*:nth-child(4){animation-delay:.18s}.a-pane:not([hidden])>*:nth-child(5){animation-delay:.24s}
+.ap-row,.ap-stat,.ap-card{will-change:transform,opacity}
+.ap-badge{animation:apPop .4s cubic-bezier(.3,1.6,.5,1) both}
+.ap-tile{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.ap-stat:hover .ap-tile{transform:scale(1.12) rotate(-6deg)}}
+/* brilho passando nos cartões de indicador (igual aos botões do site) */
+.ap-stat:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgb(255 255 255/.07) 50%,transparent 62%);transform:translateX(-130%);animation:apShine 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.7s)}
+.ap-nav button,.ap-ib,.ap-mrow,.a-pill,.a-btn,.a-go,.a-it{position:relative;overflow:hidden}
+.ap-nav button svg,.ap-ib svg{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ab:before,.ap-bar:after,.ap-stat:before{animation:none}}
+
+</style>
+<link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/polish.css">
+</head>
+<body>
+<div class="ab" id="boot" aria-hidden="true">
+  <div class="ab-bar"><i style="width:36px;height:36px;border-radius:12px"></i><div style="flex:1"><i style="height:14px;width:42%;border-radius:7px"></i><i style="height:9px;width:66%;border-radius:5px;margin-top:6px"></i></div><i style="width:36px;height:36px;border-radius:12px"></i><i style="width:36px;height:36px;border-radius:12px"></i></div>
+  <div class="ab-w">
+    <div class="ab-g"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <i style="height:190px"></i>
+    <i style="height:150px"></i>
+    <i style="height:60px"></i>
+  </div>
+  <div class="ab-nav"><i></i><i></i><i></i><i></i></div>
+</div>
+<main class="a-wrap">
+  <section id="login" class="a-box" hidden>
+    <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+    <h1>Entrar no painel</h1>
+    <p>Use a conta Google autorizada do painel administrativo.</p>
+    <button id="loginBtn" class="a-go" type="button">Entrar com Google</button>
+    <p id="loginMsg" class="a-msg"></p>
+  </section>
+
+  <section id="denied" class="a-box bad" hidden>
+    <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>
+    <h1>Sem permissão</h1>
+    <p id="deniedMsg">Esta conta não tem acesso ao painel.</p>
+    <button id="deniedOut" class="a-btn" type="button">Sair</button>
+  </section>
+
+  <section id="panel" hidden>
+    <header class="ap-bar">
+      <button class="ap-ib" type="button" data-go="more" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="ap-ttl"><h1 id="pTitle">Visão geral</h1><p id="pSub">Resumo da plataforma em tempo real</p></div>
+      <button id="reload" class="ap-ib" type="button" aria-label="Atualizar" title="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></button>
+      <a class="ap-ib" href="/" aria-label="Abrir o site" title="Abrir o site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg></a>
+    </header>
+
+    <!-- INÍCIO -->
+    <div class="a-pane" id="pane-home">
+      <div class="ap-stats">
+        <div class="ap-stat c-b ld" style="--i:0"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg></span><small>Usuários</small><b id="stTotal">0000</b><em id="stTotalS">&nbsp;</em></div>
+        <div class="ap-stat c-g ld" style="--i:1"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span><small>Ativos (7 dias)</small><b id="stActive">0000</b><em id="stActiveS">&nbsp;</em></div>
+        <div class="ap-stat c-p ld" style="--i:2"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 10l-4.4 3.7L17 19.5 12 16.4 7 19.5l1.4-5.8L4 10l5.8-1.7L12 3z"/></svg></span><small>Novos hoje</small><b id="stToday">0000</b><em id="stTodayS">&nbsp;</em></div>
+        <div class="ap-stat c-o ld" style="--i:3"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Retorno semanal</small><b id="stRet">0000</b><em id="stRetS">&nbsp;</em></div>
+        <div class="ap-stat c-y ld" style="--i:4"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><small>Embeds válidos</small><b id="stEmbeds">0000</b><em id="stEmbedsS">&nbsp;</em></div>
+        <div class="ap-stat c-r ld" style="--i:5"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><small>Embeds expirados</small><b id="stExp">0000</b><em id="stExpS">&nbsp;</em></div>
+      </div>
+
+      <section class="ap-card" style="animation-delay:.2s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><h2>Novos usuários</h2><span class="cap">últimos 7 dias</span></div>
+        <div id="chart"><div class="ap-sk"></div></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.26s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/></svg><h2>Atividade dos usuários</h2></div>
+        <div id="donut"><div class="ap-sk" style="height:108px"></div></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.32s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg><h2>Últimos acessos</h2><button class="lnk" type="button" data-go="users">ver todos</button></div>
+        <div class="ap-list" id="homeUsers"></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.38s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h2>Embeds recentes</h2><button class="lnk" type="button" data-go="embeds">ver todos</button></div>
+        <div class="ap-list" id="homeEmbeds"></div>
+      </section>
+    </div>
+
+    <!-- ESTATÍSTICA -->
+    <div class="a-pane" id="pane-stats" hidden>
+      <div class="st-toolbar">
+        <div class="a-pills" id="stPeriod" role="group" aria-label="Período" hidden>
+          <button class="a-pill on" type="button" data-days="7" hidden>7 dias</button>
+        </div>
+        <span class="st-live"><i class="ap-live"></i>ao vivo</span>
+      </div>
+      <p class="st-cycle" id="stCycle" hidden></p>
+
+      <div class="ap-stats">
+        <div class="ap-stat c-y ld" style="--i:0"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 1.6L9.5 19 5 3z"/></svg></span><small>Cliques totais</small><b id="stClicks">0000</b><em id="stClicksS">&nbsp;</em></div>
+        <div class="ap-stat c-g ld" style="--i:1"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Cliques hoje</small><b id="stTodayClicks">0000</b><em id="stTodayClicksS">&nbsp;</em></div>
+        <div class="ap-stat c-b ld" style="--i:2"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg></span><small>Visitantes</small><b id="stVisitors">0000</b><em id="stVisitorsS">&nbsp;</em></div>
+        <div class="ap-stat c-p ld" style="--i:3"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M10 9.2v3.6l3.2-1.8z"/><path d="M8 21h8"/></svg></span><small>Conteúdos</small><b id="stContentClicks">0000</b><em id="stContentClicksS">&nbsp;</em></div>
+        <div class="ap-stat c-o ld" style="--i:4"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/><path d="M8 9h8M8 12h5"/></svg></span><small>Séries</small><b id="stSeries">0000</b><em id="stSeriesS">&nbsp;</em></div>
+        <div class="ap-stat c-r ld" style="--i:5"><span class="ap-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><small>Pesquisas</small><b id="stSearches">0000</b><em id="stSearchesS">&nbsp;</em></div>
+      </div>
+
+      <section class="ap-card" style="animation-delay:.2s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><h2>Cliques por dia</h2><span class="cap" id="stCap"></span></div>
+        <div id="stChart"><div class="ap-sk"></div></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.23s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h2>Crescimento semanal</h2><span class="cap" id="stWeekCap"></span></div>
+        <div id="stWeekly"><div class="ap-sk"></div></div>
+        <div class="st-wk-note" id="stWeekNote"></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.26s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/></svg><h2>Distribuição por tipo</h2></div>
+        <div id="stDonut"><div class="ap-sk" style="height:108px"></div></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.32s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><h2>Conteúdos mais clicados</h2><span class="cap">top 10</span></div>
+        <div class="ap-list" id="stContent"></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.38s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><h2>Pesquisas mais feitas</h2><span class="cap">top 10</span></div>
+        <div class="ap-list" id="stSearchesList"></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.44s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg><h2>Usuários mais ativos</h2><span class="cap" id="stUsersCap">total de cliques</span></div>
+        <div class="ap-list" id="stUsers"></div>
+        <div class="a-more"><button class="a-btn" id="stUsersMore" type="button" hidden>Mostrar mais</button></div>
+      </section>
+
+      <section class="ap-card" style="animation-delay:.5s">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><h2>Atividade recente</h2><span class="cap">ao vivo</span></div>
+        <div class="ap-list" id="stRecent"></div>
+        <div class="a-more"><button class="a-btn" id="stRecentMore" type="button" hidden>Mostrar mais</button></div>
+      </section>
+    </div>
+
+    <!-- USUÁRIOS -->
+    <div class="a-pane" id="pane-users" hidden>
+      <div class="ap-find">
+        <label class="a-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="uq" type="search" placeholder="Buscar por nome ou e-mail" autocomplete="off" spellcheck="false"></label>
+        <div class="a-pills" id="ufilter" role="group" aria-label="Filtro">
+          <button class="a-pill on" type="button" data-f="all">Todos</button>
+          <button class="a-pill" type="button" data-f="online">Online</button>
+          <button class="a-pill" type="button" data-f="new">Novos (7 dias)</button>
+          <button class="a-pill" type="button" data-f="active">Ativos (7 dias)</button>
+          <button class="a-pill" type="button" data-f="idle">Inativos</button>
+        </div>
+      </div>
+      <p class="a-count" id="ucount"></p>
+      <div class="ap-list" id="usersList"></div>
+      <div class="a-more"><button class="a-btn" id="umore" type="button" hidden>Mostrar mais</button></div>
+    </div>
+
+    <!-- EMBEDS -->
+    <div class="a-pane" id="pane-embeds" hidden>
+      <section class="ap-card">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h2>Registrar embed</h2></div>
+        <form id="form" class="a-card" autocomplete="off">
+      <span class="a-lbl">Nome do site</span>
+      <label class="a-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+        <input name="client" maxlength="30" placeholder="Meu Site" autocapitalize="words" autocorrect="off" spellcheck="false">
+      </label>
+      <div class="a-gap"></div>
+      <span class="a-lbl">Site</span>
+      <label class="a-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+        <input name="domain" maxlength="180" placeholder="meusite.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      </label>
+      <div class="a-gap"></div>
+      <span class="a-lbl">Validade</span>
+      <input type="hidden" name="ttl" value="525600">
+      <div class="a-seg" id="ttlSeg" role="radiogroup" aria-label="Validade da chave">
+        <button type="button" role="radio" data-ttl="1440">1 dia</button>
+        <button type="button" role="radio" data-ttl="10080">7 dias</button>
+        <button type="button" role="radio" data-ttl="43200">30 dias</button>
+        <button type="button" role="radio" data-ttl="525600" class="on" aria-checked="true">1 ano</button>
+      </div>
+      <p class="a-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>A chave inclui a validade e só funciona no site informado.</span></p>
+      <button class="a-go" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg><span id="goTxt">Gerar chave</span></button>
+    </form>
+        <div id="result" class="a-res" hidden>
+      <div class="a-ok">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <div><h2 id="resultTitle">Chave gerada</h2><p id="validity"></p></div>
+      </div>
+      <textarea id="code" class="a-code" readonly></textarea>
+      <div class="a-row">
+        <button id="copy" class="a-btn gold" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar iframe</button>
+        <a id="open" class="a-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>Abrir player</a>
+      </div>
+      <div class="a-use">
+        <h3>Como usar</h3>
+        <div class="a-ex"><code id="exMovie"></code><button class="a-btn sq" type="button" id="copyExMovie" aria-label="Copiar link de filme" title="Copiar filme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>
+        <div class="a-ex"><code id="exSeries"></code><button class="a-btn sq" type="button" id="copyExSeries" aria-label="Copiar link de série" title="Copiar série"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>
+        <p>Troque os IDs de exemplo pelos IDs reais. Para séries, use <b>season</b> e <b>episode</b>.</p>
+      </div>
+    </div>
+      </section>
+      <section class="ap-card">
+        <div class="ap-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><h2>Sites registrados</h2><span class="cap" id="embCap"></span><button id="refresh" class="a-ibtn" type="button" aria-label="Atualizar" title="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
+        <div id="list" class="a-list"></div>
+      </section>
+    </div>
+
+    <!-- MAIS -->
+    <div class="a-pane" id="pane-more" hidden>
+      <section class="ap-card" style="margin-top:0">
+        <div class="ap-me">
+          <span class="ap-av" id="meAv"></span>
+          <div style="min-width:0"><b id="meName"></b><small id="meMail"></small><span class="ap-badge c-y"><svg class="sealk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.7 2.9-.2 1 2.7 2.4 1.7-.8 2.8.8 2.8-2.4 1.7-1 2.7-2.9-.2L12 22l-2.4-1.7-2.9.2-1-2.7L3.3 16l.8-2.8-.8-2.8 2.4-1.7 1-2.7 2.9.2L12 2z" fill="currentColor"/><path d="M8.4 12.2l2.5 2.5 4.7-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Suporte oficial</span> <span class="ap-badge c-m">Administrador</span></div>
+        </div>
+      </section>
+      <div class="ap-menu">
+        <a class="ap-mrow" href="/"><span class="ap-av sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span class="ap-rt"><b>Voltar ao site</b><small>Abrir o XcreenFlix</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <button class="ap-mrow" id="reload2" type="button"><span class="ap-av sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></span><span class="ap-rt"><b>Atualizar dados</b><small>Recarregar usuários e embeds</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ap-mrow" id="notifRow" type="button" data-go="notif"><span class="ap-av sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span class="ap-rt"><b>Notificações</b><small>Publicar avisos na tela do app</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ap-mrow" id="maintRow" type="button" data-go="maint"><span class="ap-av sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.9 6.9L3 18l3 3 4.8-4.8a5 5 0 0 0 6.9-6.9l-3 3-3-3 3-3z"/></svg></span><span class="ap-rt"><b>Manutenção</b><small>Ativar tela de manutenção ou atualização</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ap-mrow" id="popupRow" type="button" data-go="popup"><span class="ap-av sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M10 9.2v3.6l3.2-1.8z"/><path d="M8 21h8"/></svg></span><span class="ap-rt"><b>Tela de aviso</b><small>Aviso com título, descrição e vídeo ao abrir o app</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ap-mrow red" id="logout" type="button"><span class="ap-av sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 16l4-4-4-4M20 12H9"/></svg></span><span class="ap-rt"><b>Sair da conta</b></span></button>
+      </div>
+    </div>
+
+    <div class="a-pane" id="pane-maint" hidden></div>
+
+    <div class="a-pane" id="pane-notif" hidden></div>
+
+    <div class="a-pane" id="pane-popup" hidden></div>
+
+    <nav class="ap-nav" id="nav" role="tablist" aria-label="Seções">
+      <button type="button" role="tab" data-tab="home" class="on" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8z"/></svg>Início</button>
+      <button type="button" role="tab" data-tab="users" class="" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg>Usuários</button>
+      <button type="button" role="tab" data-tab="embeds" class="" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Embeds</button>
+      <button type="button" role="tab" data-tab="stats" class="" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Estatística</button>
+      <button type="button" role="tab" data-tab="more" class="" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mais</button>
+    </nav>
+  </section>
+</main>
+<div id="toast" class="a-toast" hidden role="status"></div>
+
+<script src="/js/popup.js" data-auto="off"></script>
+<script type="module">
+import { onUser, loginGoogle, logout, currentUser, prepareLogin, redirectResult } from '/js/auth.js';
+import { createMaintenancePanel } from '/js/maintenance-panel.js';
+import { createPopupPanel } from '/js/popup-panel.js';
+import { createNotificationsPanel } from '/js/notifications-panel.js';
+
+const $ = selector => document.querySelector(selector);
+const form = $('#form');
+const list = $('#list');
+let user = null;
+let viewSeq = 0;
+let toastTimer = 0;
+let embedsCache = null;
+let usersCache = null;
+let ufilter = 'all';
+let ushown = 30;
+let currentTab = 'home';
+let statsCache = null;
+let statsDays = 14; /* o servidor é quem guarda o período/ciclo */
+let statsReloadPending = false;
+function syncStatsPills() {
+  const box = document.getElementById('stPeriod');
+  if (!box) return;
+  box.querySelectorAll('.a-pill').forEach(p => p.classList.toggle('on', Number(p.dataset.days) === statsDays));
+}
+let statsLoading = false;
+
+const ICO = {
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>'
+};
+ICO.cursor = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 1.6L9.5 19 5 3z"/></svg>';
+ICO.search = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+ICO.play = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+ICO.visitor = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5A4.5 4.5 0 0 1 9.5 14h5a4.5 4.5 0 0 1 4.5 4.5V20"/></svg>';
+
+function iframeCode(url) {
+  return `<iframe src="${url}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:16/9;border:0"></iframe>`;
+}
+
+/* aviso flutuante (antes a mensagem ficava dentro do resultado, escondida) */
+function setStatus(text, isError) {
+  const t = $('#toast');
+  clearTimeout(toastTimer);
+  if (!text) { t.hidden = true; return; }
+  t.textContent = text;
+  t.classList.toggle('err', !!isError);
+  t.hidden = false;
+  t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+async function adminRequest(action, params = {}, options = {}) {
+  const authUser = currentUser();
+  if (!authUser) throw new Error('Sessão expirada. Entre novamente.');
+  const idToken = await authUser.getIdToken();
+  const query = new URLSearchParams({ action, ...params });
+  const response = await fetch('/api/sources?' + query.toString(), {
+    ...options,
+    cache: 'no-store',
+    credentials: 'same-origin',
+    headers: { ...(options.headers || {}), Authorization: 'Bearer ' + idToken }
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || result.error || 'Falha no servidor.');
+  return result;
+}
+
+const maintPanel = createMaintenancePanel({
+  root: $('#pane-maint'),
+  request: adminRequest,
+  notify: setStatus,
+  when: timestamp => ago(timestamp)
+});
+
+const popupPanel = createPopupPanel({
+  root: $('#pane-popup'),
+  request: adminRequest,
+  notify: setStatus,
+  when: timestamp => ago(timestamp)
+});
+
+const notifPanel = createNotificationsPanel({
+  root: $('#pane-notif'),
+  request: adminRequest,
+  notify: setStatus
+});
+
+function cleanDomain(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  try {
+    return new URL(raw.includes('://') ? raw : 'https://' + raw).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function skeleton() {
+  list.innerHTML = '<div class="a-sk"></div><div class="a-sk"></div>';
+}
+
+async function loadEmbeds() {
+  const btn = $('#refresh');
+  btn.classList.add('spin');
+  if (!list.children.length) skeleton();
+  try {
+    const result = await adminRequest('admin-embeds');
+    embedsCache = Array.isArray(result.items) ? result.items : [];
+    renderList(embedsCache);
+    paintHomeEmbeds();
+  } catch (error) {
+    console.error('admin-embeds', error);
+    list.textContent = '';
+    const empty = document.createElement('div');
+    empty.className = 'a-empty';
+    const b = document.createElement('b');
+    b.textContent = 'Não foi possível carregar';
+    const p = document.createElement('span');
+    p.textContent = error && error.message ? error.message : 'Tente atualizar.';
+    empty.append(b, p);
+    list.appendChild(empty);
+  } finally {
+    btn.classList.remove('spin');
+  }
+}
+
+function showResult(url, record, saved = true) {
+  const res = $('#result');
+  res.hidden = false;
+  res.style.animation = 'none'; void res.offsetWidth; res.style.animation = '';
+  $('#resultTitle').textContent = record.domain || 'Chave gerada';
+  const until = record.expires_at ? new Date(record.expires_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+  $('#validity').textContent = `Chave gerada · válida até ${until}` + (saved ? '' : ' · não guardada nos registros');
+  const tmdb = record.source === 'tmdb';
+  const movie = `${url}${tmdb ? '&tmdb=550' : '&id=15277'}`;
+  const series = `${url}${tmdb ? '&tmdb=1396&kind=series&season=1&episode=2' : '&id=4094&kind=series&season=1&episode=2'}`;
+  $('#code').value = iframeCode(movie);
+  $('#open').href = movie;
+  $('#exMovie').textContent = movie;
+  $('#exSeries').textContent = series;
+  $('#copyExMovie').onclick = () => copyText(movie);
+  $('#copyExSeries').onclick = () => copyText(series);
+  res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+  setStatus('Copiado.');
+}
+
+function mk(tag, cls, html) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (html != null) el.innerHTML = html;
+  return el;
+}
+
+function expiryInfo(item) {
+  if (!item.expires_at) return { cls: 'warn', text: 'Sem validade', sub: '' };
+  const ms = new Date(item.expires_at).getTime() - Date.now();
+  const date = new Date(item.expires_at).toLocaleDateString('pt-BR');
+  if (!(ms > 0)) return { cls: 'bad', text: 'Expirada', sub: `Expirou em ${date}`, off: true };
+  const days = Math.ceil(ms / 86400000);
+  return { cls: days <= 7 ? 'warn' : 'ok', text: days === 1 ? 'Falta 1 dia' : `${days} dias`, sub: `Expira em ${date}` };
+}
+
+function renderList(entries, target = list, limit = 0) {
+  const compact = target !== list;
+  target.textContent = '';
+  if (!entries.length) {
+    const empty = mk('div', 'a-empty');
+    empty.append(mk('b', '', 'Nenhum site registrado'), mk('span', '', compact ? 'Registre um embed na aba Embeds.' : 'Registre um embed ao lado e ele aparece aqui.'));
+    target.appendChild(empty);
+    return;
+  }
+  (limit ? entries.slice(0, limit) : entries).forEach((item, i) => {
+    const key = item.key;
+    const exp = expiryInfo(item);
+    const site = item.type === 'site';
+    const card = mk('article', 'a-item' + (exp.off ? ' off' : ''));
+    card.style.setProperty('--i', i);
+
+    const top = mk('div', 'a-it');
+    top.appendChild(mk('span', 'a-fav', ICO.globe));
+    const title = mk('div');
+    title.style.cssText = 'flex:1;min-width:0';
+    const h = mk('h3');
+    h.textContent = item.domain || item.client || 'Sem site';
+    h.style.cssText = 'flex:none;max-width:100%';
+    const small = mk('small');
+    small.textContent = [exp.sub, !site ? 'Embed antigo' : '', item.source === 'tmdb' ? 'TMDB' : ''].filter(Boolean).join(' · ');
+    title.append(h, small);
+    top.append(title, mk('span', 'a-tag ' + exp.cls, '')) ;
+    top.lastChild.textContent = exp.text;
+    card.appendChild(top);
+
+    const url = mk('span', 'a-url');
+    url.textContent = item.url || '';
+    if (!compact) card.appendChild(url);
+
+    const actions = mk('div', 'a-row');
+    const demoUrl = site
+      ? `${item.url || ''}${item.source === 'tmdb' ? '&tmdb=550' : '&id=15277'}`
+      : (item.url || '');
+
+    const copy = mk('button', 'a-btn gold', ICO.copy + 'Copiar iframe');
+    copy.type = 'button';
+    copy.onclick = () => copyText(iframeCode(demoUrl));
+    actions.appendChild(copy);
+
+    const open = mk('a', 'a-btn sq', ICO.open);
+    open.href = demoUrl || '#';
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.setAttribute('aria-label', 'Abrir');
+    open.title = 'Abrir';
+    actions.appendChild(open);
+
+    const del = mk('button', 'a-btn red sq', ICO.trash);
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Remover');
+    del.title = 'Remover';
+    del.onclick = async () => {
+      if (!confirm('Remover este registro? O link continua válido até expirar.')) return;
+      del.disabled = true;
+      try {
+        await adminRequest('delete-embed', { key }, { method: 'POST' });
+        setStatus('Registro removido.');
+        await loadEmbeds();
+      } catch (error) {
+        setStatus(error && error.message ? error.message : 'Falha ao remover.', true);
+        del.disabled = false;
+      }
+    };
+    actions.appendChild(del);
+
+    if (!compact) card.appendChild(actions);
+    target.appendChild(card);
+  });
+}
+
+/* esqueleto de abertura: some com fade quando a tela real está pronta (mínimo de 520 ms, como no resto do site) */
+const bootEl = $('#boot'), bootT0 = Date.now();
+let bootGone = false;
+function hideBoot() {
+  if (bootGone || !bootEl) return;
+  bootGone = true;
+  setTimeout(() => { bootEl.classList.add('out'); setTimeout(() => bootEl.remove(), 400); }, Math.max(0, 520 - (Date.now() - bootT0)));
+}
+setTimeout(hideBoot, 6000);
+
+async function setView(next) {
+  user = next;
+  const seq = ++viewSeq;
+  if (!user) {
+    $('#login').hidden = false;
+    $('#denied').hidden = true;
+    $('#panel').hidden = true;
+    list.textContent = '';
+    hideBoot();
+    return;
+  }
+  $('#login').hidden = true;
+  let allowed = false;
+  let checkError = '';
+  try {
+    await adminRequest('admin-check');
+    allowed = true;
+  } catch (error) {
+    checkError = error && error.message ? error.message : '';
+    console.error('admin-check', error);
+  }
+  if (seq !== viewSeq) return;
+  $('#denied').hidden = allowed;
+  $('#panel').hidden = !allowed;
+  if (!allowed) {
+    $('#deniedMsg').textContent = checkError && checkError !== 'forbidden'
+      ? checkError
+      : `A conta ${user.email || ''} não tem acesso ao painel.`;
+    list.textContent = '';
+    hideBoot();
+    return;
+  }
+  paintMe(user);
+  hideBoot();
+  loadAll();
+  if (location.hash.slice(1) === 'maint') maintPanel.open();
+  if (location.hash.slice(1) === 'notif') notifPanel.open();
+  if (location.hash.slice(1) === 'popup') popupPanel.open();
+}
+
+function paintMe(u) {
+  const av = $('#meAv');
+  $('#meName').textContent = u.name || u.email || 'Admin';
+  $('#meMail').textContent = u.email || '';
+  av.textContent = (u.name || u.email || 'A').trim().charAt(0).toUpperCase();
+  if (u.photo) {
+    const img = new Image();
+    img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onload = () => { av.textContent = ''; av.appendChild(img); };
+    img.src = u.photo;
+  }
+}
+
+/* ---------- abas ---------- */
+const TITLES = {
+  home: ['Visão geral', 'Resumo da plataforma em tempo real'],
+  users: ['Usuários', 'Contas que já entraram no site'],
+  embeds: ['Embeds', 'Registre sites e gere as chaves'],
+  stats: ['Estatística', 'Cliques em conteúdos, pesquisas e atividade'],
+  more: ['Mais', 'Conta e atalhos'],
+  maint: ['Manutenção', 'Ativar tela de manutenção ou atualização'],
+  notif: ['Notificações', 'Avisos publicados na tela do app'],
+  popup: ['Tela de aviso', 'Aviso com título, descrição e vídeo']
+};
+const nav = $('#nav');
+const navBtns = Array.from(nav.querySelectorAll('button[data-tab]'));
+function setTab(name) {
+  if (!TITLES[name]) name = 'home';
+  currentTab = name;
+  const navName = name === 'maint' || name === 'notif' || name === 'popup' ? 'more' : name;
+  navBtns.forEach((b, i) => {
+    const on = b.dataset.tab === navName;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    if (on) nav.style.setProperty('--idx', i);
+  });
+  document.querySelectorAll('.a-pane').forEach(p => { p.hidden = p.id !== 'pane-' + name; });
+  document.body.classList.toggle('maint-on', name === 'maint' || name === 'popup');
+  $('#pTitle').textContent = TITLES[name][0];
+  $('#pSub').textContent = TITLES[name][1];
+  window.scrollTo({ top: 0 });
+  try { history.replaceState(null, '', '#' + name); } catch {}
+  if (name === 'maint' && !$('#panel').hidden) maintPanel.open();
+  if (name === 'notif' && !$('#panel').hidden) notifPanel.open();
+  if (name === 'popup' && !$('#panel').hidden) popupPanel.open();
+  if (name === 'stats' && !$('#panel').hidden) loadStats();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-go]');
+  if (t && t.closest('#panel')) setTab(t.dataset.tab || t.dataset.go);
+});
+setTab(TITLES[location.hash.slice(1)] ? location.hash.slice(1) : 'home');
+
+/* ---------- utilidades ---------- */
+const SEALK = '<svg class="sealk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.7 2.9-.2 1 2.7 2.4 1.7-.8 2.8.8 2.8-2.4 1.7-1 2.7-2.9-.2L12 22l-2.4-1.7-2.9.2-1-2.7L3.3 16l.8-2.8-.8-2.8 2.4-1.7 1-2.7 2.9.2L12 2z" fill="currentColor"/><path d="M8.4 12.2l2.5 2.5 4.7-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DAY = 86400000;
+const ONLINE = 5 * 60000;
+const initial = u => (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+function ago(ts) {
+  if (!ts) return 'sem registro';
+  const d = Date.now() - ts;
+  if (d < 60000) return 'agora';
+  if (d < 3600000) return 'há ' + Math.floor(d / 60000) + ' min';
+  if (d < DAY) return 'há ' + Math.floor(d / 3600000) + ' h';
+  if (d < 60 * DAY) return 'há ' + Math.floor(d / DAY) + ' d';
+  return new Date(ts).toLocaleDateString('pt-BR');
+}
+function countTo(el, value) {
+  const start = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - start) / 650);
+    el.textContent = String(Math.round(value * (1 - Math.pow(1 - k, 3))));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function setStat(id, value, sub, text) {
+  const el = $(id);
+  el.parentElement.classList.remove('ld');
+  if (text != null) el.textContent = text; else countTo(el, value);
+  $(id + 'S').textContent = sub;
+}
+function badgeOf(u) {
+  const now = Date.now();
+  if (user && u.email && u.email.toLowerCase() === String(user.email || '').toLowerCase()) return ['c-y', SEALK + 'Suporte oficial'];
+  if (u.lastLoginAt && now - u.lastLoginAt < ONLINE) return ['c-g', 'Online', true];
+  if (u.createdAt && now - u.createdAt < 7 * DAY) return ['c-y', 'Novo'];
+  if (u.lastLoginAt && now - u.lastLoginAt < 7 * DAY) return ['c-b', 'Ativo'];
+  return ['c-m', 'Inativo'];
+}
+function avatar(u, cls = 'ap-av') {
+  const av = mk('span', cls);
+  av.textContent = initial(u);
+  if (u.photo) {
+    const img = new Image();
+    img.alt = ''; img.referrerPolicy = 'no-referrer'; img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    img.src = u.photo;
+    av.appendChild(img);
+  }
+  return av;
+}
+const HEART_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1 4.3 2.4h3.4C14.6 6 16 5 18 5c3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+function userRow(u, i) {
+  const row = mk('article', 'ap-row');
+  row.style.setProperty('--i', i);
+  const rt = mk('div', 'ap-rt');
+  const b = mk('b'); b.textContent = u.name || u.email || 'Sem nome';
+  const sm = mk('small'); sm.textContent = (u.name && u.email ? u.email + ' · ' : '') + 'acesso ' + ago(u.lastLoginAt);
+  const fav = mk('small', 'ap-fav' + (u.favorites ? '' : ' none'),
+    HEART_SVG + (u.favorites ? u.favorites + (u.favorites === 1 ? ' favorito' : ' favoritos') : 'Sem favoritos'));
+  fav.title = 'Total de favoritos deste usuário';
+  rt.append(b, sm, fav);
+  const [cls, label, live] = badgeOf(u);
+  const badge = mk('span', 'ap-badge ' + cls, (live ? '<i class="ap-live"></i>' : '') + label);
+  row.append(avatar(u), rt, badge);
+  return row;
+}
+function emptyBox(title, text) {
+  const d = mk('div', 'ap-empty');
+  d.append(mk('b', '', title), document.createTextNode(text));
+  return d;
+}
+function skRows(target, n) {
+  target.textContent = '';
+  for (let i = 0; i < n; i++) target.appendChild(mk('div', 'ap-row sk'));
+}
+const usersSkeleton = skRows;
+
+/* ---------- usuários ---------- */
+function filteredUsers() {
+  const q = $('#uq').value.trim().toLowerCase();
+  const now = Date.now();
+  return (usersCache || []).filter(u => {
+    if (ufilter === 'online' && !(u.lastLoginAt && now - u.lastLoginAt < ONLINE)) return false;
+    if (ufilter === 'new' && !(u.createdAt && now - u.createdAt < 7 * DAY)) return false;
+    if (ufilter === 'active' && !(u.lastLoginAt && now - u.lastLoginAt < 7 * DAY)) return false;
+    if (ufilter === 'idle' && (u.lastLoginAt && now - u.lastLoginAt < 7 * DAY)) return false;
+    return !q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q);
+  });
+}
+function renderUsers() {
+  if (usersCache === null) return;
+  const box = $('#usersList');
+  const all = filteredUsers();
+  const total = usersCache.length;
+  const favSum = all.reduce((n, u) => n + (u.favorites || 0), 0);
+  $('#ucount').textContent = (all.length === total
+    ? (total === 1 ? '1 usuário' : total + ' usuários')
+    : all.length + ' de ' + total + ' usuários') + ' · ' + favSum + (favSum === 1 ? ' favorito' : ' favoritos');
+  box.textContent = '';
+  if (!all.length) {
+    box.appendChild(emptyBox(total ? 'Nenhum resultado' : 'Nenhum usuário ainda', total ? 'Tente outra busca ou filtro.' : 'Quem entrar com Google aparece aqui.'));
+    $('#umore').hidden = true;
+    return;
+  }
+  all.slice(0, ushown).forEach((u, i) => box.appendChild(userRow(u, i)));
+  $('#umore').hidden = all.length <= ushown;
+}
+
+/* ---------- início ---------- */
+function drawChart(U) {
+  const box = $('#chart');
+  const days = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    days.push({ t: d.getTime(), label: d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), n: 0 });
+  }
+  U.forEach(u => { if (!u.createdAt) return; const d = days.find(x => u.createdAt >= x.t && u.createdAt < x.t + DAY); if (d) d.n++; });
+  const max = Math.max(...days.map(d => d.n));
+  box.textContent = '';
+  if (!max) { box.appendChild(emptyBox('Sem novos cadastros', 'O gráfico aparece quando alguém criar uma conta.')); return; }
+  const bars = mk('div', 'ap-bars');
+  days.forEach((d, i) => {
+    const col = mk('div', 'ap-b1');
+    col.append(mk('b', '', d.n ? String(d.n) : ''));
+    const t = mk('div', 't');
+    const bar = mk('i', d.n ? '' : 'z');
+    bar.style.setProperty('--i', i);
+    bar.style.height = d.n ? Math.max(8, Math.round(d.n / max * 100)) + '%' : '4px';
+    t.appendChild(bar);
+    col.append(t, mk('span', '', d.label));
+    bars.appendChild(col);
+  });
+  box.appendChild(bars);
+}
+function drawDonut(parts, target = '#donut') {
+  const box = $(target);
+  const total = parts.reduce((a, p) => a + p.n, 0);
+  const R = 38, C = 2 * Math.PI * R;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  const bg = document.createElementNS(ns, 'circle');
+  bg.setAttribute('class', 'bg'); bg.setAttribute('cx', 50); bg.setAttribute('cy', 50); bg.setAttribute('r', R);
+  svg.appendChild(bg);
+  const arcs = [];
+  let off = 0;
+  parts.forEach(p => {
+    if (!p.n || !total) return;
+    const len = p.n / total * C;
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', 50); c.setAttribute('cy', 50); c.setAttribute('r', R);
+    c.setAttribute('stroke', 'rgb(' + p.rgb + ')');
+    c.setAttribute('stroke-dasharray', '0 ' + C);
+    c.setAttribute('stroke-dashoffset', String(-off));
+    svg.appendChild(c);
+    arcs.push([c, len]);
+    off += len;
+  });
+  const leg = mk('div', 'ap-leg');
+  parts.forEach(p => {
+    const row = mk('div');
+    row.style.setProperty('--c', p.rgb);
+    row.append(mk('i'), mk('span', '', p.label), mk('b', '', String(p.n)));
+    leg.appendChild(row);
+  });
+  const wrap = mk('div', 'ap-donut');
+  wrap.append(svg, leg);
+  box.textContent = '';
+  box.appendChild(wrap);
+  requestAnimationFrame(() => requestAnimationFrame(() => arcs.forEach(([c, len]) => c.setAttribute('stroke-dasharray', Math.max(0, len - (arcs.length > 1 ? 2 : 0)) + ' ' + C))));
+}
+function paintHome() {
+  if (usersCache === null) return;
+  const now = Date.now(), U = usersCache, n = U.length;
+  const created = ms => U.filter(u => u.createdAt && now - u.createdAt < ms).length;
+  const seen = ms => U.filter(u => u.lastLoginAt && now - u.lastLoginAt < ms).length;
+  const act7 = seen(7 * DAY), online = seen(ONLINE);
+  setStat('#stTotal', n, '+' + created(7 * DAY) + ' nos últimos 7 dias');
+  setStat('#stActive', act7, online + (online === 1 ? ' online agora' : ' online agora'));
+  setStat('#stToday', created(DAY), '+' + created(30 * DAY) + ' nos últimos 30 dias');
+  setStat('#stRet', 0, act7 + ' de ' + n + ' voltaram', n ? Math.round(act7 / n * 100) + '%' : '0%');
+  drawChart(U);
+  const today = seen(DAY);
+  drawDonut([
+    { label: 'Hoje', n: today, rgb: '61 220 151' },
+    { label: 'Esta semana', n: Math.max(0, act7 - today), rgb: '96 165 250' },
+    { label: 'Inativos', n: Math.max(0, n - act7), rgb: '192 132 252' }
+  ]);
+  const box = $('#homeUsers');
+  box.textContent = '';
+  if (!n) box.appendChild(emptyBox('Nenhum usuário ainda', 'Quem entrar com Google aparece aqui.'));
+  else U.slice(0, 5).forEach((u, i) => box.appendChild(userRow(u, i)));
+}
+function embedRow(item, i) {
+  const exp = expiryInfo(item);
+  const row = mk('article', 'ap-row');
+  row.style.setProperty('--i', i);
+  const tile = mk('span', 'ap-av sq', ICO.globe);
+  const rt = mk('div', 'ap-rt');
+  const b = mk('b'); b.textContent = item.client || item.domain || 'Sem site';
+  const sm = mk('small'); sm.textContent = [item.client ? item.domain : '', exp.sub || 'Sem validade'].filter(Boolean).join(' · ');
+  rt.append(b, sm);
+  const cls = exp.cls === 'ok' ? 'c-g' : exp.cls === 'bad' ? 'c-r' : 'c-y';
+  row.append(tile, rt, mk('span', 'ap-badge ' + cls, exp.text));
+  return row;
+}
+function paintHomeEmbeds() {
+  if (embedsCache === null) return;
+  const now = Date.now();
+  const alive = it => !it.expires_at || new Date(it.expires_at).getTime() > now;
+  const valid = embedsCache.filter(alive);
+  const soon = valid.filter(it => it.expires_at && new Date(it.expires_at).getTime() - now < 7 * DAY).length;
+  setStat('#stEmbeds', valid.length, soon + ' a expirar em 7 dias');
+  setStat('#stExp', embedsCache.length - valid.length, 'de ' + embedsCache.length + ' registrados');
+  $('#embCap').textContent = embedsCache.length ? embedsCache.length + ' no total' : '';
+  const box = $('#homeEmbeds');
+  box.textContent = '';
+  if (!embedsCache.length) box.appendChild(emptyBox('Nenhum embed registrado', 'Registre um site na aba Embeds.'));
+  else embedsCache.slice(0, 4).forEach((it, i) => box.appendChild(embedRow(it, i)));
+}
+
+/* ---------- estatística ---------- */
+const TYPE_META = {
+  content: { label: 'Conteúdo', rgb: '96 165 250', cls: 'c-b' },
+  search: { label: 'Pesquisa', rgb: '61 220 151', cls: 'c-g' },
+  play: { label: 'Reprodução', rgb: '251 146 60', cls: 'c-o' },
+  episode: { label: 'Episódio', rgb: '192 132 252', cls: 'c-p' },
+  series: { label: 'Série', rgb: '192 132 252', cls: 'c-p' }
+};
+const KIND_META = { filmes: 'Filme', series: 'Série', animes: 'Anime', doramas: 'Dorama', novelas: 'Novela' };
+function kindLabel(kind) {
+  if (!kind) return 'Conteúdo';
+  return KIND_META[kind] || (kind.charAt(0).toUpperCase() + kind.slice(1));
+}
+function userOf(uid) {
+  if (!uid || !Array.isArray(usersCache)) return null;
+  return usersCache.find(u => u.uid === uid) || null;
+}
+function drawStatsChart(perDay) {
+  const box = $('#stChart');
+  box.textContent = '';
+  if (!perDay.length) { box.appendChild(emptyBox('Sem cliques ainda', 'Os cliques aparecem aqui assim que houver atividade.')); return; }
+  const max = Math.max(1, ...perDay.map(d => d.count));
+  const many = perDay.length > 14;
+  const bars = mk('div', 'ap-bars');
+  perDay.forEach((d, i) => {
+    const col = mk('div', 'ap-b1');
+    col.append(mk('b', '', d.count ? String(d.count) : ''));
+    const t = mk('div', 't');
+    const bar = mk('i', d.count ? '' : 'z');
+    bar.style.setProperty('--i', i);
+    bar.style.height = d.count ? Math.max(8, Math.round(d.count / max * 100)) + '%' : '4px';
+    t.appendChild(bar);
+    const date = new Date(d.day + 'T12:00:00');
+    const label = isNaN(date.getTime()) ? d.day.slice(5) : (many
+      ? String(Number(d.day.slice(8)))
+      : date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));
+    const span = mk('span', '', label);
+    span.title = d.day;
+    col.append(t, span);
+    bars.appendChild(col);
+  });
+  box.appendChild(bars);
+}
+function fmtDM(day) {
+  return day && day.length >= 10 ? day.slice(8, 10) + '/' + day.slice(5, 7) : '';
+}
+function fmtN(n) { return Number(n || 0).toLocaleString('pt-PT'); }
+function drawWeeklyChart(weekly) {
+  const box = $('#stWeekly');
+  const note = $('#stWeekNote');
+  box.textContent = '';
+  note.textContent = '';
+  const cur = weekly && weekly.current;
+  if (!cur || !Array.isArray(cur.days)) {
+    $('#stWeekCap').textContent = '';
+    box.appendChild(emptyBox('Sem dados da semana', 'A soma de cada dia aparece aqui.'));
+    return;
+  }
+  const max = Math.max(1, ...cur.days.map(d => d.count));
+  const bars = mk('div', 'ap-bars');
+  cur.days.forEach((d, i) => {
+    const col = mk('div', 'ap-b1');
+    col.append(mk('b', '', d.future || !d.count ? '' : fmtN(d.count)));
+    const t = mk('div', 't');
+    const empty = d.future || !d.count;
+    const bar = mk('i', empty ? 'z' : '');
+    bar.style.setProperty('--i', i);
+    bar.style.height = empty ? '4px' : Math.max(8, Math.round(d.count / max * 100)) + '%';
+    t.appendChild(bar);
+    const span = mk('span', '', d.label);
+    span.title = d.future ? d.day : d.day + ' · ' + d.count + ' no dia · soma até aqui ' + d.cumulative;
+    col.append(t, span);
+    bars.appendChild(col);
+  });
+  /* resultado final: coluna "Total" no fim */
+  const totCol = mk('div', 'ap-b1 tot');
+  totCol.append(mk('b', '', fmtN(cur.total)));
+  const totT = mk('div', 't');
+  const totBar = mk('i', cur.total ? '' : 'z');
+  totBar.style.setProperty('--i', cur.days.length);
+  totBar.style.height = cur.total ? '100%' : '4px';
+  totT.appendChild(totBar);
+  const totLbl = mk('span', '', 'Total');
+  totLbl.title = 'Soma de segunda a domingo';
+  totCol.append(totT, totLbl);
+  bars.appendChild(totCol);
+  box.appendChild(bars);
+  $('#stWeekCap').textContent = fmtN(cur.total);
+
+  /* resultado final + o que entrou em cada dia */
+  const done = cur.days.filter(d => !d.future);
+  const fin = mk('div', 'st-wk-final');
+  fin.append(mk('small', '', cur.closed ? 'Resultado final da semana' : 'Resultado até agora'), mk('b', '', fmtN(cur.total) + ' cliques'));
+  note.appendChild(fin);
+  if (done.length) {
+    const line = mk('div', 'st-wk-days');
+    line.textContent = done.map(d => d.label + ' ' + fmtN(d.count)).join(' + ') + ' = ' + fmtN(cur.total);
+    note.appendChild(line);
+  }
+  const prev = Array.isArray(weekly.previous) ? weekly.previous.slice(-4).reverse() : [];
+  if (prev.length) {
+    const p = mk('div', 'st-wk-prev');
+    p.textContent = 'Semanas anteriores: ' + prev.map(w => fmtDM(w.week) + ' → ' + fmtN(w.total)).join(' · ');
+    note.appendChild(p);
+  }
+}
+function drawCycleInfo(cycle) {
+  const el = $('#stCycle');
+  if (!cycle) { el.hidden = true; return; }
+  el.textContent = '';
+  el.append('O histórico do dia (cartões, listas e atividade recente) é apagado todo dia às ', mk('b', '', cycle.purgeAt || '23:55'),
+    '. Ficam guardados: o total de cada dia e semana e os usuários mais ativos.');
+  el.hidden = false;
+}
+function renderTopContent(items) {
+  const box = $('#stContent');
+  box.textContent = '';
+  if (!items.length) { box.appendChild(emptyBox('Sem cliques em conteúdos', 'Abra um título para começar a registar.')); return; }
+  items.forEach((item, i) => {
+    const row = mk('article', 'ap-row');
+    row.style.setProperty('--i', i);
+    const rt = mk('div', 'ap-rt');
+    const b = mk('b');
+    b.textContent = item.title || ('Conteúdo ' + (item.id || ''));
+    const sm = mk('small');
+    sm.textContent = [kindLabel(item.kind), item.id ? 'ID ' + item.id : ''].filter(Boolean).join(' · ');
+    rt.append(b, sm);
+    row.append(mk('span', 'st-rank', String(i + 1)), rt, mk('span', 'ap-badge c-y', String(item.count)));
+    box.appendChild(row);
+  });
+}
+function renderTopSearches(items) {
+  const box = $('#stSearchesList');
+  box.textContent = '';
+  if (!items.length) { box.appendChild(emptyBox('Sem pesquisas ainda', 'As buscas feitas no site aparecem aqui.')); return; }
+  items.forEach((item, i) => {
+    const row = mk('article', 'ap-row');
+    row.style.setProperty('--i', i);
+    const rt = mk('div', 'ap-rt');
+    const b = mk('b');
+    b.className = 'st-q';
+    b.textContent = item.q;
+    const sm = mk('small');
+    sm.textContent = item.count + (item.count === 1 ? ' clique' : ' cliques');
+    rt.append(b, sm);
+    row.append(mk('span', 'ap-av sq', ICO.search), rt, mk('span', 'ap-badge c-g', String(item.count)));
+    box.appendChild(row);
+  });
+}
+let visShown = 20;
+let visItems = [];
+function renderActiveVisitors(items, total) {
+  if (items !== undefined) { visItems = items; visTotal = total || items.length; }
+  const box = $('#stUsers');
+  const more = $('#stUsersMore');
+  box.textContent = '';
+  if (!visItems.length) {
+    $('#stUsersCap').textContent = 'total de cliques';
+    more.hidden = true;
+    box.appendChild(emptyBox('Sem atividade de usuários', 'Os visitantes que clicam aparecem aqui.'));
+    return;
+  }
+  const shown = Math.min(visShown, visItems.length);
+  $('#stUsersCap').textContent = shown + ' de ' + Math.max(visTotal, visItems.length);
+  visItems.slice(0, shown).forEach((v, i) => {
+    const u = userOf(v.uid);
+    const row = mk('article', 'ap-row');
+    row.style.setProperty('--i', Math.min(i, 10));
+    const av = u ? avatar(u) : mk('span', 'ap-av sq', ICO.visitor);
+    const rt = mk('div', 'ap-rt');
+    const b = mk('b');
+    b.textContent = u
+      ? (u.name || u.email || 'Usuário')
+      : (v.uid ? 'Usuário ' + v.uid.slice(0, 6) : 'Visitante ' + String(v.visitor || '').replace(/^[a-z]:/i, '').slice(-6));
+    const sm = mk('small');
+    sm.textContent = (v.count || 0) + (v.count === 1 ? ' clique' : ' cliques') + ' · ' + ago(v.last);
+    rt.append(b, sm);
+    row.append(av, rt, mk('span', 'ap-badge c-b', String(v.count || 0)));
+    box.appendChild(row);
+  });
+  more.hidden = shown >= visItems.length;
+  more.textContent = 'Mostrar mais (' + (visItems.length - shown) + ')';
+}
+let visTotal = 0;
+let recShown = 40;
+let recItems = [];
+function renderRecent(items) {
+  if (items !== undefined) recItems = items;
+  const box = $('#stRecent');
+  const more = $('#stRecentMore');
+  box.textContent = '';
+  if (!recItems.length) { more.hidden = true; box.appendChild(emptyBox('Sem atividade recente', 'Os cliques mais recentes aparecem aqui.')); return; }
+  const shown = Math.min(recShown, recItems.length);
+  recItems.slice(0, shown).forEach((item, i) => {
+    const meta = TYPE_META[item.type] || { label: item.type, cls: 'c-m' };
+    const icon = item.type === 'search' ? ICO.search : item.type === 'play' ? ICO.play : ICO.cursor;
+    const row = mk('article', 'ap-row');
+    row.style.setProperty('--i', Math.min(i, 10));
+    const rt = mk('div', 'ap-rt');
+    const b = mk('b');
+    b.className = 'st-q';
+    b.textContent = item.type === 'search'
+      ? '“' + (item.q || 'Pesquisa') + '”'
+      : (item.title || kindLabel(item.kind));
+    const u = userOf(item.uid);
+    const who = u ? (u.name || u.email || 'Usuário') : (item.uid ? 'Usuário ' + item.uid.slice(0, 6) : 'Visitante');
+    const sm = mk('small');
+    sm.textContent = who + (item.ip ? ' · IP ' + item.ip : '') + ' · ' + ago(item.t);
+    if (item.ip) sm.title = 'IP ' + item.ip;
+    rt.append(b, sm);
+    row.append(mk('span', 'ap-av sq', icon), rt, mk('span', 'ap-badge ' + meta.cls, meta.label));
+    box.appendChild(row);
+  });
+  more.hidden = shown >= recItems.length;
+  more.textContent = 'Mostrar mais (' + (recItems.length - shown) + ')';
+}
+function renderStats() {
+  const s = statsCache;
+  if (!s) return;
+  const t = s.totals || {};
+  const perDay = Array.isArray(s.perDay) ? s.perDay : [];
+  const activeDays = perDay.filter(d => d.count > 0).length || perDay.length || 1;
+  const avg = Math.round((t.clicks || 0) / activeDays);
+  setStat('#stClicks', t.clicks || 0, 'média ' + avg + '/dia');
+  setStat('#stTodayClicks', t.today || 0, 'cliques hoje');
+  setStat('#stVisitors', t.visitors || 0, 'visitantes únicos');
+  setStat('#stContentClicks', t.content || 0, (t.series || 0) + ' em séries');
+  setStat('#stSeries', t.series || 0, 'aberturas de séries');
+  setStat('#stSearches', t.searches || 0, 'pesquisas feitas');
+  $('#stCap').textContent = (s.days || statsDays) + ' dias';
+  if (s.cycle && s.cycle.days) { statsDays = s.cycle.days; syncStatsPills(); }
+  drawCycleInfo(s.cycle);
+  drawWeeklyChart(s.weekly);
+  drawStatsChart(perDay);
+  const parts = (s.byType || []).map(x => {
+    const meta = TYPE_META[x.type] || { label: x.type, rgb: '148 163 184' };
+    return { label: meta.label, n: x.count, rgb: meta.rgb };
+  });
+  if (parts.length && (t.clicks || 0) > 0) {
+    drawDonut(parts, '#stDonut');
+  } else {
+    const box = $('#stDonut');
+    box.textContent = '';
+    box.appendChild(emptyBox('Sem atividade', 'Os cliques aparecem aqui.'));
+  }
+  renderTopContent(s.topContent || []);
+  renderTopSearches(s.topSearches || []);
+  renderActiveVisitors(s.activeVisitors || [], s.activeVisitorsTotal);
+  renderRecent(s.recent || []);
+}
+async function loadStats(force) {
+  if (statsLoading) { statsReloadPending = true; return; }
+  if (!force && statsCache && Date.now() - (statsCache._at || 0) < 30000) { renderStats(); return; }
+  syncStatsPills();
+  statsLoading = true;
+  $('#panel').classList.add('busy');
+  if (!statsCache) {
+    skRows($('#stContent'), 3);
+    skRows($('#stSearchesList'), 3);
+    skRows($('#stUsers'), 3);
+    skRows($('#stRecent'), 3);
+  }
+  try {
+    const data = await adminRequest('admin-stats');
+    data._at = Date.now();
+    statsCache = data;
+    renderStats();
+  } catch (error) {
+    console.error('admin-stats', error);
+    const msg = error && error.message ? error.message : 'Tente atualizar.';
+    ['#stContent', '#stSearchesList', '#stUsers', '#stRecent'].forEach(id => {
+      const box = $(id);
+      box.textContent = '';
+      box.appendChild(emptyBox('Não foi possível carregar', msg));
+    });
+    $('#stChart').textContent = '';
+    $('#stChart').appendChild(emptyBox('Sem dados', msg));
+    ['#stClicks', '#stTodayClicks', '#stVisitors', '#stContentClicks', '#stSeries', '#stSearches'].forEach(id => setStat(id, 0, 'indisponível', '—'));
+  } finally {
+    statsLoading = false;
+    $('#panel').classList.remove('busy');
+    if (statsReloadPending) { statsReloadPending = false; loadStats(true); }
+  }
+}
+
+/* ---------- carga ---------- */
+async function loadUsers() {
+  if (usersCache === null) { skRows($('#usersList'), 6); skRows($('#homeUsers'), 3); }
+  try {
+    const result = await adminRequest('admin-users');
+    usersCache = Array.isArray(result.items) ? result.items : [];
+    ushown = 30;
+    renderUsers();
+    paintHome();
+  } catch (error) {
+    console.error('admin-users', error);
+    const msg = error && error.message ? error.message : 'Tente atualizar.';
+    for (const id of ['#usersList', '#homeUsers']) { const box = $(id); box.textContent = ''; box.appendChild(emptyBox('Não foi possível carregar os usuários', msg)); }
+    ['#stTotal', '#stActive', '#stToday', '#stRet'].forEach(id => setStat(id, 0, 'indisponível', '—'));
+    $('#chart').textContent = ''; $('#donut').textContent = '';
+  }
+}
+async function loadAll() {
+  $('#reload').classList.add('spin');
+  $('#panel').classList.add('busy');
+  if (embedsCache === null) skRows($('#homeEmbeds'), 2);
+  await Promise.all([loadUsers(), loadEmbeds()]);
+  if (currentTab === 'stats') await loadStats(true);
+  $('#reload').classList.remove('spin');
+  $('#panel').classList.remove('busy');
+}
+$('#reload').onclick = () => loadAll();
+$('#reload2').onclick = () => { loadAll(); setStatus('Atualizando…'); };
+$('#uq').addEventListener('input', () => { ushown = 30; renderUsers(); });
+$('#ufilter').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  ufilter = b.dataset.f;
+  $('#ufilter').querySelectorAll('.a-pill').forEach(p => p.classList.toggle('on', p === b));
+  ushown = 30; renderUsers();
+});
+$('#umore').onclick = () => { ushown += 30; renderUsers(); };
+$('#stUsersMore').onclick = () => { visShown += 20; renderActiveVisitors(); };
+$('#stRecentMore').onclick = () => { recShown += 40; renderRecent(); };
+setInterval(() => {
+  if (currentTab === 'stats' && !$('#panel').hidden && document.visibilityState === 'visible') loadStats(true);
+}, 60000);
+
+/* ondulação ao tocar (mesma do resto do site) */
+addEventListener('pointerdown', e => {
+  const t = e.target.closest && e.target.closest('.ap-nav button,.ap-ib,.ap-mrow,.a-pill,.a-btn,.a-go,.a-it');
+  if (!t) return;
+  const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
+  s.className = 'rpl';
+  s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+  t.classList.add('rpl-host'); t.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+}, { passive: true });
+
+prepareLogin();
+onUser(setView);
+redirectResult().catch(error => {
+  const message = $('#loginMsg');
+  if (message) message.textContent = error && error.message ? error.message : 'Não foi possível concluir o login.';
+});
+
+$('#loginBtn').onclick = async () => {
+  $('#loginMsg').textContent = '';
+  try {
+    await loginGoogle();
+  } catch (error) {
+    $('#loginMsg').textContent = error && error.message ? error.message : 'Não foi possível entrar.';
+  }
+};
+
+$('#logout').onclick = () => logout();
+$('#deniedOut').onclick = () => logout();
+$('#refresh').onclick = () => loadEmbeds();
+$('#copy').onclick = () => copyText($('#code').value);
+
+/* validade: seletor segmentado com pílula deslizante */
+const seg = $('#ttlSeg');
+const ttlBtns = Array.from(seg.querySelectorAll('button'));
+function setTtl(btn) {
+  ttlBtns.forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  seg.style.setProperty('--idx', ttlBtns.indexOf(btn));
+  form.elements.ttl.value = btn.dataset.ttl;
+}
+seg.addEventListener('click', e => { const b = e.target.closest('button[data-ttl]'); if (b) setTtl(b); });
+setTtl(ttlBtns.find(b => b.classList.contains('on')) || ttlBtns[3]);
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  const txt = $('#goTxt');
+  const data = new FormData(form);
+  const domain = cleanDomain(data.get('domain'));
+  const ttl = String(data.get('ttl') || '525600');
+  /* só site e validade: o resto é automático (SmartPlay, sempre registado) */
+  const source = 'smartplay';
+  const client = String(data.get('client') || '').trim().slice(0, 30);
+  if (!domain || domain === '*') {
+    setStatus('Site inválido. Exemplo: meusite.com', true);
+    return;
+  }
+  if (domain === 'xcreenflix.vercel.app') {
+    setStatus('Esse é o site principal; use o domínio do cliente.', true);
+    return;
+  }
+  const params = { client, domain, ttl, source, save: '1' };
+
+  button.disabled = true;
+  txt.textContent = 'Gerando…';
+  try {
+    const result = await adminRequest('site-key', params);
+    const saved = result.saved !== false;
+    showResult(result.url, { type: 'site', source, client, domain, ttl: Number(ttl), url: result.url, expires_at: result.expires_at, saved }, saved);
+    form.elements.domain.value = '';
+    form.elements.client.value = '';
+    if (saved) {
+      await loadEmbeds();
+      const found = (embedsCache || []).some(it => String(it.domain || '').toLowerCase() === domain);
+      setStatus(found ? 'Site registrado e confirmado na lista.' : 'Chave gerada, mas o site não apareceu na lista. Toque em atualizar.', !found);
+    } else {
+      setStatus(result.save_error || 'Chave gerada, mas não foi possível guardar no registro.', true);
+    }
+  } catch (error) {
+    const message = error && error.message ? error.message : 'Falha ao gerar a chave.';
+    console.error('site-key', error);
+    setStatus(message, true);
+  } finally {
+    button.disabled = false;
+    txt.textContent = 'Gerar chave';
+  }
+});
+</script>
+</body>
+</html>

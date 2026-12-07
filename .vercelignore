@@ -1,0 +1,6 @@
+server.py
+__pycache__/
+*.pyc
+.env
+.env.*
+PROBLEMAS-XCREENFLIX.md

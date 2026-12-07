@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1113">
+<meta name="robots" content="noindex,nofollow">
+<title>Abrir XcreenFlix</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 0%,#24201a 0,#0f1113 45%);color:#f6f6f6;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+  .card{width:min(420px,100%);text-align:center;padding:34px 26px 26px;border:1px solid #ffffff14;border-radius:22px;background:linear-gradient(180deg,#1c2023,#15181a);box-shadow:0 24px 70px #0008}
+  .logo{width:74px;height:74px;border-radius:20px;object-fit:cover;box-shadow:0 12px 30px #0007}
+  h1{margin:16px 0 6px;font-size:24px;letter-spacing:-.04em}
+  p{margin:0;color:#aeb5b8;font-size:13px}
+  .spinner{width:34px;height:34px;margin:22px auto;border:3px solid #ffffff1f;border-top-color:#f3a83b;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .actions{display:grid;gap:10px;margin-top:18px}
+  .btn{display:block;padding:13px 16px;border-radius:12px;text-decoration:none;font-weight:800;font-size:13px;transition:.15s}
+  .primary{background:#f3a83b;color:#171819}
+  .primary:active{transform:scale(.98)}
+  .ghost{border:1px solid #ffffff1f;color:#e8ebeb;background:#ffffff08}
+  .hint{margin-top:16px;font-size:11px;color:#7f898d}
+</style>
+<link rel="stylesheet" href="/css/shimmer.css"><link rel="stylesheet" href="/css/icons-compact.css"></head>
+<body>
+<main class="card">
+  <img class="logo" src="/icons/icon-192.png" alt="XcreenFlix">
+  <h1>XcreenFlix</h1>
+  <p id="status">Toque em “Abrir app” para continuar.</p>
+  <div class="spinner" aria-hidden="true"></div>
+  <div class="actions">
+    <a id="open" class="btn primary" href="#">Abrir app</a>
+    <a id="download" class="btn ghost" href="https://xcreenflix-livid.vercel.app/">Baixar APK</a>
+    <a class="btn ghost" href="/notificacoes.html">Ativar notificações</a>
+  </div>
+  <p class="hint">Se o app não abrir, toque em “Abrir app”. Se ainda não tiver o app, use “Baixar APK”.</p>
+</main>
+<noscript><meta http-equiv="refresh" content="2;url=https://xcreenflix-livid.vercel.app/"></noscript>
+<script>
+(function () {
+  'use strict';
+  var SITE = 'https://xcreenflix.vercel.app';
+  var APK = 'https://xcreenflix-livid.vercel.app/';
+  var params = new URLSearchParams(location.search);
+  var next = params.get('next') || '';
+  if (!next && (params.has('kind') || params.has('slug'))) {
+    next = '/detalhes.html?' + params.toString();
+  }
+  if (next && (!/^\/(?!\/)/.test(next) || next.indexOf('\\') >= 0)) next = '';
+  var target = next || (location.pathname + location.search);
+  if (target === '/open.html' || target.indexOf('/open.html?') === 0) target = '/';
+  var FALLBACK = next.indexOf('/detalhes.html') === 0 ? APK : SITE + target;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var inApp = !!(window.XFNative) || /;\s*wv\b/i.test(ua);
+  if (next && inApp) { location.replace(SITE + next); return; }
+  var route = target.replace(/^\/+/, '');
+  var INTENT = route
+    ? 'intent://' + route + '#Intent;scheme=xcreenflix;package=com.xcreeenflix;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(FALLBACK) + ';end'
+    : 'intent://launch#Intent;scheme=xcreenflix;package=com.xcreeenflix;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=' + encodeURIComponent(FALLBACK) + ';end';
+  var status = document.getElementById('status');
+  var openBtn = document.getElementById('open');
+  var download = document.getElementById('download');
+
+  function goDownload() {
+    status.textContent = 'A abrir a página de download…';
+    window.location.replace(APK);
+  }
+
+  function tryOpen(e) {
+    if (e) e.preventDefault();
+    if (!android) { window.location.replace(FALLBACK); return; }
+    status.textContent = 'A abrir o app… Se não abrir, toque em Abrir app.';
+    try { window.location.href = INTENT; } catch (err) { window.location.replace(FALLBACK); }
+  }
+
+  openBtn.addEventListener('click', tryOpen);
+  download.addEventListener('click', function (e) {
+    e.preventDefault();
+    goDownload();
+  });
+
+  if (!android) {
+    window.location.replace(FALLBACK);
+  } else if (next) {
+    setTimeout(tryOpen, 120);
+  }
+})();
+</script>
+</body>
+</html>

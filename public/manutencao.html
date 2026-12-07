@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>try{var __t=localStorage.getItem("xf-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<script>
+(function(){
+  try{
+    if(/[?&]embed=1\b/.test(location.search))return;
+    var qs=new URLSearchParams(location.search);
+    var app=/;\s*wv\b/i.test(navigator.userAgent||'')||!!window.XFNative;
+    try{if(/(?:^|;\s*)xf_app=/.test(document.cookie))app=true;}catch(e){}
+    var n=qs.get('next')||'';
+    if(!(n.charAt(0)==='/'&&n.charAt(1)!=='/'&&n.charAt(1)!=='\\')||/^\/(manutencao|maintenance)(\.html)?([?#/]|$)/i.test(n))n=app?'/index.html':'/';
+    function add(k,v){if(!(new RegExp('[?&]'+k+'=')).test(n))n+=(n.indexOf('?')>-1?'&':'?')+k+'='+v;}
+    if(app){add('nosplash','1');add('app','1');}
+    function go(){try{localStorage.removeItem('xf-maint-status');}catch(e){}location.replace(n);}
+    var c=null;try{c=JSON.parse(localStorage.getItem('xf-maint-status')||'null');}catch(e){}
+    if(c&&c.status&&typeof c.status!=='object'){try{localStorage.removeItem('xf-maint-status');}catch(e){}c=null;}
+    if(c&&c.active===false&&Date.now()-Number(c.ts||0)<30000){go();return;}
+    fetch('/api/sources?action=maintenance-status',{cache:'no-store',headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){var s=(j&&j.status&&typeof j.status==='object')?j.status:j;if(s&&typeof s==='object'&&(s.active===false||s.mode==='off'))go();}).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141417">
+<title>Manutenção · XcreenFlix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/maintenance.css">
+<script src="/js/maintenance.js" defer></script>
+<script src="/js/pwa.js" defer></script>
+</head>
+<body data-state="loading">
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="grid"></div></div>
+<main class="wrap">
+ <a class="brand" href="/" aria-label="XcreenFlix"><b>X</b>XcreenFlix</a>
+ <section class="card" id="card" aria-live="polite" aria-busy="true">
+  <span class="beam" aria-hidden="true"></span>
+  <div class="visual" aria-hidden="true">
+   <span class="halo"></span>
+   <svg class="vis v-maintenance" viewBox="-80 -70 160 140" fill="currentColor"><g class="gA"><path fill-rule="evenodd" d="M35.4 -6.3 L43.8 -4.4 L43.8 4.4 L35.4 6.3 L32.4 15.7 L38.0 22.2 L32.8 29.3 L25.0 25.9 L16.9 31.8 L17.7 40.3 L9.3 43.0 L5.0 35.7 L-5.0 35.7 L-9.3 43.0 L-17.7 40.3 L-16.9 31.8 L-25.0 25.9 L-32.8 29.3 L-38.0 22.2 L-32.4 15.7 L-35.4 6.3 L-43.8 4.4 L-43.8 -4.4 L-35.4 -6.3 L-32.4 -15.7 L-38.0 -22.2 L-32.8 -29.3 L-25.0 -25.9 L-16.9 -31.8 L-17.7 -40.3 L-9.3 -43.0 L-5.0 -35.7 L5.0 -35.7 L9.3 -43.0 L17.7 -40.3 L16.9 -31.8 L25.0 -25.9 L32.8 -29.3 L38.0 -22.2 L32.4 -15.7Z M13.0 0.0a13 13 0 1 0 -26 0a13 13 0 1 0 26 0Z" transform="translate(-14 10)"/></g><g class="gB"><path fill-rule="evenodd" d="M22.7 4.0 L28.0 7.7 L25.2 14.4 L18.8 13.2 L13.2 18.8 L14.4 25.2 L7.7 28.0 L4.0 22.7 L-4.0 22.7 L-7.7 28.0 L-14.4 25.2 L-13.2 18.8 L-18.8 13.2 L-25.2 14.4 L-28.0 7.7 L-22.7 4.0 L-22.7 -4.0 L-28.0 -7.7 L-25.2 -14.4 L-18.8 -13.2 L-13.2 -18.8 L-14.4 -25.2 L-7.7 -28.0 L-4.0 -22.7 L4.0 -22.7 L7.7 -28.0 L14.4 -25.2 L13.2 -18.8 L18.8 -13.2 L25.2 -14.4 L28.0 -7.7 L22.7 -4.0Z M8.0 0.0a8 8 0 1 0 -16 0a8 8 0 1 0 16 0Z" transform="translate(40 -26)"/></g><circle class="sp s1" cx="52" cy="40" r="2.6"/><circle class="sp s2" cx="-52" cy="-30" r="2"/><circle class="sp s3" cx="-4" cy="-52" r="1.8"/></svg>
+   <svg class="vis v-update" viewBox="-80 -70 160 140" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="rt" r="50" stroke-width="3" opacity=".18"/><circle class="ra" r="50" stroke-width="4" pathLength="100"/><g class="chev"><path d="M-17 6 0 -11 17 6" stroke-width="7"/><path class="c2" d="M-17 26 0 9 17 26" stroke-width="7"/></g><circle class="orbit" r="3.4" fill="currentColor" stroke="none" cx="50" cy="0"/></svg>
+   <svg class="vis v-online" viewBox="-80 -70 160 140" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="rt" r="50" stroke-width="3" opacity=".18"/><circle class="rd" r="50" stroke-width="4" pathLength="100"/><path class="ck" d="M-20 2 -6 16 22 -14" stroke-width="8" pathLength="100"/></svg>
+  </div>
+  <span class="tag" id="tag"><i></i><b id="tagTx">Verificando…</b></span>
+  <div class="skel" id="skel" aria-hidden="true"><span class="sk w1"></span><span class="sk w2"></span><span class="sk w3"></span></div>
+  <div class="body" id="body">
+   <h1 id="title" class="ttl"></h1>
+   <p class="lead" id="msg"></p>
+   <div class="dl" id="apkDl" hidden><div class="dl-top"><span id="apkDlTx">A transferir APK…</span><b id="apkDlPct">0%</b></div><div class="dl-bar" id="apkDlBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><small id="apkDlSub">A preparar download…</small></div>
+   <div class="cd" id="cd" hidden><div><b id="cdH">00</b><small>horas</small></div><span>:</span><div><b id="cdM">00</b><small>min</small></div><span>:</span><div><b id="cdS">00</b><small>seg</small></div></div>
+   <p class="cdTxt" id="cdTxt" hidden></p>
+   <div class="chips" id="chips"></div>
+   <div class="actions"><a class="btn p" id="apk" href="#" hidden>Baixar APK</a><a class="btn g" id="apkAlt" href="#" hidden>Baixar do servidor</a><a class="btn g" id="toHome" href="/" hidden>Ir para o site</a></div>
+   <p class="foot" id="foot"><i class="live"></i><span id="footTx">Esta página atualiza sozinha.</span></p>
+  </div>
+ </section>
+ <a class="staff" id="staff" href="/admin.html">Acesso da equipe</a>
+</main>
+</body>
+</html>

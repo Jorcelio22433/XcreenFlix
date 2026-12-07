@@ -1,0 +1,100 @@
+/* Destaque da home: cartazes em carrossel (hero card) */
+.hc{position:relative;isolation:isolate;overflow:hidden;padding:12px 0 56px;margin-bottom:-48px;pointer-events:none}
+.hc-track,.hc-dots,.hc-arrow{pointer-events:auto}
+.hc[hidden]{display:none}
+.hc-ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 0,#000 18%,#000 60%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 18%,#000 60%,transparent 100%)}
+.hc-ambient canvas{position:absolute;left:-17.5%;top:-17.5%;width:135%;height:135%;opacity:0;transition:opacity .35s ease;will-change:opacity}
+.hc-ambient canvas.on{opacity:.65}
+.hc-track{--cw:min(76vw,340px);--ch:calc(min(90vw,420px)*1.22);--gap:10px;position:relative;height:calc(var(--ch) + 28px);overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+.hc-track:active{cursor:grabbing}
+.hc-card{position:absolute;left:50%;top:6px;width:var(--cw);margin-left:calc(var(--cw)/-2);height:var(--ch);display:block;overflow:hidden;will-change:transform,opacity;-webkit-user-drag:none;border-radius:14px;background:var(--s1);border:1px solid #ffffff22;box-shadow:var(--e2);color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.hc-card.on{box-shadow:0 14px 26px -18px rgb(var(--gold-rgb,244 180 62)/.5),var(--e2)}
+.hc-img{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hc-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 42%,#000a 70%,#000e 100%)}
+.hc-kind,.hc-rate{position:absolute;top:12px;padding:6px 11px;border-radius:999px;font:700 12px/1 var(--fb);background:#000000a8;border:1px solid #ffffff26}
+.hc-kind{left:12px;letter-spacing:.05em;text-transform:uppercase}
+.hc-rate{right:12px;color:var(--gold2)}
+.hc-body{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:14px 14px 12px;min-width:0}
+.hc-title{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 clamp(17px,4.8vw,21px)/1.12 var(--fd);letter-spacing:-.02em;text-shadow:0 2px 14px #0008}
+.hc-meta{font:600 13px var(--fb);color:#ffffffc7}
+.hc-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;margin-top:8px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a;font:800 15.5px var(--fb)}
+.hc-cta svg{width:16px;height:16px;fill:currentColor}
+.hc-skel{border-color:var(--line)}.hc-skel .sk-b{position:absolute;inset:0;border-radius:0}
+.hc-dots{display:flex;justify-content:center;gap:7px;padding:0 0 8px}
+.hc-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#ffffff40;cursor:pointer;transition:width .3s,background .3s}
+@supports (background:color-mix(in srgb,red 50%,blue)){.hc-dot{background:color-mix(in srgb,var(--text) 25%,transparent)}}
+.hc-dot.on{width:22px;background:var(--gold)}
+.hc-arrow{display:none}
+@media(min-width:900px){
+  .hc{padding-top:22px}
+  .hc-track{--cw:320px;--ch:440px;--gap:20px}
+  .hc-arrow{display:grid;place-items:center;position:absolute;z-index:3;top:46%;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--nav,#000000b3);color:var(--text);font-size:24px;line-height:1;cursor:pointer}
+  .hc-arrow.prev{left:max(16px,calc(50% - 620px))}.hc-arrow.next{right:max(16px,calc(50% - 620px))}
+}
+/* ---------- tema claro: o card segue as cores do tema (branco em vez de preto) ---------- */
+:root[data-theme=light] .hc-card{color:var(--text);border-color:var(--line);background:var(--s1)}
+:root[data-theme=light] .hc-shade{background:linear-gradient(180deg,#fff0 40%,#ffffffcc 66%,#fffffff2 88%,#fff 100%)}
+:root[data-theme=light] .hc-title{text-shadow:none}
+:root[data-theme=light] .hc-meta{color:var(--mut)}
+:root[data-theme=light] .hc-kind,:root[data-theme=light] .hc-rate{background:#ffffffd9;border-color:var(--line);color:var(--text)}
+:root[data-theme=light] .hc-rate{color:var(--goldtxt,#8a5a00)}
+@media(prefers-reduced-motion:reduce){.hc-card,.hc-dot,.hc-ambient canvas{transition:none}}
+.hc-btint{display:none}
+/* celular: destaque de ponta a ponta, colado na faixa de cima; a imagem se dissolve na cor do cartaz em cima e embaixo */
+@media(max-width:899px){
+  .hc{padding:0 0 96px;margin-bottom:-88px}
+  .hc-ambient{-webkit-mask-image:linear-gradient(#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(#000 0,#000 80%,transparent 100%)}
+  .hc-ambient canvas.on{opacity:.7;filter:saturate(1.8) brightness(.7)}
+  .hc-ambient{display:none}
+  .hc-btint{display:block;position:absolute;left:0;right:0;bottom:0;width:100%;height:300px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;image-rendering:auto;-webkit-mask-image:linear-gradient(transparent 0,#000 24%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 24%,rgba(0,0,0,.55) 62%,transparent 100%)}
+  .hc-btint.on{opacity:.62}
+  .hc-shade{background:linear-gradient(180deg,#0000 40%,#0009 68%,#000a 84%,#0000 100%)}
+  .hc-track{--cw:100%;--ch:calc(min(100vw,460px)*.78 + 40px);--gap:0px;height:var(--ch)}
+  .hc-card{top:0;border-radius:0;border:0;background:transparent;-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 84%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 5%,#000 84%,transparent 100%)}
+  .hc-card.on{box-shadow:none}
+  .hc-kind,.hc-rate{top:20px}
+  .hc-body{padding:12px 16px 54px}
+  .hc-cta{height:40px;margin-top:6px}
+  .hc-dots{position:relative;z-index:2;margin-top:-34px;padding:0 0 6px}
+}
+/* menu de cima com o carregamento de cor do destaque atual */
+.nav-tint{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.nav-tint.on{opacity:.6}
+.nav .nav-inner{position:relative;z-index:1}
+:root[data-theme=light] .nav-tint.on{opacity:.3}
+
+/* ---------- sem destaque colorido: o fundo do banner e do menu seguem as cores do site ---------- */
+.hc-ambient,.hc-btint,.nav-tint,.nav-tint.on,.hc-btint.on{display:none!important;opacity:0!important}
+.hc-card,.hc-card.on{box-shadow:none}
+.hc-ambient canvas.on{opacity:0}
+/* celular: o fim do banner dissolve rápido na cor de fundo do site e os pontinhos ficam abaixo, em fundo liso (sem transparência por trás) */
+@media(max-width:899px){
+  .hc{padding:0 0 12px;margin-bottom:0;background:transparent}
+  .hc-card{-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 90%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 5%,#000 90%,transparent 100%)}
+  .hc-shade{background:linear-gradient(180deg,#0000 40%,#0009 68%,#000b 100%)}
+  .hc-body{padding:12px 16px 44px}
+  .hc-dots{position:relative;z-index:2;margin-top:6px;padding:0 0 6px;background:var(--bg)}
+  .hc-dot{background:#ffffff59}
+  .hc-dot.on{background:var(--gold)}
+}
+/* celular: a imagem termina numa cor lisa igual ao fundo do site (sem restinho de imagem translúcida embaixo do botão) */
+@media(max-width:899px){
+  .hc-card{-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 100%);mask-image:linear-gradient(transparent 0,#000 5%,#000 100%)}
+  .hc-shade{background:linear-gradient(180deg,#0000 38%,#0008 60%,var(--bg) 100%)}
+  .hc-body{padding:12px 16px 22px}
+  .hc-dots{margin-top:0;padding:4px 0 6px}
+}
+/* celular: menos espaço entre o banner (pontinhos) e a primeira lista (Continuar a Ver) */
+@media(max-width:899px){
+  .hc{padding-bottom:4px}
+  .hc+main>.row:first-child,.hc+main>.row.cw:first-child{margin-top:10px}
+}
+/* celular: imagem menor (mostra o cartaz inteiro em largura, sem ampliar) e fim do banner sem corte, nos temas escuro e claro */
+@media(max-width:899px){
+  .hc-img{inset:0 0 auto 0;height:68%;object-position:center 20%;-webkit-mask-image:linear-gradient(#000 68%,transparent 100%);mask-image:linear-gradient(#000 68%,transparent 100%)}
+  .hc-shade{background:linear-gradient(180deg,#0000 45%,#0007 62%,color-mix(in srgb,var(--bg) 85%,transparent) 84%,var(--bg) 100%)}
+  :root[data-theme=light] .hc-card{background:transparent;border:0}
+  :root[data-theme=light] .hc-shade{background:linear-gradient(180deg,#0000 45%,color-mix(in srgb,var(--bg) 55%,transparent) 62%,color-mix(in srgb,var(--bg) 90%,transparent) 84%,var(--bg) 100%)}
+  :root[data-theme=light] .hc-dot{background:#12151c33}
+  :root[data-theme=light] .hc-dot.on{background:var(--gold)}
+}

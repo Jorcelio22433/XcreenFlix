@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>try{var __t=localStorage.getItem("xf-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<script>/* tela de abertura: na primeira entrada de cada sessão passa por /splash.html e volta para cá */
+(function(){try{var q=location.search;if(/[?&]nosplash\b/.test(q)||sessionStorage.getItem("xf-splash")||window.top!==window.self||/bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent))return;location.replace("/splash.html?next="+encodeURIComponent(location.pathname+q+location.hash))}catch(e){}})()</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="/js/fit.js"></script><script src="/js/perf.js"></script><script src="/js/lock.js"></script>
+<title>XcreenFlix — Filmes, Séries, Animes, Doramas e Novelas</title>
+<meta name="description" content="XcreenFlix: seu catálogo de filmes, séries, animes, doramas e novelas. Dublado e legendado, com temporadas e episódios organizados e tudo em um só lugar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XcreenFlix">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="XcreenFlix — Filmes, Séries, Animes, Doramas e Novelas">
+<meta property="og:description" content="XcreenFlix: seu catálogo de filmes, séries, animes, doramas e novelas. Dublado e legendado, com temporadas e episódios organizados e tudo em um só lugar.">
+<meta property="og:image" content="https://xcreenflix.vercel.app/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo do XcreenFlix: um X neon vermelho sobre fundo preto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XcreenFlix — Filmes, Séries, Animes, Doramas e Novelas">
+<meta name="twitter:description" content="XcreenFlix: seu catálogo de filmes, séries, animes, doramas e novelas. Dublado e legendado, com temporadas e episódios organizados e tudo em um só lugar.">
+<meta name="twitter:image" content="https://xcreenflix.vercel.app/assets/og-image.jpg">
+
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/cards.css"><link rel="stylesheet" href="/css/style.css">
+<script src="/js/watch.js"></script><script src="/js/nav.js"></script><script src="/js/home-prefs.js"></script><script src="/js/menu.js"></script><script src="/js/tutorial.js" defer></script><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XcreenFlix"><meta name="apple-mobile-web-app-status-bar-style" content="black"><script src="/js/pwa.js"></script><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/polish.css"><link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/shimmer.css">
+<link rel="stylesheet" href="/css/popup.css"><script src="/js/popup.js" defer></script>
+<link rel="stylesheet" href="/css/home-compact.css"><link rel="stylesheet" href="/css/hero-card.css?v=27"><link rel="stylesheet" href="/css/icons-compact.css"><script src="/js/analytics.js" defer></script></head>
+<body data-no-bell>
+<div class="bg-orbs"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span></div>
+<header class="nav"><canvas id="navTint" class="nav-tint" width="96" height="24" aria-hidden="true"></canvas><div class="nav-inner"><a class="brand" href="#inicio"><span class="dot"></span><span>XCREEN<b>FLIX</b></span></a><nav class="nav-links"><a class="nav-link active" href="#inicio">Início</a><a class="nav-link" href="#filmes">Filmes</a><a class="nav-link" href="#series">Séries</a><a class="nav-link" href="#animes">Animes</a><a class="nav-link" href="#doramas">Doramas</a><a class="nav-link" href="#novelas">Novelas</a><a class="nav-link" href="/jogos/">Jogos</a><a class="nav-link" href="/shots.html">Shots</a><a class="nav-link" href="/generos.html">Gêneros</a></nav><form class="search" onsubmit="return false"><span class="search-ico">⌕</span><input id="search" type="search" placeholder="Buscar título…"></form><a class="theme-btn" id="setBtn" href="/configuracoes.html" aria-label="Definições" title="Definições"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></a><button type="button" class="burger" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div></header>
+<style>
+.sharebar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;width:100%;box-sizing:border-box;margin:0;min-height:52px;padding:8px 48px 8px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:radial-gradient(120% 140% at 100% 0,rgb(var(--gold-rgb,244 180 62)/.16),transparent 62%),radial-gradient(90% 120% at 0 100%,rgb(var(--gold-rgb,244 180 62)/.07),transparent 70%),var(--bg);color:var(--text);animation:sbIn .35s ease both;overflow:hidden}
+.sharebar[hidden]{display:none}
+.sharebar.out{animation:sbOut .25s ease forwards}
+.sb-txt{flex:1 1 auto;min-width:0;text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-btn{flex:none;display:inline-flex;align-items:center;border:1px solid rgb(var(--gold-rgb,244 180 62)/.45);background:rgb(var(--gold-rgb,244 180 62)/.1);color:var(--goldtxt,var(--gold));cursor:pointer;height:34px;padding:0 12px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.sb-btn:active{opacity:.6}
+.sb-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);flex:none;border:0;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--mut);font-size:16px;line-height:1}
+.sb-x:active{background:#ffffff1f}
+@keyframes sbIn{from{opacity:0}to{opacity:1}}
+@keyframes sbOut{to{opacity:0;min-height:0;height:0;padding:0;border-width:0}}
+@media(prefers-reduced-motion:reduce){.sharebar,.sharebar.out{animation:none}}
+</style>
+<div id="shareBar" class="sharebar" role="region" aria-label="Compartilhar o site" hidden><div class="sb-txt">Gostou da XcreenFlix?</div><button id="sbShare" class="sb-btn" type="button">Compartilhar ›</button><button id="sbClose" class="sb-x" type="button" aria-label="Fechar">✕</button></div>
+<script>(function(){
+var bar=document.getElementById('shareBar');if(!bar)return;
+var K='xf:share-bar',DAY=864e5;
+function snooze(d){try{localStorage.setItem(K,String(Date.now()+d*DAY))}catch(e){}}
+function snoozed(){try{return Number(localStorage.getItem(K)||0)>Date.now()}catch(e){return false}}
+if(!snoozed())bar.hidden=false;
+function closeBar(){bar.classList.add('out');setTimeout(function(){bar.hidden=true},300)}
+document.getElementById('sbClose').addEventListener('click',function(){snooze(14);closeBar()});
+var btn=document.getElementById('sbShare'),url='https://xcreenflix-livid.vercel.app/',txt='Veja a XcreenFlix: filmes, séries e animes num só lugar!';
+function flash(t){var o=btn.textContent;btn.textContent=t;setTimeout(function(){btn.textContent=o},2000)}
+function legacy(){try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,999);var ok=document.execCommand('copy');document.body.removeChild(ta);flash(ok?'Link copiado ✓':'Copie: '+url)}catch(e){flash('Copie: '+url)}}
+function copy(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){flash('Link copiado ✓')},legacy)}else legacy()}
+btn.addEventListener('click',function(){
+  try{if(window.XFNative&&typeof window.XFNative.share==='function'){window.XFNative.share('XcreenFlix',txt+'\n'+url);return}}catch(e){}
+  if(navigator.share){navigator.share({title:'XcreenFlix',text:txt,url:url}).then(function(){},function(e){if(!e||e.name!=='AbortError')copy()})}
+  else copy();
+});
+})();</script>
+<section id="inicio" class="hc hc-loading" aria-label="Destaques"><div id="hcAmbient" class="hc-ambient" aria-hidden="true"></div><canvas id="hcBtint" class="hc-btint" width="1" height="1" aria-hidden="true"></canvas><button id="heroPrev" class="hc-arrow prev" type="button" aria-label="Anterior">‹</button><button id="heroNext" class="hc-arrow next" type="button" aria-label="Seguinte">›</button><div id="hcTrack" class="hc-track" role="list"><div class="hc-card hc-skel on" aria-hidden="true"><i class="sk-b"></i></div></div><div id="hcDots" class="hc-dots" role="tablist" aria-label="Destaques"></div></section>
+<main><section id="cw" class="row cw" hidden><div class="neweps-head"><div><h2>Continuar a Ver</h2><p>retome de onde você parou</p></div></div><div class="carousel-wrap"><div id="cwList" class="carousel cw-list"></div></div></section><section id="ultimos-episodios" class="row"><div class="neweps-head"><div><h2>Novos Episódios</h2><p>saíram episódios das suas séries</p></div><a class="more" href="/episodios.html">Ver mais ›</a></div><div class="carousel-wrap"><button class="rail-arrow prev" data-target="episodes">‹</button><div id="episodes" class="carousel"></div><button class="rail-arrow next" data-target="episodes">›</button></div></section><section id="lancamentos" class="row"><div class="section-head"><h2>Acabou de Chegar</h2><a class="more" href="/explorar.html?collection=launches">Ver tudo →</a></div><div class="carousel-wrap"><div id="launchRail" class="carousel"></div></div></section>
+<section id="top10" class="row"><div class="section-head"><div><h2>Top 10 XcreenFlix</h2><p class="subhead">os títulos em destaque na plataforma</p></div></div><div class="top10-filters" role="group" aria-label="Filtrar Top 10"><button class="top10-filter active" data-top-kind="all">Tudo</button><button class="top10-filter" data-top-kind="movie">Filmes</button><button class="top10-filter" data-top-kind="series">Séries</button><button class="top10-filter" data-top-kind="anime">Animes</button><button class="top10-filter" data-top-kind="dorama">Doramas</button><button class="top10-filter" data-top-kind="novela">Novelas</button></div><div id="top10List" class="top10-list"></div></section>
+<div id="extraSections"></div>
+<section id="filmes" class="row"><div class="section-head"><h2>Filmes para Ver</h2><a class="more" href="/explorar.html?kind=movie">Ver tudo →</a></div><div class="carousel-wrap"><div id="movies" class="carousel"></div></div></section><section id="series" class="row"><div class="section-head"><h2>Séries Imperdíveis</h2><a class="more" href="/explorar.html?kind=series">Ver tudo →</a></div><div class="carousel-wrap"><div id="seriesRail" class="carousel"></div></div></section><section id="animes" class="row"><div class="section-head"><h2>Animes em Destaque</h2><a class="more" href="/explorar.html?kind=anime">Ver tudo →</a></div><div class="carousel-wrap"><div id="animesRail" class="carousel"></div></div></section><section id="doramas" class="row"><div class="section-head"><h2>Doramas para Maratonar</h2><a class="more" href="/explorar.html?kind=dorama">Ver tudo →</a></div><div class="carousel-wrap"><div id="doramasRail" class="carousel"></div></div></section><section id="novelas" class="row"><div class="section-head"><h2>Novelas em Destaque</h2><a class="more" href="/explorar.html?kind=novela">Ver tudo →</a></div><div class="carousel-wrap"><div id="novelasRail" class="carousel"></div></div></section>
+<section id="romance-turco" class="row"><div class="section-head"><h2>Romances Turcos</h2><a class="more" href="/explorar.html?collection=turco">Ver tudo →</a></div><div class="carousel-wrap"><div id="turcoRail" class="carousel"></div></div></section>
+<section id="animes-dublados" class="row"><div class="section-head"><h2>Animes em Português</h2><a class="more" href="/explorar.html?kind=anime&collection=dubbed">Ver tudo →</a></div><div class="carousel-wrap"><div id="dubRail" class="carousel"></div></div></section></main>
+<nav class="bottom-nav" aria-label="Navegação principal"><a class="active" href="#inicio" data-view="home"><span class="nav-icon"><svg class="ni ni-home" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V19a1.5 1.5 0 0 0 1.5 1.5h3V15h4v5.5h3a1.5 1.5 0 0 0 1.5-1.5V9.6"/></svg></span><span>Início</span></a><a href="/jogos/"><span class="nav-icon"><svg class="ni ni-trophy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6"/></svg></span><span>Jogos</span></a><a href="/generos.html"><span class="nav-icon"><svg class="ni ni-tag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg></span><span>Gêneros</span></a><a href="/shots.html"><span class="nav-icon"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg></span><span>Shots</span></a><a href="/favoritos.html"><span class="nav-icon"><svg class="ni ni-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>Favoritos</span></a><a href="/conta.html"><span class="nav-icon"><svg class="ni ni-user" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.4a6.5 6.5 0 0 1 11.6 0"/></svg></span><span>Conta</span></a></nav>
+<script>
+let heroes=[];setTimeout(function(){var s=document.getElementById('inicio');if(s){s.classList.remove('hc-loading');if(!heroes.length)s.hidden=true}},12000);
+let items=[];
+const HOME_MEDIA={};
+function mediaOverride(x){if(!x)return null;const k=`${x.kind||''}:${x.slug||''}`;return HOME_MEDIA[k]||HOME_MEDIA[x.slug]||HOME_MEDIA[x.title]||HOME_MEDIA[String(x.title||'').toLowerCase()]||null}
+const TMDB_IMG='https://image.tmdb.org/t/p/';
+const XF_IMG='/img/tmdb/';
+function tmdbUrl(v,size){try{if(window.xfQualSize)size=window.xfQualSize(size)}catch(e){}v=String(v||'').trim();if(!v)return '';if(v.startsWith(XF_IMG))return v.replace(/^\/img\/tmdb\/(?:w\d+|h\d+|original)\//,XF_IMG+size+'/');if(v.startsWith('/'))return XF_IMG+size+v;const m=/^https?:\/\/image\.tmdb\.org\/t\/p\/(?:w\d+|h\d+|original)\/(.+)$/i.exec(v);if(m)return XF_IMG+size+'/'+m[1];if(/^https?:\/\//i.test(v)||v.startsWith('data:'))return v;return v}
+function posterOf(x,size){size=size||'w342';const o=mediaOverride(x);if(typeof o==='string')return tmdbUrl(o,size);return tmdbUrl((o&&(o.poster||o.poster_path||o.posterUrl))||x.poster||x.poster_path||(o&&(o.background||o.backdrop||o.backdrop_path||o.backdropUrl))||x.backdrop||x.backdrop_path,size)}
+function backdropOf(x){const o=mediaOverride(x);if(typeof o==='string')return tmdbUrl(o,'w1280');return tmdbUrl((o&&(o.background||o.backdrop||o.backdrop_path||o.backdropUrl))||x.backdrop||x.backdrop_path||(o&&(o.poster||o.poster_path))||x.poster||x.poster_path,'w1280')}
+const LIST_TITLES={'CONTINUAR ASSISTINDO':'Continuar a Ver','ÚLTIMOS EPISÓDIOS':'Novos Episódios','LANÇAMENTOS':'Acabou de Chegar','TOP 10 DE HOJE':'Top 10 XcreenFlix','TOP 10 MAIS VISTOS':'Top 10 da Semana','EM ALTA':'Em Alta na XcreenFlix','FILMES':'Filmes para Ver','SÉRIES':'Séries Imperdíveis','ANIMES':'Animes em Destaque','DORAMAS':'Doramas para Maratonar','NOVELAS':'Novelas em Destaque','ROMANCE TURCO':'Romances Turcos','ANIMES DUBLADOS':'Animes em Português'};
+function listTitle(t){const k=String(t||'').trim().toUpperCase();return LIST_TITLES[k]||t}
+const API='/api/list';
+const apiPages={movie:1,series:1,anime:1,dorama:1,novela:1};
+const apiTotals={movie:1,series:1,anime:1,dorama:1,novela:1};
+const apiTypes={movie:'movies',series:'series',anime:'animes',dorama:'doramas',novela:'novelas'};
+const apiLoaded=new Set();
+function normalize(x){return {kind:x.kind||x.type,slug:x.slug,title:x.title||x.name||x.slug,year:x.year||'',rating:Number(x.rating||0),poster:x.poster||x.poster_path||'',backdrop:x.backdrop||x.backdrop_path||x.poster||x.poster_path||''}}
+async function fetchJson(url,tries=2){
+  let last;
+  for(let i=0;i<tries;i++){
+    const ctl=('AbortController' in window)?new AbortController():null;
+    const timer=ctl?setTimeout(()=>ctl.abort(),18000):null;
+    try{
+      const r=await fetch(url,{headers:{Accept:'application/json'},signal:ctl?ctl.signal:undefined});
+      if(timer)clearTimeout(timer);
+      if(!r.ok)throw Error(`HTTP ${r.status}`);
+      return await r.json();
+    }catch(e){
+      last=e;
+      if(timer)clearTimeout(timer);
+      if(i+1<tries)await new Promise(x=>setTimeout(x,600*(i+1)));
+    }
+  }
+  throw last;
+}
+async function loadType(kind,page=1){
+  const d=await fetchJson(`${API}?page=${page}&type=${apiTypes[kind]}`);
+  if(!Array.isArray(d.items))throw Error(d.message||d.error||`Resposta inválida para ${kind}`);
+  apiTotals[kind]=Number(d.total_pages||1);apiPages[kind]=Number(d.page||page);
+  const fresh=d.items.map(x=>normalize({...x,kind:x.kind||kind})).filter(x=>x.slug&&x.title);
+  if(fresh.length){
+    const other=items.filter(x=>x.kind!==kind);
+    const merged=new Map(items.filter(x=>x.kind===kind).map(x=>[x.slug,x]));
+    for(const x of fresh)merged.set(x.slug,{...merged.get(x.slug),...x});
+    items=[...other,...merged.values()];
+  }
+  apiLoaded.add(kind);return fresh;
+}
+const EPISODE_PATHS={movie:'filmes',series:'series',anime:'animes',dorama:'doramas',novela:'novelas'};
+function relativeDate(value){if(!value)return '';const date=new Date(value);if(Number.isNaN(date.getTime()))return '';const now=new Date();const day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();const days=Math.round((day(now)-day(date))/86400000);if(days<=0)return 'Hoje';if(days===1)return 'Ontem';if(days<=30)return `há ${days} dias`;return `${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')}/${date.getFullYear()}`}
+function episodeHref(e){const content=e.content||{};return `/detalhes.html?kind=${EPISODE_PATHS[content.kind]||'filmes'}&slug=${encodeURIComponent(content.slug)}&season=${e.season_number}&episode=${e.episode_number}`}
+const EP_CACHE_KEY='xf-episodes-v1';
+function readEpisodeCache(){try{const v=JSON.parse(localStorage.getItem(EP_CACHE_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function saveEpisodeCache(v){try{localStorage.setItem(EP_CACHE_KEY,JSON.stringify(v))}catch{}}
+async function loadEpisodes(){
+ const cached=readEpisodeCache();if(cached.length){episodes=cached;fillEpisodes()}
+ try{
+  const data=await fetchJson(`${API}?kind=episodes&page=1&light=1`);
+  const fresh=(Array.isArray(data.items)?data.items:[]).slice(0,12).map(e=>({id:e.id,title:e.content?.title||'',still:e.still||e.content?.poster||'',season:e.season_number,episode:e.episode_number,time:relativeDate(e.available_at),url:episodeHref(e)}));
+  if(fresh.length){episodes=fresh;saveEpisodeCache(fresh);fillEpisodes()}
+ }catch(e){if(!episodes.length){episodes=[];fillEpisodes()}}
+}
+async function loadHomeSections(){
+ try{
+  const data=await fetchJson('/api/home');
+  if(Array.isArray(data.featured)&&data.featured.length)featured=data.featured;
+  if(Array.isArray(data.launches)&&data.launches.length)launches=data.launches;
+  if(Array.isArray(data.top10)&&data.top10.length)top10=data.top10;
+  if(Array.isArray(data.sections)&&data.sections.length)homeSections=data.sections;
+  homeLoaded=true;
+  buildHeroes();
+  fillAllRails();
+ }catch(e){console.warn('Listas da home:',e&&e.message?e.message:e);homeLoaded=true;if(!heroes.length)buildHeroes();renderTop10()}
+}
+function showLoadButton(){const grid=document.querySelector('#grid');if(!grid)return;let b=document.querySelector('#loadMore');if(!b){b=document.createElement('button');b.id='loadMore';b.className='btn btn-ghost';b.textContent='Carregar mais';grid.after(b);b.onclick=async()=>{const selected=document.querySelector('.filter.active').dataset.kind;const kinds=selected==='all'?['movie','series','anime','dorama','novela']:[selected];b.disabled=true;b.textContent='Carregando…';try{for(const k of kinds){if(apiPages[k]<apiTotals[k])await loadType(k,apiPages[k]+1)}render()}catch(e){}b.disabled=false;updateLoadButton()}}updateLoadButton()}
+function updateLoadButton(){const b=document.querySelector('#loadMore'),active=document.querySelector('.filter.active');if(!b||!active)return;const selected=active.dataset.kind;const kinds=selected==='all'?['movie','series','anime','dorama','novela']:[selected];b.hidden=!kinds.some(k=>apiPages[k]<apiTotals[k])}
+let episodes=[];
+async function loadCatalog(){
+  const status=document.querySelector('#meta');
+  fillAllRails();render();showLoadButton();
+  const kinds=['movie','series','anime','dorama','novela'];
+  const results=await Promise.allSettled(kinds.map(k=>loadType(k,1)));
+  fillAllRails();render();updateLoadButton();
+  if(!heroes.length)buildHeroes();
+  const failed=results.map((r,i)=>r.status==='rejected'?`${kinds[i]}: ${r.reason?.message||'falhou'}`:null).filter(Boolean);
+  if(failed.length){console.warn('Falhas ao carregar catálogos:',failed);if(status)status.title='Algumas categorias não carregaram: '+failed.join(' | ');}
+}
+let heroIndex=0,heroPos=0,heroTimer=null,heroEndT=0,heroTouch=false,heroesDetailsKey='';
+function heroPaint(sel,key,field){const host=document.querySelector(sel);if(!host)return;if(host.dataset.k!==key||host.children.length!==heroes.length){host.innerHTML=heroes.map((x,i)=>`<img class="${i===heroIndex?'on':''}" src="${x[field]}" alt="" loading="${i===heroIndex?'eager':'lazy'}" decoding="async" fetchpriority="${i===heroIndex?'high':'low'}">`).join('');host.dataset.k=key}else{const imgs=host.children;for(let i=0;i<imgs.length;i++)imgs[i].classList.toggle('on',i===heroIndex)}}
+let heroCur=0,heroAnim=0,heroTarget=null,heroStride=300,heroZoom=1,hcSt=[],hcRaf=0,hcDragging=false;
+function hcCardHtml(h,i){
+  const kind=String((h.meta||'').split(' · ')[0]||'Destaque');
+  const sub=[h.year].concat((h.genres||[]).slice(0,2)).filter(Boolean).join(' · ');
+  const rate=h.rating&&h.rating!=='—'?`<span class="hc-rate">★ ${esc(h.rating)}</span>`:'';
+  return `<a class="hc-card" role="listitem" data-i="${i}" draggable="false" href="${esc(detailFromUrl(h.url))}" aria-label="${esc(h.title)}"><img class="hc-img" src="${esc(h.poster||h.bg)}" alt="" draggable="false" loading="eager"${i===0?' fetchpriority="high"':''} decoding="async"><span class="hc-shade"></span><span class="hc-kind">${esc(kind)}</span>${rate}<span class="hc-body"><strong class="hc-title">${esc(h.title)}</strong><span class="hc-meta">${esc(sub)}</span><span class="hc-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Assistir</span></span></a>`;
+}
+/* brilho de fundo: a imagem é reduzida para um mini-desenho e esticada pelo navegador, o que dá o mesmo efeito de desfoque sem o filtro pesado */
+function hcTintNav(src){
+  return; /* sem tinta colorida: fundo segue o tema do site */
+  if(!src)return;
+  const n=document.getElementById('navTint');
+  if(n)try{const x=n.getContext('2d');x.clearRect(0,0,n.width,n.height);x.drawImage(src,0,0,96,120,0,0,96,24);n.classList.add('on')}catch(_){}
+  /* fundo de baixo: UMA cor lisa (média do cartaz), sem desenho nenhum */
+  const b=document.getElementById('hcBtint');
+  if(b)try{
+    const t=document.createElement('canvas');t.width=t.height=8;
+    const tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(src,0,0,96,120,0,0,8,8);
+    const x=b.getContext('2d');x.imageSmoothingQuality='high';x.clearRect(0,0,1,1);x.drawImage(t,0,0,8,8,0,0,1,1);b.classList.add('on');
+  }catch(_){}
+}
+function hcAmbientPaint(key){
+  return; /* sem brilho colorido */
+  const host=document.querySelector('#hcAmbient');if(!host)return;
+  if(host.dataset.k!==key||host.children.length!==heroes.length){
+    host.innerHTML='';host.dataset.k=key;
+    const idle=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:2500})):(f=>setTimeout(f,160));
+    const order=heroes.map((_,i)=>i).sort((a,b)=>(a===heroIndex?-1:a)-(b===heroIndex?-1:b));
+    heroes.forEach((x,i)=>{const cv=document.createElement('canvas');cv.width=96;cv.height=120;if(i===heroIndex)cv.className='on';host.appendChild(cv)});
+    /* uma de cada vez, só quando a página está ociosa: antes eram 6 imagens grandes decodificadas juntas na abertura (a tela "prendia") */
+    order.forEach((i,k)=>{
+      const x=heroes[i],cv=host.children[i];if(!cv)return;
+      const run=()=>{
+        if(host.dataset.k!==key)return;
+        const im=new Image();im.decoding='async';
+        const draw=()=>{try{
+          if(host.dataset.k!==key)return;
+          let sx=0,sy=0,sw=im.naturalWidth,sh=im.naturalHeight;const ar=.8;if(!sw||!sh)return;
+          if(sw/sh>ar){const nw=sh*ar;sx=(sw-nw)/2;sw=nw}else{const nh=sw/ar;sy=(sh-nh)/2;sh=nh}
+          const a=document.createElement('canvas');a.width=48;a.height=60;
+          const ac=a.getContext('2d');ac.imageSmoothingQuality='high';ac.drawImage(im,sx,sy,sw,sh,0,0,48,60);
+          const b=document.createElement('canvas');b.width=12;b.height=15;
+          const bc=b.getContext('2d');bc.imageSmoothingQuality='high';bc.drawImage(a,0,0,12,15);
+          const c=cv.getContext('2d');c.imageSmoothingQuality='high';
+          try{c.filter='saturate(1.5)'}catch(_){}
+          c.drawImage(b,0,0,96,120);
+          if(cv.classList.contains('on'))hcTintNav(cv);
+        }catch(_){}};
+        im.onload=()=>{if(im.decode){im.decode().then(draw,draw)}else draw()};
+        im.src=x.poster||x.bg;
+      };
+      if(k===0)setTimeout(run,0);else idle(()=>setTimeout(run,k*120));
+    });
+  }else{[...host.children].forEach((c,i)=>c.classList.toggle('on',i===heroIndex))}
+}
+let hcMarkT=0;
+function hcMarkCards(){document.querySelectorAll('#hcTrack .hc-card').forEach((c,i)=>c.classList.toggle('on',i===heroIndex))}
+function hcMark(now){
+  document.querySelectorAll('#hcDots .hc-dot').forEach((d,i)=>{d.classList.toggle('on',i===heroIndex);d.setAttribute('aria-selected',i===heroIndex?'true':'false')});
+  const am=document.querySelector('#hcAmbient');if(am)[...am.children].forEach((im,i)=>im.classList.toggle('on',i===heroIndex));if(am&&am.children[heroIndex])hcTintNav(am.children[heroIndex]);
+  /* a sombra dourada muda de card: repintar isso NO MEIO do movimento causava o "engasgo" quando o card troca → espera o movimento acalmar */
+  clearTimeout(hcMarkT);
+  if(now===true)hcMarkCards();else hcMarkT=setTimeout(hcMarkCards,140);
+}
+/* roda: cada card fica a (posição - heroCur) passos do centro, contado em círculo; não existe começo nem fim */
+function hcStride(t){const c=t.querySelector('.hc-card'),g=parseFloat(getComputedStyle(t).getPropertyValue('--gap'))||10;return(c?c.offsetWidth:300)+g}
+function hcWrap(d,n){return d-Math.round(d/n)*n}
+function hcMeasure(){
+  const t=document.querySelector('#hcTrack');if(!t)return;
+  heroStride=hcStride(t);
+  /* o fit.js aplica zoom CSS no <html>: o dedo anda em pixels da tela e os cards em pixels "com zoom" */
+  const w=t.offsetWidth,r=t.getBoundingClientRect().width;heroZoom=(w>0&&r>0)?r/w:1;
+  if(!(heroZoom>0.2&&heroZoom<5))heroZoom=1;
+}
+/* recalcula tudo (girar a tela, mudar o zoom, mudar o tamanho): medidas novas + posições novas */
+function hcRefresh(){hcMeasure();hcSt=[];hcLayout();hcSettle()}
+/* rede de segurança: se o card ficou parado entre dois destaques (sem animação e sem dedo), encaixa no mais próximo */
+function hcSettle(){
+  const n=heroes.length;if(n<2||hcDragging)return;
+  if(heroTarget!==null&&Math.abs(heroTarget-heroCur)>1e-3)return; /* animação em andamento */
+  if(Math.abs(heroCur-Math.round(heroCur))>1e-3){hcAnimate(Math.round(heroCur),180)}
+}
+function hcSchedule(){if(hcRaf)return;hcRaf=requestAnimationFrame(()=>{hcRaf=0;hcLayout();hcSync()})}
+function hcLayout(){
+  const t=document.querySelector('#hcTrack'),n=heroes.length;if(!t||!n||t.children.length!==n)return;
+  const st=heroStride,cs=t.children;
+  for(let i=0;i<n;i++){
+    const c=cs[i],d=n>1?hcWrap(i-heroCur,n):0,a=Math.abs(d);
+    let q=hcSt[i];if(!q)q=hcSt[i]={v:'',o:-1,h:null,p:null,z:null};
+    if(a>1.7){if(q.h!==true){c.style.visibility='hidden';q.h=true}continue}
+    if(q.h!==false){c.style.visibility='visible';q.h=false}
+    const tr='translate3d('+(d*st).toFixed(1)+'px,0,0) scale('+(1-.06*Math.min(a,1)).toFixed(3)+')';
+    if(tr!==q.v){c.style.transform=tr;q.v=tr}
+    const op=a<=1?1-.4*a:.6*(1.7-a)/.7,o=Math.round(op*100)/100;
+    if(o!==q.o){c.style.opacity=o;q.o=o}
+    const pe=a<.5;if(pe!==q.p){c.style.pointerEvents=pe?'auto':'none';q.p=pe}
+    const z=20-Math.round(a*4);if(z!==q.z){c.style.zIndex=String(z);q.z=z}
+  }
+}
+function hcSync(){
+  const n=heroes.length;if(!n)return;
+  const idx=((Math.round(heroCur)%n)+n)%n;
+  if(idx!==heroIndex){heroIndex=idx;hcMark()}
+}
+function hcAnimate(target,ms){
+  const n=heroes.length;cancelAnimationFrame(heroAnim);
+  const from=heroCur,dist=target-from;heroTarget=target;
+  const done=()=>{heroCur=((target%n)+n)%n;heroTarget=heroCur;hcLayout();hcSync();hcMark(true);hcFlushRender()};
+  if(Math.abs(dist)<1e-3||matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
+  const t0=performance.now(),dur=ms||Math.min(700,280+Math.abs(dist)*140);
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);heroCur=from+dist*e;hcLayout();hcSync();if(p<1)heroAnim=requestAnimationFrame(step);else done()};
+  heroAnim=requestAnimationFrame(step);
+}
+/* vai para o destaque i pelo caminho mais curto (pontinhos) */
+function heroGo(i){
+  const n=heroes.length;if(n<2)return;
+  const base=heroTarget!==null?heroTarget:Math.round(heroCur);
+  hcAnimate(base+hcWrap(i-base,n));
+}
+/* próximo/anterior: gira sem fim para qualquer lado */
+function heroStep(d){
+  if(heroes.length<2)return;
+  hcAnimate((heroTarget!==null?heroTarget:Math.round(heroCur))+d);
+}
+let hcPendingRender=false;
+function hcBusy(){return hcDragging||(heroTarget!==null&&Math.abs(heroTarget-heroCur)>1e-3)}
+function hcFlushRender(){if(hcPendingRender&&!hcBusy()){hcPendingRender=false;heroRender()}}
+function heroRender(){
+  if(!heroes.length)return;
+  const sec=document.getElementById('inicio'),t=document.querySelector('#hcTrack');
+  const hk=heroes.map(x=>x.slug+':'+x.bg+':'+(x.poster||'')).join('|');
+  const sk=heroes.map(x=>x.slug).join('|');
+  /* a lista chegou de novo enquanto a pessoa mexe no card: espera ela soltar (antes o card era refeito debaixo do dedo e congelava) */
+  if(t.dataset.k!==hk&&t.dataset.s&&hcBusy()){hcPendingRender=true;return}
+  /* mesmos títulos, só mudou imagem: troca as imagens no lugar, sem refazer o carrossel nem mexer na posição */
+  if(t.dataset.k!==hk&&t.dataset.s===sk&&t.children.length===heroes.length){
+    heroes.forEach((h,i)=>{const im=t.children[i]&&t.children[i].querySelector('.hc-img'),u=h.poster||h.bg;if(im&&u&&im.getAttribute('src')!==u)im.src=u});
+    t.dataset.k=hk;hcAmbientPaint(hk);
+  }
+  if(t.dataset.k!==hk){
+    cancelAnimationFrame(heroAnim);
+    t.innerHTML=heroes.map((h,i)=>hcCardHtml(h,i)).join('');t.dataset.k=hk;t.dataset.s=sk;
+    heroCur=heroIndex;heroTarget=null;
+    document.querySelector('#hcDots').innerHTML=heroes.map((x,i)=>`<button type="button" class="hc-dot${i===heroIndex?' on':''}" data-hero="${i}" role="tab" aria-label="${esc(x.title)}"></button>`).join('');
+    hcAmbientPaint(hk);hcSt=[];
+  }
+  hcMark(true);sec.hidden=false;sec.classList.remove('hc-loading');hcMeasure();hcLayout();
+  /* decodifica as imagens dos cards antes de aparecerem (a troca de card não espera decodificar) */
+  t.querySelectorAll('.hc-img').forEach(im=>{if(im.decode)im.decode().catch(()=>{})});
+}
+/* troca automática desligada: o destaque só muda quando a pessoa passa o dedo, toca nas setas ou nos pontinhos */
+function heroStart(){clearTimeout(heroTimer)}
+function heroImage(url){
+ if(!url)return '';
+ return String(url).replace(/\/t\/p\/w(?:185|300|342|500|780|1280)(?=\/)/,'/t/p/w1280');
+}
+const HERO_COUNT=6,HERO_CACHE_KEY='xf:hero6:v1';
+let heroBuilding=false,heroDirty=false;
+/* a lista traz o pôster no lugar do fundo; só os detalhes têm o fundo de verdade. Aqui só vale fundo diferente do pôster */
+function realBackdrop(item){
+ const b=item&&(item.backdrop||item.backdrop_path);if(!b)return '';
+ const p=item.poster||item.poster_path||'';
+ const name=u=>String(u).split('?')[0].split('/').pop();
+ return p&&name(b)===name(p)?'':String(b);
+}
+function heroBackdrop(item){
+ const o=mediaOverride(item);
+ if(o&&(typeof o==='string'||o.background||o.backdrop||o.backdrop_path||o.backdropUrl))return heroImage(backdropOf(item));
+ const real=realBackdrop(item);
+ return real?heroImage(tmdbUrl(real,'w1280')):'';
+}
+async function heroDetails(x){
+ const ctl=typeof AbortController==='function'?new AbortController():null;
+ const t=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},4000);
+ try{
+  const res=await fetch(`/api/details?kind=${encodeURIComponent(x.kind||'')}&slug=${encodeURIComponent(x.slug||'')}&light=1`,{headers:{Accept:'application/json'},signal:ctl?ctl.signal:undefined});
+  if(!res.ok)return null;
+  const data=await res.json();
+  return (data&&data.item)||null;
+ }catch(e){return null}finally{clearTimeout(t)}
+}
+function makeHero(x,item,bg){
+ const labels={movie:'Filme',series:'Série',anime:'Anime',dorama:'Dorama',novela:'Novela'};
+ const label=labels[x.kind]||'Destaque';
+ let genres=[label];
+ if(item&&Array.isArray(item.genres)){
+  const seen=new Set(),names=[];
+  for(const g of item.genres){const name=typeof g==='string'?g:(g&&g.name);if(name&&!seen.has(name)){seen.add(name);names.push(name)}}
+  if(names.length)genres=names.slice(0,3);
+ }
+ const rating=Number((item&&item.rating)||x.rating||0);
+ const year=String((item&&item.year)||x.year||'');
+ const poster=(function(){const q=window.xfQualSize;window.xfQualSize=null;try{return posterOf((item&&(item.poster||item.poster_path))?item:x,'w780')}finally{window.xfQualSize=q}})();
+ return {kind:x.kind,slug:String(x.slug||''),title:x.title,logo:'',bg,mobile:bg,poster,
+  rating:rating>0?rating.toFixed(1):'—',year,
+  meta:`${label}${x.year?` · ${x.year}`:''}`,genres,description:(item&&item.overview)||'',
+  url:`/${EPISODE_PATHS[x.kind]||'filmes'}/${x.slug}`};
+}
+function heroFromCache(){
+ try{
+  const c=JSON.parse(localStorage.getItem(HERO_CACHE_KEY)||'null');
+  if(c&&Array.isArray(c.heroes)&&c.heroes.length&&Date.now()-c.t<6*3600e3){heroes=c.heroes.slice(0,HERO_COUNT);heroIndex=0;heroRender();heroStart()}
+ }catch(e){}
+}
+async function buildHeroes(){
+ if(heroBuilding){heroDirty=true;return}
+ const seen=new Set();
+ const pool=[].concat(featured,top10,launches,items).filter(x=>x&&x.poster&&x.slug&&!seen.has(x.slug)&&seen.add(x.slug));
+ if(!pool.length)return;
+ heroBuilding=true;
+ try{
+  const cands=pool.slice(0,HERO_COUNT+3);
+  const details=await Promise.all(cands.map(heroDetails));
+  const real=[],fallback=[];
+  cands.forEach((x,i)=>{
+   const item=details[i],bg=item?heroBackdrop(item):'';
+   if(bg)real.push(makeHero(x,item,bg));else fallback.push(makeHero(x,item,heroImage(backdropOf(x))));
+  });
+  const list=real.concat(fallback).slice(0,HERO_COUNT);
+  if(!list.length)return;
+  const same=heroes.length&&heroes.map(h=>h.slug).join()===list.map(h=>h.slug).join();
+  heroes=list;
+  heroIndex=same?Math.min(heroIndex,heroes.length-1):0;
+  heroRender();heroStart();
+  try{localStorage.setItem(HERO_CACHE_KEY,JSON.stringify({t:Date.now(),heroes}))}catch(e){}
+ }finally{heroBuilding=false;if(heroDirty){heroDirty=false;buildHeroes()}}
+}
+(function(){
+  const t=document.querySelector('#hcTrack');if(!t)return;
+  let drag=null,blockClick=0;
+  t.addEventListener('pointerdown',e=>{
+    if(heroes.length<2||(e.pointerType==='mouse'&&e.button!==0))return;
+    hcMeasure();
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,cur:heroCur,lock:null,hist:[{x:e.clientX,t:performance.now()}]};
+  });
+  t.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.lock){
+      if(Math.abs(dx)<6&&Math.abs(dy)<6)return;
+      drag.lock=Math.abs(dx)>Math.abs(dy)?'x':'y';
+      if(drag.lock==='x'){
+        /* só agora (arrasto de verdade) o dedo assume o card: toque simples ou rolagem não interrompem a animação */
+        cancelAnimationFrame(heroAnim);heroTarget=null;hcDragging=true;
+        drag.cur=heroCur;drag.x=e.clientX;drag.hist=[{x:e.clientX,t:performance.now()}];dx=0;
+        try{t.setPointerCapture(e.pointerId)}catch(_){}
+      }
+    }
+    if(drag.lock!=='x')return;
+    heroCur=drag.cur-dx/(heroStride*heroZoom);
+    drag.hist.push({x:e.clientX,t:performance.now()});if(drag.hist.length>8)drag.hist.shift();
+    hcSchedule();
+  });
+  const end=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag;drag=null;hcDragging=false;
+    if(d.lock!=='x'){hcSettle();return}
+    blockClick=performance.now()+400;
+    const now=performance.now(),h=d.hist;let old=h[0];
+    for(const p of h){if(now-p.t<=110){old=p;break}}
+    const last=h[h.length-1],dt=Math.max(1,last.t-old.t),v=-(last.x-old.x)/dt*1000/(heroStride*heroZoom);
+    const proj=heroCur+Math.max(-3,Math.min(3,v*.2));
+    hcAnimate(Math.round(e.type==='pointercancel'?heroCur:proj));
+  };
+  t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
+  t.addEventListener('click',e=>{
+    if(performance.now()<blockClick){e.preventDefault();e.stopPropagation();return}
+    if(e.target===t&&heroes.length>1){const r=t.getBoundingClientRect();heroStep(e.clientX<r.left+r.width/2?-1:1)}
+  },true);
+  window.addEventListener('resize',hcRefresh);
+  window.addEventListener('orientationchange',()=>{hcRefresh();setTimeout(hcRefresh,350);setTimeout(hcRefresh,800)});
+  window.addEventListener('xf-auto-zoom',()=>{hcRefresh();setTimeout(hcRefresh,120)});
+  window.addEventListener('pageshow',hcRefresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){hcDragging=false;drag=null;hcRefresh()}});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',hcRefresh);
+  if(window.ResizeObserver){try{new ResizeObserver(()=>hcRefresh()).observe(t)}catch(_){}}
+  document.querySelector('#hcDots').addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(b)heroGo(+b.dataset.hero)});
+  document.querySelector('#heroNext').onclick=()=>heroStep(1);
+  document.querySelector('#heroPrev').onclick=()=>heroStep(-1);
+})();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href=x=>`/detalhes.html?kind=${EPISODE_PATHS[x.kind]||'filmes'}&slug=${encodeURIComponent(x.slug)}`;
+const detailFromUrl=url=>{try{const parts=new URL(url,location.origin).pathname.split('/').filter(Boolean);if(parts.length>=2)return `/detalhes.html?kind=${encodeURIComponent(parts[0])}&slug=${encodeURIComponent(parts[1])}`}catch(e){}return '/explorar.html'};
+function card(x){return `<a class="catalog-card" href="${href(x)}"><img class="poster" loading="lazy" decoding="async" src="${posterOf(x)}" alt="${esc(x.title)}"><div class="card-info"><div class="card-title">${esc(x.title)}</div>${xfMeta(x)}</div></a>`}
+function sectionItems(title,kind){const section=homeSections.find(x=>x&&x.title===title);if(section&&Array.isArray(section.items)&&section.items.length)return section.items;return kind?items.filter(x=>x.kind===kind):[]}
+function fillRail(id,kind,title){document.querySelector(id).innerHTML=sectionItems(title,kind).slice(0,12).map(card).join('')}
+function fillAllRails(){fillRail('#movies','movie','Filmes');fillRail('#seriesRail','series','Séries');fillRail('#animesRail','anime','Animes');fillRail('#doramasRail','dorama','Doramas');fillRail('#novelasRail','novela','Novelas');fillSpecialRails();fillExtraSections()}
+const specialRailCache={};
+function fillSpecialRail(id,genre,fallback){
+ const el=document.querySelector(id);
+ if(!el)return;
+ const cached=specialRailCache[genre];
+ if(cached&&Array.isArray(cached.items)&&cached.items.length){el.innerHTML=cached.items.slice(0,18).map(card).join('');return}
+ if(!el.innerHTML.trim())el.innerHTML=fallback.slice(0,18).map(card).join('');
+ if(cached&&cached.pending)return;
+ specialRailCache[genre]={pending:true,items:[]};
+ fetchJson(`/api/list?genre=${encodeURIComponent(genre)}&page=1`)
+  .then(data=>{
+   if(!data||!Array.isArray(data.items)||!data.items.length){delete specialRailCache[genre];return}
+   specialRailCache[genre]={items:data.items};
+   el.innerHTML=data.items.slice(0,18).map(card).join('');
+  })
+  .catch(()=>{delete specialRailCache[genre]});
+}
+function fillSpecialRails(){
+ const launch=(launches.length?launches:sectionItems('Lançamentos','')).slice(0,12);
+ document.querySelector('#launchRail').innerHTML=launch.map(card).join('');
+ renderTop10();
+ fillSpecialRail('#turcoRail','romance-turco',items.filter(x=>x.kind==='series'||x.kind==='novela'));
+ fillSpecialRail('#dubRail','animes-dublado',items.filter(x=>x.kind==='anime'));
+}
+function fillExtraSections(){
+ const host=document.querySelector('#extraSections');
+ if(!host)return;
+ const used=new Set(['Filmes','Séries','Animes','Novelas','Lançamentos','TOP 10 DE HOJE','Últimos Episódios']);
+ const sections=homeSections.filter(section=>section&&!used.has(section.title)&&Array.isArray(section.items)&&section.items.length);
+ host.innerHTML=sections.map(section=>{
+  const isTop=/top\s*10/i.test(String(section.title||''));
+  const title=listTitle(section.title);
+  if(isTop){
+   const list=section.items.slice(0,10).map((x,i)=>`<a class="top10-item" href="${href(x)}"><span class="top10-num">${i+1}</span><img loading="lazy" decoding="async" src="${posterOf(x)}" alt=""><span class="top10-copy"><strong>${esc(x.title)}</strong>${xfMeta(x)}</span></a>`).join('');
+   return `<section class="row"><div class="section-head"><div><h2>${esc(title)}</h2></div></div><div class="top10-list top10-extra">${list}</div></section>`;
+  }
+  return `<section class="row"><div class="section-head"><h2>${esc(title)}</h2><a class="more" href="${esc(section.href||'/explorar.html')}">Ver tudo →</a></div><div class="carousel-wrap"><div class="carousel">${section.items.slice(0,18).map(card).join('')}</div></div></section>`;
+ }).join('');
+}
+let launches=[],top10=[],featured=[],homeSections=[],homeLoaded=false;
+let top10Kind='all';
+function renderTop10(){
+ const list=document.querySelector('#top10List');
+ if(!homeLoaded&&!top10.length){list.innerHTML='<i class="sk-b sk-top"></i><i class="sk-b sk-top"></i><i class="sk-b sk-top"></i><i class="sk-b sk-top"></i>';return}
+ let top;
+ if(top10.length&&top10Kind==='all'){
+  top=top10.slice(0,10);
+ }else{
+  const pool=items.filter(x=>top10Kind==='all'||x.kind===top10Kind);
+  const fromTop=top10.length?top10.filter(x=>top10Kind==='all'||x.kind===top10Kind):[];
+  const seen=new Set(fromTop.map(x=>`${x.kind}:${x.slug}`));
+  const extra=pool.filter(x=>!seen.has(`${x.kind}:${x.slug}`)).sort((a,b)=>Number(b.rating||0)-Number(a.rating||0));
+  top=[...fromTop,...extra].slice(0,10);
+ }
+ list.innerHTML=top.length?top.map((x,i)=>`<a class="top10-item" href="${href(x)}"><span class="top10-num">${i+1}</span><img loading="lazy" decoding="async" src="${posterOf(x)}" alt=""><span class="top10-copy"><strong>${esc(x.title)}</strong>${xfMeta(x)}</span></a>`).join(''):'<div class="empty">Ainda não há títulos nesta categoria.</div>';
+}
+document.querySelectorAll('[data-top-kind]').forEach(b=>b.addEventListener('click',()=>{top10Kind=b.dataset.topKind;document.querySelectorAll('[data-top-kind]').forEach(x=>x.classList.toggle('active',x===b));renderTop10()}));
+function fillEpisodes(){document.querySelector('#episodes').innerHTML=episodes.map(x=>`<a class="ep-card" href="${esc(x.url)}"><div class="ep-still"><img loading="lazy" src="${esc(x.still)}" alt=""><span class="ep-play">▶</span><div class="ep-info"><strong>${esc(x.title)}</strong><span class="ep-meta"><b>T${x.season}:E${x.episode}</b><span>•</span><time>${esc(x.time||'')}</time></span></div></div></a>`).join('')||'<div class="empty">Sem episódios no momento.</div>'}
+function render(){const search=document.querySelector('#search'),active=document.querySelector('.filter.active'),sortEl=document.querySelector('#sort'),meta=document.querySelector('#meta'),grid=document.querySelector('#grid');if(!search||!active||!sortEl||!meta||!grid)return;let q=search.value.toLowerCase(),kind=active.dataset.kind,sort=sortEl.value,l=items.filter(x=>(kind==='all'||x.kind===kind)&&`${x.title} ${x.year}`.toLowerCase().includes(q));l.sort((a,b)=>sort==='rating'?b.rating-a.rating:sort==='year'?b.year-a.year:sort==='title'?a.title.localeCompare(b.title,'pt'):0);meta.textContent=`${l.length} títulos`;grid.innerHTML=l.length?l.map(card).join(''):'<div class="empty">Nenhum título encontrado.</div>'}
+
+function setPageView(view){
+  const catalog=view==='catalog';
+  document.body.classList.toggle('catalog-view',catalog);
+  document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.view===(catalog?'catalog':'home') && (catalog ? a.textContent.includes('Catálogo') : true)));
+  document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',catalog ? a.getAttribute('href')==='#generos' : a.getAttribute('href')==='#inicio'));
+  if(catalog){ history.replaceState(null,'','#generos'); window.scrollTo({top:0,behavior:'instant'}); }
+  else { history.replaceState(null,'','#inicio'); window.scrollTo({top:0,behavior:'instant'}); }
+}
+document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setPageView(a.dataset.view)}));
+document.querySelectorAll('a[href="#generos"]').forEach(a=>{if(!a.hasAttribute('data-view'))a.addEventListener('click',e=>{e.preventDefault();setPageView('catalog')})});
+document.querySelectorAll('.brand, .nav-link[href="#inicio"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setPageView('home')}));
+
+
+heroFromCache();loadEpisodes();loadHomeSections();fillAllRails();render();showLoadButton();loadCatalog();document.querySelector('#search').oninput=render;const sortEl=document.querySelector('#sort');if(sortEl)sortEl.onchange=render;document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render();updateLoadButton()});document.querySelectorAll('.rail-arrow').forEach(b=>b.onclick=()=>document.querySelector('#'+b.dataset.target).scrollBy({left:b.classList.contains('next')?500:-500,behavior:'smooth'}));
+</script>
+<script>
+/* animação de toque (ripple) — só visual */
+(function(){var SEL='.btn,.dt-btn,.load,.controls .chip,.top10-filter,.nav-link,.bottom a,.bottom-nav a,.hero-thumb,.sheet-list li,.mood,.genre,.ep-row,.eplist-row,.back,.rail-arrow,.more,.top10-item,.cast-card,.ep-card,.hyper-link,.sheet-x,.card,.catalog-card';
+addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest(SEL);if(!t)return;
+if(t.matches('.card,.catalog-card'))t=t.querySelector('.poster')||t;
+var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+s.className='rpl';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+if(getComputedStyle(t).position==='static')t.style.position='relative';
+t.classList.add('rpl-host');t.appendChild(s);setTimeout(function(){s.remove()},700)},{passive:true})})();
+</script>
+<script>
+/* shimmer das listas — só o esqueleto, sem observers nem animação de entrada */
+(function(){
+function rep(h,n){return new Array(n+1).join(h)}
+var card='<div class="sk-card"><i class="sk-b sk-p2"></i><i class="sk-b t"></i><i class="sk-b t s"></i></div>';
+var SK=[['#episodes.carousel',rep('<div class="sk-ep"><i class="sk-b sk-w"></i><i class="sk-b t"></i></div>',4)],
+['.carousel',rep(card,5)],['.top10-list',rep('<i class="sk-b sk-top"></i>',4)],['.grid',rep(card,8)],
+['.eplist',rep('<div class="sk-eprow"><i class="sk-b th"></i><div class="ln"><i class="sk-b"></i><i class="sk-b s"></i></div></div>',4)]];
+function fill(el){if(el.children.length||el.textContent.trim())return;for(var i=0;i<SK.length;i++){if(el.matches(SK[i][0])){el.innerHTML=SK[i][1];return}}}
+document.querySelectorAll('.grid,.carousel,.top10-list,.eplist').forEach(fill);
+})();
+</script>
+<script>
+/* alternar fundo preto/branco — salvo no aparelho */
+(function(){var b=document.getElementById("themeBtn");if(!b)return;var root=document.documentElement;
+function cur(){return root.getAttribute("data-theme")==="light"?"light":"dark"}
+function set(t){root.classList.add("theming");root.setAttribute("data-theme",t);try{localStorage.setItem("xf-theme",t)}catch(e){}
+var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",t==="light"?"#f0f0f3":"#000000");b.setAttribute("aria-pressed",String(t==="light"));setTimeout(function(){root.classList.remove("theming")},500)}
+b.setAttribute("aria-pressed",String(cur()==="light"));b.addEventListener("click",function(){set(cur()==="light"?"dark":"light")})})();
+</script><script>
+(function(){
+function qs(href){try{return new URL(href,location.origin).searchParams}catch(e){return new URLSearchParams()}}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('#episodes a.ep-card');
+  if(c){
+    var q=qs(c.getAttribute('href')),t=c.querySelector('.ep-info strong');
+    if(!q.get('kind')||!q.get('slug')||!window.XFWatch)return;
+    e.preventDefault();
+    XFWatch.open({kind:q.get('kind'),slug:q.get('slug'),season:Number(q.get('season'))||0,episode:Number(q.get('episode'))||0,title:t?t.textContent:''});
+  }
+});
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('cw'),list=document.getElementById('cwList');if(!sec||!list)return;
+  function read(){try{var a=JSON.parse(localStorage.getItem('xf:cw')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function write(a){try{localStorage.setItem('xf:cw',JSON.stringify(a))}catch(e){}}
+  function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0')}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function render(){
+    var a=read().filter(function(x){return x&&x.kind&&(x.slug||x.tmdb)&&x.pos>10});
+    a.sort(function(x,y){return (y.t||0)-(x.t||0)});
+    if(!a.length){list._items=[];list.innerHTML='';sec.hidden=true;return}
+    list.innerHTML=a.map(function(x,i){
+      var ep=x.season&&x.episode?'T'+x.season+':E'+x.episode:'';
+      var pct=x.dur?Math.min(100,Math.max(2,Math.round(x.pos/x.dur*100))):0;
+      return '<article class="cw-card ep-card" data-i="'+i+'"><div class="ep-still cw-still" data-a="open" role="button" tabindex="0">'+(x.thumb?'<img loading="lazy" src="'+esc(x.thumb)+'" alt="">':'')+'<span class="ep-play">▶</span><div class="ep-info"><strong>'+esc(x.title||'XcreenFlix')+'</strong><span class="ep-meta">'+(ep?'<b>'+ep+'</b><span>•</span>':'')+'<time>Parou em '+fmt(x.pos)+'</time></span></div>'+'<i class="cw-bar"><b style="width:'+pct+'%"></b></i><button type="button" class="cw-x" data-a="rm" aria-label="Remover">✕</button></div></article>';
+    }).join('');
+    list._items=a;sec.hidden=false;
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    var card=b.closest('.cw-card'),x=(list._items||[])[Number(card.dataset.i)];if(!x)return;
+    if(b.dataset.a==='rm'){write(read().filter(function(y){return y.key!==x.key}));try{localStorage.removeItem('xf:pos:'+x.key)}catch(err){}render();return}
+    if(window.XFWatch)XFWatch.resume({kind:x.kind,slug:x.slug||'',tmdb:x.tmdb||'',season:x.season||0,episode:x.episode||0,title:x.title,poster:x.thumb||'',thumb:x.thumb||''});
+  });
+  render();
+  window.addEventListener('pageshow',render);
+  window.addEventListener('storage',function(e){if(e.key==='xf:cw')render()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')render()});
+})();
+</script>
+</body></html>

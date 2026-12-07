@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>try{var __t=localStorage.getItem("xf-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="/js/fit.js"></script><script src="/js/perf.js"></script><script src="/js/lock.js"></script><meta name="theme-color" content="#000000">
+<title>Conta — XcreenFlix</title>
+<meta name="description" content="Entre com sua conta Google para guardar seus favoritos e organizar suas listas no XcreenFlix.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="XcreenFlix"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Conta — XcreenFlix"><meta property="og:description" content="Entre com sua conta Google para guardar seus favoritos e organizar suas listas no XcreenFlix.">
+<meta property="og:image" content="https://xcreenflix.vercel.app/assets/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xcreenflix.vercel.app/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="/js/firebase-config.js"><link rel="modulepreload" href="/js/auth.js"><link rel="modulepreload" href="/js/favorites.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
+<script src="/js/nav.js"></script>
+<style>
+/* Conta — só visual; usa os tokens do styles.css (--gold, --s1, --line, --e1/e2/e3) */
+.acc{max-width:480px;margin:0 auto;padding:10px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.acc>*{animation:rise 0.24s ease-out both}
+
+/* topo */
+.top .ttl{margin:0 0 0 2px;font:700 20px var(--fd);letter-spacing:-.02em}
+.top .sp{flex:1}
+.top .back svg,.top .back{transition:transform .18s cubic-bezier(.3,1.6,.5,1), background .2s, border-color .2s}
+.top .back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.back.gear:active svg{transform:rotate(120deg)}
+.back.hist:active svg{transform:rotate(-200deg)}
+.back.srch:active svg{transform:rotate(-24deg) scale(1.15)}
+
+/* logo */
+.tile{position:relative;overflow:hidden;width:98px;height:98px;display:grid;place-items:center;border-radius:26px;border:1px solid #ffffff1f;
+  background:radial-gradient(circle at 1.5px 1.5px,#ffffff14 1.5px,transparent 2px) 0 0/14px 14px,linear-gradient(150deg,#1d1d21,#09090a);
+  box-shadow:var(--e3),0 0 0 1px rgb(var(--gold-rgb,244 180 62)/0.08),0 18px 50px -16px rgb(var(--gold-rgb,244 180 62)/0.33);animation:rise 0.24s ease-out both}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff33 50%,transparent 65%);animation:none;pointer-events:none}
+.lock{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:1}
+.lock .lbl{padding:3px 8px;border-radius:6px;background:var(--gold);color:#16120a;font:800 12px var(--fd);letter-spacing:.03em;box-shadow:0 3px 0 var(--gold-d,#b77b1c)}
+.lock .row{display:flex;align-items:center;gap:6px;font:800 18px var(--fd);letter-spacing:-.02em;color:var(--text)}
+.lock .pl{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--gold);box-shadow:0 3px 0 var(--gold-d,#b77b1c)}
+.lock .pl i{display:block;width:9px;height:11px;margin-left:2px;background:#16120a;clip-path:polygon(0 0,100% 50%,0 100%)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* textos */
+.eyebrow2{margin:18px 0 6px;color:var(--gold);font:800 12px var(--fb);letter-spacing:.16em;text-transform:uppercase}
+.acc h2{margin:0 0 10px;font:800 clamp(26px,7.4vw,32px)/1.1 var(--fd);letter-spacing:-.03em}
+.acc .lead{margin:0;max-width:34ch;color:var(--mut);font-size:15px;line-height:1.6}
+
+/* ilustração: 3 cartões flutuando e conectados */
+.deck{position:relative;width:min(300px,86vw);height:128px;margin:18px 0 20px}
+.dc{position:absolute;top:50%;display:grid;place-items:center;border-radius:20px;background:linear-gradient(160deg,var(--s2),var(--s1));border:1.5px solid rgb(var(--gold-rgb,244 180 62)/0.4);box-shadow:var(--e2);
+  transform:translateY(-50%) rotate(var(--r,0deg));animation:none}
+.dc.l{left:6px;width:72px;height:98px;--r:-6deg;--cd:.3s}
+.dc.r{right:6px;width:72px;height:98px;--r:6deg;--cd:.6s}
+.dc.c{left:50%;margin-left:-42px;width:84px;height:116px;border-color:var(--gold);box-shadow:var(--e3),0 0 0 4px rgb(var(--gold-rgb,244 180 62)/0.1),0 16px 40px -12px rgb(var(--gold-rgb,244 180 62)/0.4);overflow:hidden;z-index:2}
+.dc.c:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff2e 50%,transparent 65%);animation:none;pointer-events:none}
+.dc .o{width:32px;height:32px;border-radius:50%;background:rgb(var(--gold-rgb,244 180 62)/0.2);border:1px solid rgb(var(--gold-rgb,244 180 62)/0.33);box-shadow:inset 0 0 0 8px rgb(var(--gold-rgb,244 180 62)/0.13)}
+.dc.c svg{width:36px;height:36px;fill:var(--gold);stroke:none;filter:drop-shadow(0 6px 10px rgb(var(--gold-rgb,244 180 62)/0.4));animation:none}
+@keyframes cbob{50%{transform:translateY(calc(-50% - 7px)) rotate(var(--r,0deg))}}
+@keyframes beat{15%{transform:scale(1.22)}30%{transform:scale(.95)}45%{transform:scale(1.14)}60%{transform:scale(1)}}
+.dot2{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgb(var(--gold-rgb,244 180 62)/0.6);animation:none}
+.dot2.a{left:86px}.dot2.b{left:100px;animation-delay:.2s}.dot2.c2{right:100px;animation-delay:.4s}.dot2.d{right:86px;animation-delay:.6s}
+@keyframes dpulse{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+
+/* benefícios */
+.perks{width:100%;margin-top:0;padding:14px 16px 4px;text-align:left;border:1px solid var(--line);border-radius:22px;background:var(--s1);box-shadow:var(--e2)}
+.perks .cap{margin:0 0 10px 2px;color:var(--mut);font:800 12px var(--fb);letter-spacing:.04em;text-transform:uppercase}
+.perk{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid #ffffff12;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.perk:first-of-type{border-top:0}
+.perk:active{transform:scale(.97)}
+.perk .ic{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgb(var(--gold-rgb,244 180 62)/0.12);border:1px solid rgb(var(--gold-rgb,244 180 62)/0.2);color:var(--gold);box-shadow:var(--e1);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.perk:active .ic{transform:rotate(-8deg) scale(1.1)}
+.perk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.perk strong{display:block;font:700 15.5px var(--fb)}
+.perk small{display:block;margin-top:2px;color:var(--mut);font-size:13px;line-height:1.4}
+:root[data-theme=light] .perk{border-top-color:#00000012}
+
+/* botão Google */
+.gbtn{width:100%;margin-top:18px;padding:16px 18px;border-radius:18px;font-size:16px;font-weight:800;letter-spacing:.02em;background:var(--s2);border:1px solid #ffffff22;box-shadow:0 8px 0 #080808,0 13px 24px #0008}
+.gbtn:hover{background:#2f2f35}
+.gbtn:active{transform:translateY(5px) scale(.985);box-shadow:0 3px 0 #080808,0 6px 12px #0008}
+.gbtn svg{width:22px;height:22px;flex:none}
+.gbtn:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff22 50%,transparent 65%);animation:none;pointer-events:none}
+:root[data-theme=light] .gbtn{background:#fff;border-color:#00000022;box-shadow:0 8px 0 #cfcfd4,0 13px 24px #00000030}
+:root[data-theme=light] .gbtn:hover{background:#f4f4f6}
+.note{display:flex;align-items:center;justify-content:center;gap:9px;margin:24px 0 0;color:var(--mut);font-size:13px;line-height:1.45;text-align:left}
+.note svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* login: estados e avatar */
+.acc[data-state=in] .out-only,.acc[data-state=out] .in-only{display:none!important}
+.gbtn.busy{pointer-events:none;opacity:.85}
+.gbtn.busy svg{display:none}
+.gbtn.busy:before{content:"";width:20px;height:20px;flex:none;border:2.5px solid #ffffff3a;border-top-color:var(--gold);border-radius:50%;animation:xfspin .7s linear infinite}
+@keyframes xfspin{to{transform:rotate(360deg)}}
+.err{width:100%;margin:16px 0 0;padding:11px 14px;border-radius:14px;border:1px solid #ff6b5a40;background:#ff6b5a14;color:#ff9d8f;font-size:13px;line-height:1.45;text-align:left;animation:rise 0.24s ease-out both}
+:root[data-theme=light] .err{color:#c2362a}
+@media(max-width:760px){.top{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.acc>*,.tile{animation:none!important}}
+
+/* Refinamento visual da conta: profundidade, hierarquia e microinterações. */
+.acc{padding-top:18px;padding-bottom:28px;gap:0}
+.acc .tile{width:112px;height:112px;border-radius:32px}
+.acc h2{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.acc .lead{max-width:36ch}
+.perks{margin-top:24px;padding:17px 18px 8px;border-radius:25px;box-shadow:var(--e3),0 14px 34px #00000018}
+.perk{padding:14px 0;gap:15px}
+.perk .ic{width:54px;height:54px;border-radius:17px}
+.perk strong{font-size:16px}
+.perk small{font-size:13.5px}
+.gbtn{min-height:56px;border-radius:18px;transition:transform .22s cubic-bezier(.2,.8,.2,1), background .22s}
+.gbtn:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(min-width:520px){.acc{max-width:520px}.acc .tile{width:124px;height:124px}.perks{padding:20px 22px 10px}}
+@media(prefers-reduced-motion:reduce){.acc>*,.ava,.tile,.perk,.gbtn{animation:none!important;transition:none!important}}
+/* Biblioteca pessoal: favoritos redesenhados */
+.fav-library{width:min(100% - 32px,680px);margin:26px auto 112px;scroll-margin-top:84px}
+.fav-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left}
+.fav-title{min-width:0}
+.fav-eyebrow{display:block;margin:0 0 4px;color:var(--gold);font:800 10.5px var(--fb);letter-spacing:.16em;text-transform:uppercase}
+.fav-head h3{margin:0;font:800 clamp(22px,5vw,27px)/1.1 var(--fd);letter-spacing:-.02em}
+.fav-count{flex:none;min-width:40px;height:40px;display:grid;place-items:center;padding:0 10px;border-radius:14px;border:1px solid rgb(var(--gold-rgb,244 180 62)/0.3);background:rgb(var(--gold-rgb,244 180 62)/0.09);color:var(--gold);font:800 15px var(--fd);box-shadow:inset 0 1px #ffffff12}
+.fav-sub{position:relative;margin:6px 0 0;color:var(--mut);font-size:13px;line-height:1.5;text-align:left}
+.fav-filters{position:relative;display:flex;gap:8px;margin:16px -4px 16px;padding:0 4px 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fav-filters::-webkit-scrollbar{display:none}
+.fav-filter{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--s1);color:var(--mut);font:700 12.5px var(--fb);cursor:pointer;transition:background .2s, color .2s, border-color .2s, transform .2s}
+.fav-filter:hover{color:var(--text);border-color:rgb(var(--gold-rgb,244 180 62)/0.33)}
+.fav-filter:active{transform:scale(.96)}
+.fav-filter.active{background:var(--gold);border-color:var(--gold);color:#16120a;box-shadow:0 6px 16px -8px rgb(var(--gold-rgb,244 180 62)/0.67)}
+.fav-filter b{font-weight:800;font-size:11.5px;opacity:.75}
+.fav-filter.active b{opacity:.8}
+.fav-state{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:30px 18px 28px;color:var(--mut);text-align:center;font-size:13.5px;line-height:1.5}
+.fav-empty-ico{width:64px;height:64px;display:grid;place-items:center;margin-bottom:4px;border-radius:20px;border:1px solid rgb(var(--gold-rgb,244 180 62)/0.24);background:rgb(var(--gold-rgb,244 180 62)/0.07);color:var(--gold);box-shadow:inset 0 1px #ffffff10}
+.fav-empty-ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fav-state strong{color:var(--text);font:800 16px var(--fd)}
+.fav-state p{max-width:34ch;margin:0;color:var(--mut);font-size:13px;line-height:1.55}
+.fav-cta{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;border-radius:12px;background:var(--gold);color:#16120a;font:800 13px var(--fb);text-decoration:none;box-shadow:0 6px 18px -8px rgb(var(--gold-rgb,244 180 62)/0.67);transition:transform .2s}
+.fav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px -8px rgb(var(--gold-rgb,244 180 62)/0.8)}
+.fav-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fav-card{position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--s2);box-shadow:var(--e1);transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s}
+.fav-card:hover{transform:translateY(-4px);border-color:rgb(var(--gold-rgb,244 180 62)/0.3);box-shadow:var(--e2),0 16px 32px -18px #000}
+.fav-poster{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:linear-gradient(150deg,#24242a,#111114);color:inherit;text-decoration:none}
+.fav-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fav-card:hover .fav-poster img{transform:scale(1.055)}
+.fav-noimg{position:absolute;inset:0;display:grid;place-items:center;color:rgb(var(--gold-rgb,244 180 62)/0.33)}
+.fav-noimg svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.4}
+.fav-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,#000000d9 100%);pointer-events:none}
+.fav-type{position:absolute;left:9px;bottom:9px;max-width:calc(100% - 54px);padding:5px 8px;border-radius:7px;background:#0b0b0dcc;border:1px solid #ffffff1f;color:#fff;font:800 9.5px var(--fb);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-open{position:absolute;right:9px;bottom:9px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#16120a;box-shadow:0 4px 12px #0008;transition:transform .2s}
+.fav-card:hover .fav-open{transform:scale(1.08)}
+.fav-open svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fav-remove{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid #ffffff26;border-radius:50%;background:#0b0b0dd9;color:#fff;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px #0008;opacity:0;transform:scale(.82);transition:opacity .2s, transform .2s, background .2s, color .2s}
+.fav-card:hover .fav-remove,.fav-remove:focus-visible{opacity:1;transform:scale(1)}
+.fav-remove:hover{background:#e35d5d;border-color:#e35d5d}
+.fav-remove:active{transform:scale(.92)}
+.fav-remove:disabled{opacity:.55;cursor:wait}
+.fav-remove svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav-meta{padding:10px 11px 12px;text-align:left}
+.fav-meta strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 13.5px var(--fb);letter-spacing:-.01em}
+.fav-meta small{display:block;margin-top:4px;color:var(--mut);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:none){.fav-remove{opacity:1;transform:none}}
+@media(min-width:520px){.fav-library{padding:24px}.fav-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:720px){.fav-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root[data-theme=light] .fav-count{background:rgb(var(--gold-rgb,244 180 62)/0.13);border-color:rgb(var(--gold-rgb,244 180 62)/0.4)}
+:root[data-theme=light] .fav-filter{background:#fff}
+:root[data-theme=light] .fav-filter.active{background:var(--gold);color:#16120a}
+:root[data-theme=light] .fav-card{background:#fff;box-shadow:0 10px 24px -20px #00000055}
+:root[data-theme=light] .fav-type{background:#ffffffe8;border-color:#0000001a;color:#16120a}
+:root[data-theme=light] .fav-remove{background:#ffffffeb;border-color:#0000001f;color:#16120a}
+:root[data-theme=light] .fav-remove:hover{background:#e35d5d;border-color:#e35d5d;color:#fff}
+:root[data-theme=light] .fav-shade{background:linear-gradient(180deg,transparent 55%,#0000008c 100%)}
+/* Perfil autenticado — layout limpo: identidade, lista de opções e biblioteca */
+.acc[data-state=in]{width:100%;max-width:680px;padding:16px 0 0;align-items:stretch;text-align:left}
+.me{display:flex;flex-direction:column;gap:14px}
+.me>*{animation:rise 0.24s ease-out both}
+.me-card{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,var(--s2),var(--s1));box-shadow:var(--e2)}
+.me-ava{position:relative;flex:none;width:84px;height:84px;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:2px solid var(--gold);background:var(--s2);box-shadow:0 0 0 4px rgb(var(--gold-rgb,244 180 62)/0.11)}
+.me-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me-ava b{font:800 34px var(--fd);color:var(--gold)}
+.me-id{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.me-id h2{max-width:100%;margin:0;font:800 clamp(20px,5.6vw,25px)/1.15 var(--fd);letter-spacing:-.02em;overflow-wrap:anywhere}
+.me-id .mail{max-width:100%;margin:0;color:var(--mut);font-size:13.5px;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:5px 11px 5px 9px;border-radius:999px;border:1px solid #4ade8040;background:#4ade8014;color:#6ee79a;font:700 12px var(--fb)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px #4ade8030}
+.mlist{border:1px solid var(--line);border-radius:22px;background:var(--s1);box-shadow:var(--e1);overflow:hidden}
+.mrow{position:relative;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.mrow:first-child{border-top:0}
+a.mrow:hover,button.mrow:hover{background:#ffffff08}
+.mrow:active{background:#ffffff0f}
+.mrow .mi{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgb(var(--gold-rgb,244 180 62)/0.12);border:1px solid rgb(var(--gold-rgb,244 180 62)/0.2);color:var(--gold)}
+.mrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mrow .mt{flex:1;min-width:0}
+.mrow strong{display:block;font:700 15px var(--fb)}
+.mrow small{display:block;margin-top:1px;color:var(--mut);font-size:12.5px;line-height:1.4}
+.mrow .chev{flex:none;width:18px;height:18px;color:var(--mut)}
+.mrow .tag{flex:none;color:#6ee79a;font:700 12.5px var(--fb)}
+.mrow.danger .mi{background:#ff6b5a1a;border-color:#ff6b5a33;color:#ff8a7a}
+.mrow.danger strong{color:#ff8a7a}
+.mrow.busy{pointer-events:none;opacity:.6}
+.acc[data-state=in] .err{margin-top:14px}
+.fav-head h3{margin:0;font:800 clamp(20px,5vw,24px)/1.1 var(--fd);letter-spacing:-.02em}
+.fav-filters{margin-top:14px}
+@media(max-width:390px){.me-card{padding:15px;gap:13px}.me-ava{width:72px;height:72px}.me-id h2{font-size:19px}}
+:root[data-theme=light] .me-card{background:linear-gradient(150deg,#fff,#f6f6f8)}
+:root[data-theme=light] .mlist{background:#fff}
+:root[data-theme=light] .mrow{border-top-color:#00000012}
+:root[data-theme=light] a.mrow:hover,:root[data-theme=light] button.mrow:hover{background:#00000008}
+:root[data-theme=light] .badge,:root[data-theme=light] .mrow .tag{color:#188a47}
+@media(prefers-reduced-motion:reduce){.me>*{animation:none!important}}
+
+/* ===== Animações e estados (favoritos) ===== */
+@keyframes favIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes favOut{to{opacity:0;transform:scale(.85) translateY(8px)}}
+@keyframes cpop{from{opacity:0;transform:scale(.94)}}
+@keyframes favbeat{15%{transform:scale(1.22)}30%{transform:scale(.95)}45%{transform:scale(1.14)}60%{transform:scale(1)}}
+@keyframes artfloat{50%{transform:translateY(calc(-50% - 7px)) rotate(var(--r,0deg))}}
+@keyframes ping{0%{transform:scale(.7);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes shake{0%,60%,100%{transform:translateX(0)}10%,30%,50%{transform:translateX(-4px)}20%,40%{transform:translateX(4px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-14deg) scale(1.08)}60%{transform:rotate(10deg) scale(1.08)}}
+.fav-card{animation:favIn 0.22s ease-out both}
+.fav-card.leaving{animation:favOut 0.2s ease-out forwards;pointer-events:none}
+.fav-count.pop{animation:cpop 0.25s ease-out both}
+.fav-filter{animation:favIn 0.22s ease-out both}
+.fav-filter:nth-child(2){animation-delay:.05s}.fav-filter:nth-child(3){animation-delay:.1s}.fav-filter:nth-child(4){animation-delay:.15s}.fav-filter:nth-child(5){animation-delay:.2s}.fav-filter:nth-child(6){animation-delay:.25s}
+.fav-state{padding:14px 18px 28px}
+.fav-state strong{animation:favIn 0.22s ease-out both}
+.fav-state p,.fav-state .fav-cta{animation:favIn 0.22s ease-out both}
+.fav-cta{border:0;cursor:pointer;font-family:inherit}
+.fav-art{position:relative;width:min(240px,70vw);height:128px;margin:2px 0 10px;--ac:var(--gold,#f4b43e)}
+.fav-art[data-k=error]{--ac:#ff7a6b}
+.fav-art .ring{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:1.5px solid var(--ac);opacity:0;animation:none}
+.fav-art .r2{animation-delay:1.4s}
+.fav-art .c{position:absolute;top:50%;display:grid;place-items:center;border-radius:16px;background:linear-gradient(160deg,var(--s2),var(--s1));border:1.5px solid #ffffff22;box-shadow:var(--e2);transform:translateY(-50%) rotate(var(--r,0deg));animation:none}
+.fav-art .l{left:10px;width:62px;height:86px;--r:-7deg;--cd:.3s}
+.fav-art .r{right:10px;width:62px;height:86px;--r:7deg;--cd:.6s}
+.fav-art .m{left:50%;margin-left:-38px;width:76px;height:104px;border-color:var(--ac);box-shadow:var(--e3),0 0 0 4px rgb(var(--gold-rgb,244 180 62)/0.08),0 14px 34px -12px var(--ac);z-index:2}
+.fav-art .m svg{width:34px;height:34px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav-art[data-k=heart] .m svg{fill:var(--ac);stroke:none;animation:none}
+.fav-art[data-k=lock] .m svg{transform-origin:50% 20%;animation:none}
+.fav-art[data-k=error] .m svg{animation:none}
+.fav-art[data-k=filter] .m svg{animation:none}
+.fav-skel{border:1px solid var(--line);border-radius:18px;background:var(--s2);overflow:hidden;box-shadow:var(--e1)}
+.fav-skel i{display:block;aspect-ratio:2/3;background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+.fav-skel b,.fav-skel s{display:block;height:11px;margin:11px;border-radius:6px;background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+.fav-skel s{width:55%;margin-top:-3px;height:9px}
+@media(prefers-reduced-motion:reduce){.fav-card,.fav-filter,.fav-state strong,.fav-state p,.fav-state .fav-cta,.fav-art .c,.fav-art .ring,.fav-art svg,.fav-skel i,.fav-skel b,.fav-skel s{animation:none!important}}
+
+/* Conta: animações do perfil */
+.me-card[data-ld] #uName,.me-card[data-ld] #uMail{color:transparent!important;border-radius:8px;background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite;user-select:none}
+.me-card[data-ld] #uName{width:170px;max-width:100%;min-height:1.15em}
+.me-card[data-ld] #uMail{width:210px;max-width:100%;min-height:1.2em}
+.me-ava{animation:avapop 0.3s ease-out both}
+@keyframes avapop{from{opacity:0;transform:scale(.94)}}
+@keyframes live{0%,100%{box-shadow:0 0 0 3px #4ade8030}50%{box-shadow:0 0 0 7px #4ade8000}}
+.badge i{animation:none}
+.mlist .mrow{animation:rise 0.24s ease-out both}
+.mlist .mrow:nth-child(2){--k:1}.mlist .mrow:nth-child(3){--k:2}
+.mlist .mrow:first-child .mi svg{animation:none}
+.mlist .mrow:nth-child(2) .mi svg{animation:none}
+.mlist .mrow.danger:active .mi svg{transform:translateX(4px);transition:transform .2s}
+@media(prefers-reduced-motion:reduce){.me-ava,.badge i,.mlist .mrow,.mlist .mrow .mi svg{animation:none!important}}
+
+.fav-toast{position:fixed;left:50%;bottom:112px;z-index:80;max-width:min(92vw,360px);padding:12px 16px;border-radius:14px;border:1px solid #ff6b5a55;background:#2a1816;color:#ffb3a8;font:600 13px/1.4 var(--fb);box-shadow:var(--e3);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s}
+.fav-toast.show{opacity:1;transform:translate(-50%,0)}
+
+.fav-cta{position:relative;overflow:hidden}
+.fav-cta:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff99 50%,transparent 65%);animation:none;pointer-events:none}
+.fav-cta:active{transform:translateY(1px) scale(.97)}
+@media(prefers-reduced-motion:reduce){.fav-cta:after{animation:none!important}}
+.xf-sbar{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:999px;background:var(--s1,#141417);border:1px solid var(--line,#ffffff1f);color:var(--mut,#9a9aa2);cursor:text;transition:border-color .2s}.xf-sbar:focus-within,.xf-sbar:active{border-color:var(--gold,#f4b43e);box-shadow:0 0 0 3px rgb(var(--gold-rgb,244 180 62)/0.13)}.xf-sbar svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.xf-sbar input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text,#fff);font-size:13px;cursor:text}.xf-sbar input::placeholder{color:var(--mut,#9a9aa2)}.xf-sbar input::-webkit-search-cancel-button{display:none}.top .xf-sbar{margin-left:12px}.top .sp{display:none}#adminRow[hidden],#uSeal[hidden],#uSupport[hidden]{display:none!important}
+.nmrow{display:flex;align-items:center;gap:7px;max-width:100%;min-width:0}
+.seal{flex:none;display:inline-grid;place-items:center;width:23px;height:23px;color:var(--gold,#5b9bff);filter:drop-shadow(0 2px 6px rgb(var(--gold-rgb,91 155 255)/.45));animation:sealIn 0.3s ease-out both}
+.seal svg{width:100%;height:100%}
+.me-tags{display:flex;flex-wrap:wrap;gap:8px}
+.badge.sup{border-color:rgb(var(--gold-rgb,91 155 255)/.45);background:rgb(var(--gold-rgb,91 155 255)/.14);color:var(--gold,#5b9bff)}
+.badge.sup .sk{width:15px;height:15px;margin-left:-2px;flex:none}
+@keyframes sealIn{from{opacity:0;transform:scale(.94)}}
+
+/* ===== Favoritos: cartões horizontais (pôster à esquerda, dados no meio, ações à direita) ===== */
+.fav-grid{display:flex;flex-direction:column;gap:10px}
+.fav-card{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 10px;border-radius:18px;background:linear-gradient(135deg,var(--s2),var(--s1));border:1px solid var(--line);box-shadow:var(--e1);overflow:hidden;animation:favIn2 0.22s ease-out both;animation-delay:calc(min(var(--i,0),8)*30ms);transition:border-color .2s, opacity .2s}
+@keyframes favIn2{from{opacity:0;transform:translateY(8px)}}
+@media(hover:hover){.fav-card:hover{transform:none;border-color:rgb(var(--gold-rgb,244 180 62)/.38);box-shadow:var(--e1)}.fav-card:hover .fav-poster img{transform:none}}
+.fav-main{display:flex;align-items:center;gap:14px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.fav-main:active{opacity:.85}
+.fav-poster{position:relative;flex:none;display:block;width:78px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#24242a,#111114);border:1px solid #ffffff14;box-shadow:0 10px 20px -12px #000}
+.fav-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:0;text-align:left}
+.fav-tags{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--mut);font:700 12px/1 var(--fb)}
+.fav-rate{color:var(--gold)}
+.fav-type{position:static;max-width:none;padding:4px 8px;border-radius:6px;background:#ffffff10;border:1px solid #ffffff1c;font:800 10px/1 var(--fb);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:var(--kc,var(--mut))}
+.fav-type.k-movie{--kc:var(--c-movie,#8fd16a)}.fav-type.k-series{--kc:var(--c-series,#6db6e6)}.fav-type.k-anime{--kc:var(--c-anime,#ffe14d)}.fav-type.k-dorama{--kc:var(--c-dorama,#ff8fb1)}.fav-type.k-novela{--kc:var(--c-novela,#c79bff)}
+.fav-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;color:var(--text);font:700 16px/1.25 var(--fb);letter-spacing:-.01em}
+.fav-when{display:block;margin:0;color:var(--mut);font:500 11.5px/1.2 var(--fb);letter-spacing:0;text-transform:none;white-space:normal}
+.fav-acts{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.fav-open{position:static;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#16120a;box-shadow:0 8px 16px -8px rgb(var(--gold-rgb,244 180 62)/.75);text-decoration:none;transition:transform .15s}
+.fav-open:active{transform:scale(.92)}
+.fav-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fav-remove{position:static;opacity:1;transform:none;width:38px;height:38px;border-radius:50%;background:var(--s1);border:1px solid var(--line);color:var(--mut);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.fav-remove:hover{background:#e35d5d;border-color:#e35d5d;color:#fff}
+.fav-card:hover .fav-remove{opacity:1;transform:none}
+:root[data-theme=light] .fav-type{background:#0000000a;border-color:#0000001a;color:var(--kc,#444)}
+:root[data-theme=light] .fav-remove{background:#f3f4f7;border-color:#0000001a;color:#555}
+:root[data-theme=light] .fav-remove:hover{background:#e35d5d;border-color:#e35d5d;color:#fff}
+@media(min-width:720px){.fav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:360px){.fav-poster{width:66px}.fav-main{gap:11px}.fav-name{font-size:15px}}
+/* esqueleto horizontal enquanto carrega */
+.fav-skel{display:grid;grid-template-columns:78px 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:14px;padding:10px;border-radius:18px}
+.fav-skel i{grid-row:1/5;aspect-ratio:2/3;border-radius:12px}
+.fav-skel b{grid-row:2;margin:0 0 9px;width:72%;align-self:end}
+.fav-skel s{grid-row:3;margin:0;width:42%}
+</style>
+<link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/polish.css"><link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/shimmer.css"><style id="xf-restore-anim">
+/* animações decorativas de volta (só transform/opacity; quem pede movimento reduzido continua sem elas) */
+@media (prefers-reduced-motion:no-preference){
+.fav-art .c{animation:artfloat 4.4s ease-in-out infinite}
+.fav-art .l{animation-duration:4.8s}.fav-art .r{animation-duration:5.2s}.fav-art .m{animation-duration:4.2s}
+.fav-art .ring{animation:ping 2.8s ease-out infinite}.fav-art .r2{animation-duration:3.6s}
+.fav-art[data-k=heart] .m svg{animation:favbeat 1.8s ease-in-out infinite}
+.fav-art[data-k=lock] .m svg{animation:sway 2.6s ease-in-out infinite}
+.fav-art[data-k=error] .m svg{animation:shake 2.2s ease-in-out infinite}
+.fav-art[data-k=filter] .m svg{animation:wiggle 2.4s ease-in-out infinite}
+.fav-cta:after{transform:translateX(-130%);animation:sweep 3.8s ease-in-out infinite;will-change:transform}
+}
+@media (prefers-reduced-motion:no-preference){
+.dc{animation:cbob 4.4s ease-in-out infinite}.dc.l{animation-duration:4.8s}.dc.r{animation-duration:5.2s}.dc.c{animation-duration:4.2s}
+.dc.c svg{animation:beat 1.8s ease-in-out infinite}
+.dot2{animation:dpulse 1.4s ease-in-out infinite}.dot2.b{animation-duration:1.6s}.dot2.c2{animation-duration:1.8s}.dot2.d{animation-duration:2s}
+.gbtn{position:relative;overflow:hidden}
+.tile:after,.dc.c:after,.gbtn:after{transform:translateX(-130%);animation:sweep 3.8s ease-in-out infinite;will-change:transform}
+.badge i{animation:live 2s ease-in-out infinite}
+}
+</style>
+<link rel="stylesheet" href="/css/icons-compact.css"></head>
+<body>
+<header class="top">
+  <button class="back gear" type="button" aria-label="Configurações" onclick="location.href='/configuracoes.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <h1 class="ttl">Conta</h1>
+  <span class="sp"></span>
+  <button class="back hist" type="button" aria-label="Histórico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+  <label class="xf-sbar" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Buscar título…" aria-label="Buscar título" readonly inputmode="none"></label>
+</header>
+
+<main>
+<section class="acc" id="acc" data-state="out">
+  <div class="tile out-only" style="--d:0ms" aria-hidden="true">
+    <div class="lock"><span class="lbl">XCREEN</span><span class="row">FLIX<span class="pl"><i></i></span></span></div>
+  </div>
+  <div class="me in-only">
+    <div class="me-card" data-ld style="--d:0ms">
+      <div class="me-ava" id="ava" aria-hidden="true"><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden><b id="avaIni">X</b></div>
+      <div class="me-id">
+        <div class="nmrow"><h2 id="uName">Sua conta</h2><span class="seal" id="uSeal" title="Suporte oficial verificado" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.7 2.9-.2 1 2.7 2.4 1.7-.8 2.8.8 2.8-2.4 1.7-1 2.7-2.9-.2L12 22l-2.4-1.7-2.9.2-1-2.7L3.3 16l.8-2.8-.8-2.8 2.4-1.7 1-2.7 2.9.2L12 2z" fill="currentColor"/><path d="M8.4 12.2l2.5 2.5 4.7-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <p class="mail" id="uMail"></p>
+        <div class="me-tags"><span class="badge"><i></i>Conectado com Google</span><span class="badge sup" id="uSupport" hidden><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.7 2.9-.2 1 2.7 2.4 1.7-.8 2.8.8 2.8-2.4 1.7-1 2.7-2.9-.2L12 22l-2.4-1.7-2.9.2-1-2.7L3.3 16l.8-2.8-.8-2.8 2.4-1.7 1-2.7 2.9.2L12 2z" fill="currentColor"/><path d="M8.4 12.2l2.5 2.5 4.7-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Suporte oficial</span></div>
+      </div>
+    </div>
+    <div class="mlist" style="--d:80ms">
+      <a class="mrow" href="/favoritos.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="mt"><strong>Meus favoritos</strong><small id="meFavSub">Nenhum título salvo</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mrow" href="/notificacoes.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span class="mt"><strong>Notificações</strong><small>Novidades, atualizações e avisos</small></span><span class="tag" data-xf-notif-count hidden>0</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <div class="mrow"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><span class="mt"><strong>Sincronização</strong><small>Favoritos e listas salvos na sua conta</small></span><span class="tag">Ativa</span></div>
+      <a class="mrow" id="adminRow" href="/admin.html" hidden><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="mt"><strong>Painel administrativo</strong><small>Usuários e embeds</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <button id="logoutBtn" class="mrow danger" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="mt"><strong>Sair da conta</strong></span></button>
+    </div>
+  </div>
+
+  <p class="eyebrow2 out-only" style="--d:90ms">Sua conta</p>
+  <h2 class="out-only" style="--d:140ms">Entre com sua conta Google</h2>
+  <p class="lead out-only" style="--d:190ms">Entre na sua conta para guardar seus favoritos, organizar suas listas e acessar o que você já marcou como visto.</p>
+
+  <div class="deck out-only" style="--d:250ms" aria-hidden="true">
+    <div class="dc l"><span class="o"></span></div>
+    <i class="dot2 a"></i><i class="dot2 b"></i><i class="dot2 c2"></i><i class="dot2 d"></i>
+    <div class="dc c"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+    <div class="dc r"><span class="o"></span></div>
+  </div>
+
+  <div class="perks out-only" style="--d:320ms">
+    <p class="cap">Com sua conta</p>
+    <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><div><strong>Seus favoritos com você</strong><small>Acesse os títulos que você favoritou em outros aparelhos.</small></div></div>
+    <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h6"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span><div><strong>Listas sempre organizadas</strong><small>Mantenha Minha Lista e os conteúdos marcados como vistos.</small></div></div>
+  </div>
+
+  <button id="googleBtn" class="btn gbtn out-only" type="button" style="--d:390ms">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+    <span>Continuar com o Google</span>
+  </button>
+  <p class="err" id="authErr" role="alert" hidden></p>
+  <p class="note out-only" style="--d:450ms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Seus dados são usados somente para acessar e sincronizar sua conta.</span></p>
+</section>
+<script>try{document.getElementById("acc").dataset.state=localStorage.getItem("xf-auth")==="in"?"in":"out"}catch(e){}</script>
+</main>
+<section class="fav-library in-only" id="favoriteLibrary" aria-live="polite" hidden>
+  <div class="fav-head">
+    <div class="fav-title"><h3>Meus favoritos</h3></div>
+    <span class="fav-count" id="favCount">0</span>
+  </div>
+  <div class="fav-filters" id="favFilters" hidden>
+    <button type="button" class="fav-filter active" data-filter="all">Todos <b>0</b></button>
+    <button type="button" class="fav-filter" data-filter="filmes">Filmes <b>0</b></button>
+    <button type="button" class="fav-filter" data-filter="series">Séries <b>0</b></button>
+    <button type="button" class="fav-filter" data-filter="animes">Animes <b>0</b></button>
+    <button type="button" class="fav-filter" data-filter="doramas">Doramas <b>0</b></button>
+    <button type="button" class="fav-filter" data-filter="novelas">Novelas <b>0</b></button>
+  </div>
+  <div class="fav-state" id="favState">Carregando seus favoritos…</div>
+  <div class="fav-grid" id="favGrid" hidden></div>
+</section>
+
+<nav class="bottom" aria-label="Navegação principal">
+  <a href="/index.html"><span class="ico"><svg class="ni ni-home" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V19a1.5 1.5 0 0 0 1.5 1.5h3V15h4v5.5h3a1.5 1.5 0 0 0 1.5-1.5V9.6"/></svg></span>Início</a><a href="/jogos/"><span class="ico"><svg class="ni ni-trophy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6"/></svg></span>Jogos</a>
+  
+  <a href="/generos.html"><span class="ico"><svg class="ni ni-tag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg></span>Gêneros</a><a href="/shots.html"><span class="ico"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg></span>Shots</a>
+  <a href="/favoritos.html"><span class="ico"><svg class="ni ni-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>Favoritos</a>
+  
+  <a class="active" href="/conta.html"><span class="ico"><svg class="ni ni-user" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.4a6.5 6.5 0 0 1 11.6 0"/></svg></span>Conta</a>
+</nav>
+
+<script>
+/* ondulação ao tocar (mesma do resto do site) */
+(function(){var SEL='.btn,.back,.bottom a,.fav-cta,.mrow';
+addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest(SEL);if(!t)return;
+var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+s.className='rpl';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+if(getComputedStyle(t).position==='static')t.style.position='relative';
+t.classList.add('rpl-host');t.appendChild(s);setTimeout(function(){s.remove()},700)},{passive:true})})();
+</script>
+<script type="module">
+let A = null;
+const loading = import('/js/auth.js').then(m => { A = m; }).catch(e => { console.warn('Firebase não carregou:', e); });
+const favMod = import('/js/favorites.js'); favMod.catch(() => {});
+const $ = id => document.getElementById(id);
+const acc = $('acc'), gb = $('googleBtn'), lo = $('logoutBtn'), err = $('authErr');
+const meFavSub = $('meFavSub');
+const favLib = $('favoriteLibrary'), favGrid = $('favGrid'), favState = $('favState'), favCount = $('favCount'), favFilters = $('favFilters');
+const showErr = t => { err.textContent = t || ''; err.hidden = !t; };
+let favItems = [], favFilter = 'all', curUid = null;
+const ICONS = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
+  error: '<svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  filter: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><path d="M16.2 16.2 21 21"/></svg>'
+};
+
+let toastT = null;
+function toast(msg) {
+  let t = document.getElementById('favToast');
+  if (!t) { t = document.createElement('div'); t.id = 'favToast'; t.className = 'fav-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3400);
+}
+function removeMsg(e) {
+  const c = e && e.code;
+  if (c === 'xf/login-required') return 'Sua sessão ainda não carregou. Tente de novo em instantes.';
+  if (/permission/i.test(String(c) + String(e && e.message))) return 'Sem permissão para remover. Verifique as regras do Firebase.';
+  if (navigator.onLine === false) return 'Sem internet. Conecte-se e tente de novo.';
+  return 'Não foi possível remover. Tente de novo.';
+}
+function setState(kind, title, text, cta) {
+  favState.hidden = false;
+  favState.innerHTML = '<div class="fav-art" data-k="' + kind + '" aria-hidden="true"><i class="ring"></i><i class="ring r2"></i><span class="c l"></span><span class="c r"></span><span class="c m">' + ICONS[kind] + '</span></div><strong>' + title + '</strong><p>' + text + '</p>' + (cta || '');
+}
+function showSkeleton() {
+  favCount.hidden = true;
+  favState.hidden = true; favFilters.hidden = true; favGrid.hidden = false;
+  favGrid.innerHTML = '<div class="fav-skel"><i></i><b></b><s></s></div>'.repeat(4);
+}
+function showError() {
+  favCount.hidden = true;
+  favGrid.hidden = true; favFilters.hidden = true;
+  setState('error', 'Não foi possível carregar', navigator.onLine === false ? 'Você está sem internet. Conecte-se e tente de novo.' : 'Verifique sua conexão e tente de novo.', '<button class="fav-cta" type="button" data-retry>Tentar novamente</button>');
+}
+favState.addEventListener('click', e => {
+  if (e.target.closest('[data-retry]')) location.reload();
+  if (e.target.closest('[data-all]')) { setFilter('all'); paintFavorites(); }
+});
+
+const TYPE_LABELS = { filmes: 'Filme', series: 'Série', animes: 'Anime', doramas: 'Dorama', novelas: 'Novela' };
+function typeKey(item) {
+  const t = String((item && item.type) || '').toLowerCase();
+  if (/film|movie/.test(t)) return 'filmes';
+  if (/serie|series/.test(t)) return 'series';
+  if (/anime/.test(t)) return 'animes';
+  if (/dorama/.test(t)) return 'doramas';
+  if (/novela/.test(t)) return 'novelas';
+  return 'outros';
+}
+function typeLabel(item) { return TYPE_LABELS[typeKey(item)] || 'Conteúdo'; }
+function detailKind(item) {
+  const k = typeKey(item);
+  if (k !== 'outros') return k;
+  const raw = String((item && item.type) || '').toLowerCase();
+  if (/movie|film/.test(raw)) return 'filmes';
+  if (/serie|series/.test(raw)) return 'series';
+  if (/anime/.test(raw)) return 'animes';
+  if (/dorama/.test(raw)) return 'doramas';
+  if (/novela/.test(raw)) return 'novelas';
+  return 'filmes';
+}
+function metaText(item) {
+  const bits = [];
+  if (item && item.year) bits.push(String(item.year));
+  if (item && item.rating) bits.push('★ ' + Number(item.rating).toFixed(1));
+  if (!bits.length) bits.push(typeLabel(item));
+  return bits.join(' · ');
+}
+function setFilter(key) {
+  favFilter = key || 'all';
+  favFilters.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.filter === favFilter));
+}
+
+function paint(u) {
+  if (favLib) favLib.hidden = !u;
+  if (u) {
+    acc.dataset.state = 'in';
+    document.querySelector('.me-card').removeAttribute('data-ld');
+    curUid = u.uid || curUid;
+    try { localStorage.setItem('xf-profile', JSON.stringify({ uid: u.uid || curUid, name: u.name || '', email: u.email || '', photo: u.photo || '' })); } catch (e) {}
+    const isStaff = String(u.email || '').toLowerCase() === 'masterxworld6@gmail.com';
+    $('adminRow').hidden = !isStaff;
+    $('uSeal').hidden = !isStaff;
+    $('uSupport').hidden = !isStaff;
+    $('uName').textContent = u.name || 'Sua conta';
+    $('uMail').textContent = u.email || '';
+    const img = $('avaImg');
+    $('avaIni').textContent = (u.name || u.email || 'X').trim().charAt(0).toUpperCase();
+    if (u.photo) { img.src = u.photo; img.hidden = false; img.onerror = () => { img.hidden = true; }; } else img.hidden = true;
+    try { localStorage.setItem('xf-auth', 'in'); } catch (e) {}
+  } else {
+    acc.dataset.state = 'out';
+    $('adminRow').hidden = true;
+    $('uSeal').hidden = true;
+    $('uSupport').hidden = true;
+    favItems = []; favFilter = 'all';
+    if (favGrid) favGrid.hidden = true;
+    if (favFilters) favFilters.hidden = true;
+    curUid = null;
+    try { localStorage.removeItem('xf-auth'); localStorage.removeItem('xf-profile'); } catch (e) {}
+  }
+}
+
+function explain(e) {
+  switch (e && e.code) {
+    case 'xf/not-configured': return 'O Firebase ainda não foi configurado neste site (arquivo firebase-config.js).';
+    case 'xf/offline': return 'Não foi possível carregar o login. Verifique a internet e tente de novo.';
+    case 'auth/unauthorized-domain': return 'Este endereço (' + location.hostname + ') não está autorizado no Firebase. Adicione em Authentication › Configurações › Domínios autorizados.';
+    case 'auth/operation-not-allowed': return 'O login com Google está desativado no Firebase. Ative em Authentication › Método de login › Google.';
+    case 'auth/network-request-failed': return 'Sem conexão. Verifique a internet e tente de novo.';
+    case 'auth/too-many-requests': return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
+    case 'auth/account-exists-with-different-credential': return 'Já existe uma conta com esse e-mail usando outro método de login.';
+    case 'xf/native-unavailable': return 'Atualiza o APK para ativar o login Google.';
+    case 'xf/native-token': return 'O Google não devolveu o token. Tenta de novo.';
+    default: return 'Não foi possível entrar' + (e && e.code ? ' (' + e.code + ')' : '') + '. Se continuar, confirma a assinatura SHA-1 no Firebase.';
+  }
+}
+const quiet = e => e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request' || e.code === 'auth/user-cancelled');
+
+gb.addEventListener('click', async () => {
+  showErr('');
+  gb.classList.add('busy');
+  try { await loading; if (!A) throw { code: 'xf/offline' }; await A.loginGoogle(); }
+  catch (e) { console.warn('Login Google:', e && e.code, e); if (!quiet(e)) showErr(explain(e)); }
+  finally { gb.classList.remove('busy'); }
+});
+
+lo.addEventListener('click', async () => {
+  lo.classList.add('busy');
+  try {
+    await loading;
+    if (A) await A.logout();
+    else {
+      try { localStorage.removeItem('xf-auth'); localStorage.removeItem('xf-profile'); } catch (e) {}
+      location.replace('/index.html?app=1&nosplash=1');
+    }
+  } catch (e) {
+    try { localStorage.removeItem('xf-auth'); localStorage.removeItem('xf-profile'); } catch (e2) {}
+    location.replace('/index.html?app=1&nosplash=1');
+  } finally { lo.classList.remove('busy'); }
+});
+
+let stopFavorites = null;
+const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+const TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>';
+const OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+function updateFilterCounts() {
+  const counts = { all: favItems.length, filmes: 0, series: 0, animes: 0, doramas: 0, novelas: 0 };
+  favItems.forEach(item => { const k = typeKey(item); if (Object.prototype.hasOwnProperty.call(counts, k)) counts[k] += 1; });
+  favFilters.querySelectorAll('[data-filter]').forEach(btn => {
+    const n = counts[btn.dataset.filter] || 0;
+    const b = btn.querySelector('b'); if (b) b.textContent = String(n);
+    btn.hidden = btn.dataset.filter !== 'all' && n === 0;
+  });
+}
+
+function paintFavorites() {
+  const list = favFilter === 'all' ? favItems : favItems.filter(item => typeKey(item) === favFilter);
+  favGrid.replaceChildren();
+  favGrid.hidden = true;
+  favState.hidden = false;
+  if (!favItems.length) {
+    favFilters.hidden = true;
+    setState('heart', 'Sua lista está vazia', 'Toque no coração de um filme ou série para guardar aqui. Tudo fica salvo na sua conta.', '<a class="fav-cta" href="/explorar.html">Explorar títulos</a>');
+    return;
+  }
+  favFilters.hidden = false;
+  updateFilterCounts();
+  if (!list.length) {
+    setState('filter', 'Nada em ' + (favFilter === 'all' ? 'favoritos' : (TYPE_LABELS[favFilter] || 'esta categoria') + 's'), 'Você ainda não salvou nenhum título dessa categoria.', '<button class="fav-cta" type="button" data-all>Ver todos os favoritos</button>');
+    return;
+  }
+  favState.hidden = true;
+  favGrid.hidden = false;
+  const ago = ts => { ts = Number(ts || 0); if (!ts) return ''; const d = Math.floor((Date.now() - ts) / 86400000); if (d <= 0) return 'Adicionado hoje'; if (d === 1) return 'Adicionado ontem'; if (d < 30) return 'Adicionado há ' + d + ' dias'; const m = Math.floor(d / 30); return m < 12 ? 'Adicionado há ' + m + (m === 1 ? ' mês' : ' meses') : 'Adicionado há mais de um ano'; };
+  const KC = { filmes: 'movie', series: 'series', animes: 'anime', doramas: 'dorama', novelas: 'novela' };
+  list.forEach((item, idx) => {
+    const card = document.createElement('article'); card.className = 'fav-card'; card.style.setProperty('--i', Math.min(idx, 14));
+    const slug = item.slug || String(item.id || '').replace(/^tmdb_/, '');
+    const href = '/detalhes.html?kind=' + encodeURIComponent(detailKind(item)) + '&slug=' + encodeURIComponent(slug);
+    const main = document.createElement('a'); main.className = 'fav-main'; main.href = href;
+    main.setAttribute('aria-label', 'Ver ' + (item.title || 'título'));
+    const poster = document.createElement('span'); poster.className = 'fav-poster';
+    if (item.poster) {
+      const img = document.createElement('img'); img.src = item.poster; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.onerror = () => { img.remove(); poster.insertAdjacentHTML('afterbegin', '<span class="fav-noimg">' + HEART_SVG + '</span>'); };
+      poster.appendChild(img);
+    } else {
+      const ph = document.createElement('span'); ph.className = 'fav-noimg'; ph.innerHTML = HEART_SVG; poster.appendChild(ph);
+    }
+    const meta = document.createElement('span'); meta.className = 'fav-meta';
+    const tags = document.createElement('span'); tags.className = 'fav-tags';
+    const type = document.createElement('i'); type.className = 'fav-type k-' + (KC[typeKey(item)] || 'other'); type.textContent = typeLabel(item); tags.appendChild(type);
+    if (item.year) { const y = document.createElement('span'); y.textContent = String(item.year); tags.appendChild(y); }
+    if (Number(item.rating) > 0) { const r = document.createElement('span'); r.className = 'fav-rate'; r.textContent = '★ ' + Number(item.rating).toFixed(1); tags.appendChild(r); }
+    const title = document.createElement('strong'); title.className = 'fav-name'; title.textContent = item.title || 'Sem título';
+    meta.append(tags, title);
+    const when = ago(item.addedAt);
+    if (when) { const w = document.createElement('small'); w.className = 'fav-when'; w.textContent = when; meta.appendChild(w); }
+    main.append(poster, meta);
+    const acts = document.createElement('div'); acts.className = 'fav-acts';
+    const open = document.createElement('a'); open.className = 'fav-open'; open.href = href; open.innerHTML = OPEN_SVG;
+    open.setAttribute('aria-label', 'Abrir ' + (item.title || 'título'));
+    const remove = document.createElement('button'); remove.className = 'fav-remove'; remove.type = 'button';
+    remove.setAttribute('aria-label', 'Remover ' + (item.title || 'título') + ' dos favoritos');
+    remove.title = 'Remover dos favoritos'; remove.innerHTML = TRASH_SVG;
+    remove.addEventListener('click', async e => {
+      e.preventDefault(); e.stopPropagation();
+      remove.disabled = true; card.classList.add('leaving');
+      try {
+        const F = await import('/js/favorites.js'); await F.removeFavorite(item);
+        setTimeout(() => { favItems = favItems.filter(x => x.id !== item.id); renderFavorites(favItems); }, 330);
+      } catch (e) { console.error(e); remove.disabled = false; card.classList.remove('leaving'); toast(removeMsg(e)); }
+    });
+    acts.append(open, remove);
+    card.append(main, acts);
+    favGrid.appendChild(card);
+  });
+}
+
+function renderFavorites(items) {
+  favItems = (items || []).slice().sort((a, b) => Number(b.addedAt || 0) - Number(a.addedAt || 0));
+  favCount.textContent = String(favItems.length); favCount.hidden = favItems.length === 0;
+  favCount.classList.remove('pop'); void favCount.offsetWidth; favCount.classList.add('pop');
+  if (curUid) { try { localStorage.setItem('xf-favcache', JSON.stringify({ uid: curUid, items: favItems.map(i => ({ id: i.id, slug: i.slug, title: i.title, poster: i.poster, type: i.type, year: i.year, rating: i.rating, addedAt: Number(i.addedAt) || 0 })) })); } catch (e) {} }
+  meFavSub.textContent = favItems.length === 0 ? 'Nenhum título salvo' : favItems.length === 1 ? '1 título salvo' : favItems.length + ' títulos salvos';
+  favLib.hidden = false;
+  if (favFilter !== 'all' && !favItems.some(item => typeKey(item) === favFilter)) setFilter('all');
+  paintFavorites();
+}
+
+favFilters.addEventListener('click', e => {
+  const btn = e.target.closest('[data-filter]');
+  if (!btn) return;
+  setFilter(btn.dataset.filter);
+  paintFavorites();
+});
+
+try {
+  const cp = JSON.parse(localStorage.getItem('xf-profile') || 'null');
+  if (cp && cp.uid && localStorage.getItem('xf-auth') === 'in') {
+    paint(cp);
+    const fc = JSON.parse(localStorage.getItem('xf-favcache') || 'null');
+    if (fc && fc.uid === cp.uid && Array.isArray(fc.items)) renderFavorites(fc.items); else { favLib.hidden = false; showSkeleton(); }
+  }
+} catch (e) {}
+loading.then(() => {
+  if (A && A.prepareLogin) A.prepareLogin();
+  if (!A) { document.querySelector('.me-card').removeAttribute('data-ld'); showError(); return; }
+  A.onUser(async user => {
+    if (user && curUid && user.uid !== curUid) { favItems = []; favGrid.replaceChildren(); favCount.textContent = '0'; meFavSub.textContent = 'Nenhum título salvo'; }
+    paint(user);
+    if (stopFavorites) { stopFavorites(); stopFavorites=null; }
+    if (!user) { $('favState').textContent='Entra com o Google para veres os favoritos guardados na tua conta.'; $('favCount').textContent='0'; $('favGrid').hidden=true; return; }
+    if (!favItems.length) showSkeleton();
+    try {
+      const F=await favMod;
+      stopFavorites=F.listenFavorites(renderFavorites, e => { console.error('Firebase favorites:',e); showError(); });
+    } catch(e) { console.error(e); showError(); }
+  });
+  A.redirectResult().catch(e => { if (!quiet(e)) showErr(explain(e)); });
+});
+</script>
+</body>
+</html>

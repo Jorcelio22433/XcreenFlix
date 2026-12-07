@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.xcreeenflix",
+      "sha256_cert_fingerprints": [
+        "FB:E5:B0:1F:B6:68:69:FE:25:3A:0F:8C:88:57:6D:E0:DA:CC:19:CA:23:B9:67:BB:28:68:26:DA:93:0C:0A:79"
+      ]
+    }
+  }
+]

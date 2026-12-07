@@ -1,0 +1,408 @@
+{
+  "functions": {
+    "api/list.js": {
+      "maxDuration": 30
+    },
+    "api/search.js": {
+      "maxDuration": 30
+    },
+    "api/episodes.js": {
+      "maxDuration": 30
+    },
+    "api/details.js": {
+      "maxDuration": 30
+    },
+    "api/home.js": {
+      "maxDuration": 30
+    },
+    "api/person.js": {
+      "maxDuration": 30
+    },
+    "api/genres.js": {
+      "maxDuration": 30
+    },
+    "api/sources.js": {
+      "maxDuration": 30
+    },
+    "api/play.js": {
+      "maxDuration": 30
+    },
+    "api/share.js": {
+      "maxDuration": 15
+    },
+    "api/cast.js": {
+      "maxDuration": 30
+    },
+    "api/map.js": {
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "^/detalhes\\.html$",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "app"
+        },
+        {
+          "type": "query",
+          "key": "appv"
+        },
+        {
+          "type": "query",
+          "key": "xf_web"
+        },
+        {
+          "type": "cookie",
+          "key": "xf_app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "headers": {
+        "Location": "https://xcreenflix-livid.vercel.app/"
+      },
+      "status": 307
+    },
+    {
+      "src": "^/detalhes\\.html$",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "app"
+        },
+        {
+          "type": "query",
+          "key": "appv"
+        },
+        {
+          "type": "cookie",
+          "key": "xf_app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "headers": {
+        "Location": "https://xcreenflix-livid.vercel.app/"
+      },
+      "status": 307
+    },
+    {
+      "src": "/img/tmdb/(.*)",
+      "dest": "https://image.tmdb.org/t/p/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "src": "/r-player-page\\.html",
+      "dest": "/api/map"
+    },
+    {
+      "src": "^/shots/?$",
+      "dest": "/shots.html"
+    },
+    {
+      "src": "/tv/(\\d+)/(\\d+)/(\\d+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "dest": "/api/share?page=player&kind=tv&tmdb=$1&season=$2&episode=$3"
+    },
+    {
+      "src": "/tv/(\\d+)/(\\d+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "dest": "/api/share?page=player&kind=tv&tmdb=$1&season=$2"
+    },
+    {
+      "src": "/(movie|tv)/(\\d+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "dest": "/api/share?page=player&kind=$1&tmdb=$2"
+    },
+    {
+      "src": "/(?:movie|tv)/\\d+(?:/\\d+){0,2}/?",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Cross-Origin-Resource-Policy": "cross-origin",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "X-DNS-Prefetch-Control": "off",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors *; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://accounts.google.com https://www.google.com https://apis.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com; manifest-src 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(?:movie|tv)/\\d+(?:/\\d+){0,2}/?",
+      "dest": "/embed.html"
+    },
+    {
+      "src": "/downloads/XcreenFlix\\.apk",
+      "headers": {
+        "Content-Type": "application/vnd.android.package-archive",
+        "Content-Disposition": "attachment; filename=\"XcreenFlix.apk\"",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "/manutencao(?:\\.html)?",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "X-DNS-Prefetch-Control": "off",
+        "X-Download-Options": "noopen",
+        "Cache-Control": "no-store",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://accounts.google.com https://www.google.com https://apis.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com; manifest-src 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/manutencao/?$",
+      "dest": "/manutencao.html"
+    },
+    {
+      "src": "/(?!embed(?:\\.html)?(?:$|[/?])|manutencao(?:\\.html)?(?:$|[/?])|(?:movie|tv)/\\d+(?:/\\d+){0,2}(?:$|[/?])).*",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "X-DNS-Prefetch-Control": "off",
+        "X-Download-Options": "noopen",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://accounts.google.com https://www.google.com https://apis.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com; manifest-src 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "/embed(?:\\.html)?",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "Strict-Transport-Security": "max-age=31536000",
+        "Cross-Origin-Resource-Policy": "cross-origin",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "X-DNS-Prefetch-Control": "off",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors *; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://accounts.google.com https://www.google.com https://apis.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com; manifest-src 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "/detalhes\\.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "dest": "/api/share?page=detalhes"
+    },
+    {
+      "src": "/(|index\\.html|catalogo\\.html|generos\\.html|pesquisa\\.html|episodios\\.html|pessoa\\.html|conta\\.html)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "dest": "/api/share?page=$1"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        },
+        {
+          "type": "query",
+          "key": "app",
+          "value": "^1$"
+        }
+      ],
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv.*"
+        }
+      ],
+      "headers": {
+        "Set-Cookie": "xf_app=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure",
+        "Cache-Control": "private, no-store"
+      },
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/((?!api(?:/|$)|\\.well-known(?:/|$)|sw\\.js$|embed(?:\\.html)?(?:$|[/?])|admin(?:\\.html)?(?:$|[/?])|app-login(?:\\.html)?(?:$|[/?])|manutencao(?:\\.html)?(?:$|[/?])|splash(?:\\.html)?(?:$|[/?])|notificacoes(?:\\.html)?(?:$|[/?])|player(?:/|$)|(?:movie|tv)/|.*\\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|eot|json|webmanifest|txt|xml|map|mp4|webm|m3u8|ts|apk)$).*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv.*"
+        }
+      ],
+      "headers": {
+        "Set-Cookie": "xf_app=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure",
+        "Cache-Control": "private, no-store"
+      },
+      "dest": "/$1"
+    },
+    {
+      "src": "^/((?!api(?:/|$)|\\.well-known(?:/|$)|sw\\.js$|embed(?:\\.html)?(?:$|[/?])|admin(?:\\.html)?(?:$|[/?])|app-login(?:\\.html)?(?:$|[/?])|manutencao(?:\\.html)?(?:$|[/?])|splash(?:\\.html)?(?:$|[/?])|notificacoes(?:\\.html)?(?:$|[/?])|player(?:/|$)|(?:movie|tv)/|.*\\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|eot|json|webmanifest|txt|xml|map|mp4|webm|m3u8|ts|apk)$).*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        },
+        {
+          "type": "cookie",
+          "key": "xf_app"
+        }
+      ],
+      "dest": "/$1"
+    },
+    {
+      "src": "/(?!api(?:/|$)|\\.well-known(?:/|$)|sw\\.js$|embed(?:\\.html)?(?:$|[/?])|admin(?:\\.html)?(?:$|[/?])|app-login(?:\\.html)?(?:$|[/?])|manutencao(?:\\.html)?(?:$|[/?])|splash(?:\\.html)?(?:$|[/?])|notificacoes(?:\\.html)?(?:$|[/?])|player(?:/|$)|(?:movie|tv)/|.*\\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|eot|json|webmanifest|txt|xml|map|mp4|webm|m3u8|ts|apk)$).*",
+      "has": [
+        {
+          "type": "host",
+          "value": "xcreenflix.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "app"
+        },
+        {
+          "type": "query",
+          "key": "appv"
+        },
+        {
+          "type": "cookie",
+          "key": "xf_app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|TelegramBot|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|Pinterest|redditbot|Embedly|vkShare|Viber).*"
+        }
+      ],
+      "headers": {
+        "Location": "https://xcreenflix-livid.vercel.app/"
+      },
+      "status": 307
+    },
+    {
+      "src": "/sw\\.js",
+      "headers": {
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Service-Worker-Allowed": "/",
+        "Content-Type": "application/javascript; charset=utf-8"
+      },
+      "continue": true
+    },
+    {
+      "src": "/manifest\\.webmanifest",
+      "headers": {
+        "Content-Type": "application/manifest+json; charset=utf-8",
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "continue": true
+    },
+    {
+      "src": "/\\.well-known/assetlinks\\.json",
+      "headers": {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}

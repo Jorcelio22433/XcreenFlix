@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>try{var __t=localStorage.getItem("xf-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141417">
+<meta name="robots" content="noindex,nofollow">
+<title>XcreenFlix</title>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://com-projeto-dos-adm-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+<link rel="modulepreload" href="/js/firebase-config.js"><link rel="modulepreload" href="/js/auth.js"><link rel="modulepreload" href="/js/favorites.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/theme.css">
+<style>
+/* ===== XcreenFlix — tela de abertura (processamento) ===== */
+@keyframes spRing{to{transform:rotate(360deg)}}
+@keyframes spPop{0%{opacity:0;transform:scale(.55) translateY(10px)}60%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes spRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes spFloatA{0%,100%{transform:translate(0,0)}50%{transform:translate(8%,6%)}}
+@keyframes spFloatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-9%,-5%)}}
+@keyframes spShine{0%,45%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+@keyframes spCheck{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@keyframes spOut{to{opacity:0;transform:scale(1.025)}}
+@keyframes spLabel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes spBurst{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes spIn{from{opacity:0;transform:scale(1.055)}to{opacity:1;transform:none}}
+@keyframes spBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+html{--fd:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif;--gold:#f4b43e;--gold2:#ffd27a;--mut:#9b9b9b}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg,#141417);color:var(--text,#fff);font-family:var(--fb,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body:before{display:none!important}
+.sp{position:fixed;inset:0;display:flex;animation:spIn .9s cubic-bezier(.2,.9,.25,1) both;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:24px 24px calc(72px + env(safe-area-inset-bottom,0px));background:var(--bg,#141417)}
+.sp.out{animation:spOut .55s ease-in both}
+/* fundo: brilhos suaves na cor do tema */
+.sp .aur{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+.sp .a1{width:70vmax;height:70vmax;left:-28vmax;top:-30vmax;background:rgb(255 255 255/.06);animation:spFloatA 15s ease-in-out infinite}
+.sp .a2{width:60vmax;height:60vmax;right:-26vmax;bottom:-28vmax;background:rgb(var(--gold-rgb,244 180 62)/.055);animation:spFloatB 18s ease-in-out infinite}
+.sp:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgb(0 0 0/.35) 100%)}
+:root[data-theme=light] .sp:after{background:none}
+.sp>*{position:relative;z-index:1}
+/* logo + anel de carregamento */
+.lg{position:relative;display:grid;place-items:center;width:148px;height:148px;animation:spPop 1.1s cubic-bezier(.3,1.3,.5,1) both}
+.lg .halo{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgb(var(--gold-rgb,244 180 62)/.32),transparent 68%);filter:blur(14px);animation:spGlow 3.4s ease-in-out infinite}
+.lg .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 40%,rgb(var(--gold-rgb,244 180 62)/.25) 62%,var(--gold,#f4b43e) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:spRing 1.6s linear infinite}
+.lg .track{position:absolute;inset:0;border-radius:50%;border:4px solid var(--line,#ffffff1a);opacity:.7}
+.lg .burst{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold,#f4b43e);opacity:0}
+.lg img{position:relative;width:104px;height:104px;border-radius:28px;object-fit:cover;box-shadow:0 18px 40px -12px rgb(0 0 0/.7),0 0 0 1px #ffffff14;overflow:hidden;animation:spBreath 3.6s ease-in-out 1.2s infinite}
+.lg .img{position:relative;width:104px;height:104px;border-radius:28px;overflow:hidden}
+.lg .img:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgb(255 255 255/.34) 50%,transparent 65%);transform:translateX(-130%);animation:spShine 4s ease-in-out 1s infinite}
+.sp.ready .lg .ring{animation:none;background:var(--gold,#f4b43e);transition:background .3s}
+.sp.ready .lg .burst{animation:spBurst .8s ease-out}
+.sp.ready .lg .img{animation:spPop .5s cubic-bezier(.3,1.5,.5,1)}
+/* marca */
+.wm{margin:26px 0 0;font:800 32px/1 var(--fd,inherit);letter-spacing:-.025em;background:linear-gradient(100deg,var(--text,#f5f5f7) 24%,#ffffff 48%,var(--text,#f5f5f7) 72%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spRise .8s cubic-bezier(.2,.9,.25,1) .3s both,sh 3.8s linear .3s infinite}
+.wm b{color:var(--gold,#f4b43e);-webkit-text-fill-color:var(--gold,#f4b43e)}
+.tg{margin:9px 0 0;color:var(--mut,#9aa0ad);font:600 13px var(--fb,inherit);letter-spacing:.01em;animation:spRise .6s cubic-bezier(.2,.9,.25,1) .35s both}
+/* progresso */
+.pg{width:min(300px,82vw);margin-top:34px;animation:spRise .6s cubic-bezier(.2,.9,.25,1) .45s both}
+.pg .row{margin-top:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
+.pg .slb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px var(--fb,inherit);color:var(--text,#fff);animation:spLabel .3s ease both}
+.pg .pc{flex:none;color:var(--gold,#f4b43e);font:800 12px var(--fb,inherit);font-variant-numeric:tabular-nums}
+.bar{position:relative;height:5px;border-radius:99px;overflow:hidden;background:var(--s2,#ffffff14);box-shadow:inset 0 1px 2px #0006}
+.bar i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--gold2,#ffd37a),var(--gold,#f4b43e));transform-origin:left;transform:scaleX(0);transition:transform .55s cubic-bezier(.3,.9,.3,1);box-shadow:0 0 14px rgb(var(--gold-rgb,244 180 62)/.7)}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.55) 50%,transparent 70%);animation:spShine 2.4s ease-in-out infinite}
+/* etapas */
+.st{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px}
+.st li{display:flex;align-items:center;gap:10px;color:var(--mut,#9aa0ad);font:600 12.5px var(--fb,inherit);opacity:.5;transition:opacity .35s,color .35s}
+.st li.on,.st li.ok{opacity:1}
+.st li.on{color:var(--text,#fff)}
+.st .ic{position:relative;flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line,#ffffff26);transition:border-color .3s,background .3s}
+.st li.on .ic{border-color:rgb(var(--gold-rgb,244 180 62)/.28);border-top-color:var(--gold,#f4b43e);animation:spSpin .8s linear infinite}
+.st li.ok .ic{border-color:var(--gold,#f4b43e);background:var(--gold,#f4b43e)}
+.st li.bad .ic{border-color:#ff8b95;background:rgb(255 77 94/.2)}
+.st .ic svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.st li.ok .ic svg{opacity:1}
+.st .ic path{fill:none;stroke:#1a1206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22}
+.st li.ok .ic path{animation:spCheck .4s ease-out .05s forwards}
+.st li span{flex:1;min-width:0}
+.st li em{font-style:normal;color:var(--mut,#9aa0ad);font:600 11.5px var(--fb,inherit)}
+.st li.ok em{animation:spLabel .3s ease both}
+/* versões */
+.vr{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;gap:8px;animation:spRise .6s cubic-bezier(.2,.9,.25,1) .6s both}
+.vr span{padding:7px 12px;border-radius:12px;border:1px solid var(--line,#ffffff1a);background:var(--s1,#ffffff0d);box-shadow:var(--e1);color:var(--text,#fff);font:700 12px var(--fb,inherit);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.vr span b{color:var(--mut,#9aa0ad);font-weight:700}
+:root[data-theme=light] .sp .a1{background:rgb(0 0 0/.05)}
+:root[data-theme=light] .sp .a2{background:rgb(var(--gold-rgb,244 180 62)/.07)}
+:root[data-theme=light] .wm{background-image:linear-gradient(100deg,var(--text,#12151c) 24%,#ffffff 48%,var(--text,#12151c) 72%)}
+.vr span.ld{color:transparent;background:var(--sh) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+.sk{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;font:600 11.5px var(--fb,inherit);color:var(--mut,#9aa0ad);opacity:0;pointer-events:none;transition:opacity .4s}
+.sk a{color:var(--gold,#f4b43e);text-decoration:none;font-weight:800;pointer-events:auto}
+.sp.slow .sk{opacity:1}
+@media(max-height:640px){.lg{width:120px;height:120px}.lg img,.lg .img{width:84px;height:84px;border-radius:23px}.wm{margin-top:18px;font-size:27px}.pg{margin-top:22px}.st{margin-top:14px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.sp,.lg,.lg img,.lg .halo,.lg .img:after,.wm,.bar i:after{animation:none}.lg .ring{animation-duration:2.4s}}
+</style>
+<style>
+:root{--bg:#141417;--s1:#1d1d21;--s2:#26262b;--line:#34343a;--text:#f5f5f7;--mut:#9b9b9b;--gold:#f4b43e;--gold2:#ffd27a;--gold-rgb:244 180 62;--sh:linear-gradient(100deg,#1a1a1e 30%,#232328 50%,#1a1a1e 70%);--fd:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif}
+:root[data-theme=light]{--sh:linear-gradient(100deg,#e6e9ef 30%,#f7f9fc 50%,#e6e9ef 70%);--gold-rgb:244 180 62}
+</style>
+<style>
+/* XcreenFlix — tema e elevação (carregar POR ÚLTIMO em todas as páginas).
+   Camadas, de baixo para cima:
+     fundo da página (--bg)  <  superfície (--s1)  <  elevada (--e2)  <  flutuante (--e3)
+   Todas as sombras vêm dos 4 tokens abaixo (--e1 controles, --e2 painéis, --e3 folhas/menus, --ep pôsteres). */
+
+/* ---------- tokens: escuro ---------- */
+:root{
+  --e1:0 1px 0 #ffffff0f inset,0 1px 2px #00000080,0 4px 10px -3px #00000085;
+  --e2:0 1px 0 #ffffff14 inset,0 2px 4px #00000080,0 14px 28px -10px #000000b8;
+  --e3:0 1px 0 #ffffff17 inset,0 6px 12px #00000085,0 28px 52px -16px #000000d1;
+  --ep:0 2px 4px #00000070,0 12px 22px -10px #000000c2;
+}
+
+/* ---------- tokens: claro (camadas bem separadas) ---------- */
+:root[data-theme=light]{
+  --bg:#eceef3;--s1:#ffffff;--s2:#f2f4f8;--line:#e0e4ec;--text:#12151c;--mut:#576075;
+  --dock:#ffffffed;
+  --e1:0 0 0 1px #0f172a0f,0 1px 2px #0f172a14,0 3px 8px -2px #0f172a1c;
+  --e2:0 0 0 1px #0f172a0d,0 2px 4px #0f172a12,0 12px 24px -10px #0f172a3d;
+  --e3:0 0 0 1px #0f172a0d,0 6px 12px #0f172a17,0 26px 48px -16px #0f172a5c;
+  --ep:0 1px 2px #0f172a24,0 12px 22px -10px #0f172a75;
+}
+:root[data-theme=light] body:before{background:radial-gradient(70% 42% at 88% -6%,#ffffff,transparent 70%),radial-gradient(60% 40% at 0 102%,#dfe3ec,transparent 72%)}
+
+/* ---------- controles: botões, campos, chips, seletores (e1) ---------- */
+.search,.xf-sbar,.top .hbtn,.back,.theme-btn,.top10-filter,.controls .chip,.sort,.season-picker,
+.src-opt,.sheet-list li,.fav-filter,.fav-type,
+.pf-tabs,.pf-btn,.pf-q,.pf-step,.pf-f,.pf-zp,.pf-t,.pf-ta{box-shadow:var(--e1)}
+
+/* ---------- painéis e linhas (e2) ---------- */
+.ep-rows,.ep-empty,.sheet-card,.eplist-row,.ep-row,.sk-eprow,
+.dt-episodes,.info-grid,.src-state .hyper{box-shadow:var(--e2)}
+.sheet-card{box-shadow:var(--e3)}
+
+/* ---------- pôsteres e miniaturas ---------- */
+.poster,.top10-item img{box-shadow:var(--ep)}
+.eplist-thumb,.ep-thumb,.ep-still{box-shadow:var(--e1)}
+
+/* ---------- cabeçalho e menu (tema claro) ---------- */
+:root[data-theme=light] .top{box-shadow:0 1px 0 var(--line),0 12px 28px -18px #0f172a59}
+:root[data-theme=light] .bottom,:root[data-theme=light] .bottom-nav{background:var(--dock);border-color:#0f172a14;box-shadow:0 0 0 1px #0f172a0a,0 18px 36px -12px #0f172a5c}
+
+/* ---------- peças do tema claro que ficavam chapadas ---------- */
+:root[data-theme=light] .fav-filter,:root[data-theme=light] .fav-type,:root[data-theme=light] .search,:root[data-theme=light] .xf-sbar{background:var(--s1)}
+:root[data-theme=light] .ep-empty,:root[data-theme=light] .ep-rows,:root[data-theme=light] .season-picker,:root[data-theme=light] .sort{background:var(--s1)}
+:root[data-theme=light] .sk-eprow{background:var(--s1)}
+:root[data-theme=light] .lst-tags span{background:var(--s1);box-shadow:var(--e1)}
+:root[data-theme=light] .srch-x{background:var(--s2)}
+
+/* ---------- proteção contra página mais larga que o celular ----------
+   Se algum elemento passar da largura da tela, o Chrome do celular diminui o zoom da página inteira e corta a lateral.
+   "clip" (diferente de "hidden") corta o excesso sem criar rolagem e sem contar na largura do documento. */
+html{overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+.nav-inner,.top,.lst-top{min-width:0;max-width:100%}
+
+</style>
+</head>
+<body>
+<main class="sp" id="sp">
+  <div class="aur a1"></div><div class="aur a2"></div>
+
+  <div class="lg" aria-hidden="true">
+    <span class="halo"></span><span class="track"></span><span class="ring"></span><span class="burst"></span>
+    <span class="img"><img src="/icons/icon-192.png" alt="" width="104" height="104" decoding="async"></span>
+  </div>
+  <h1 class="wm">Xcreen<b>Flix</b></h1>
+  <p class="tg">Filmes, séries, animes e muito mais</p>
+
+  <div class="pg">
+    <div class="row"><span class="slb" id="lb" aria-live="polite">Iniciando…</span><span class="pc" id="pc">0%</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+    <ul class="st" id="st">
+      <li data-i="0"><span class="ic"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-7"/></svg></span><span>Conexão</span><em></em></li>
+      <li data-i="1"><span class="ic"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-7"/></svg></span><span>Atualizações</span><em></em></li>
+      <li data-i="2"><span class="ic"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-7"/></svg></span><span>Firebase</span><em></em></li>
+      <li data-i="3"><span class="ic"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-7"/></svg></span><span>Catálogo</span><em></em></li>
+      <li data-i="4"><span class="ic"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-7"/></svg></span><span>Telas</span><em></em></li>
+    </ul>
+  </div>
+
+  <div class="sk" id="sk">Está demorando mais que o normal. <a href="#" id="skip">Continuar agora</a></div>
+  <div class="vr" aria-label="Versões"><span id="va"><b>App:</b> —</span><span class="ld" id="vs"><b>Site:</b> —</span></div>
+</main>
+<noscript><meta http-equiv="refresh" content="0;url=/index.html?nosplash=1"></noscript>
+
+<script src="/js/pwa.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var SEEN = 'xf-splash';
+  var IS_APP = false;
+  try {
+    var _sp = new URLSearchParams(location.search);
+    IS_APP = _sp.get('app') === '1' || !!_sp.get('appv') || /;\s*wv\b/i.test(navigator.userAgent || '');
+  } catch (e) {}
+  try { if (window.XFNative) IS_APP = true; } catch (e) {}
+  if (IS_APP) { try { document.cookie = 'xf_app=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure'; } catch (e) {} }
+  var MIN_STEP = 900;   /* cada etapa fica visível um tempo mínimo, para a tela não "piscar" */
+  var MIN_TOTAL = 6000; /* tempo mínimo na splash antes de abrir o site */
+  var HARD_MAX = 30000; /* rede lenta: espera o Firebase, mas nunca prende para sempre */
+
+  /* para onde ir depois: só caminhos internos (nada de //outro-site) */
+  function nextUrl() {
+    var n = '/index.html?nosplash=1';
+    try {
+      var sp = new URLSearchParams(location.search);
+      var q = sp.get('next') || '';
+      if (q && q.charAt(0) === '/' && q.charAt(1) !== '/' && q.indexOf('\\') < 0 && !/^\/splash(\.html)?([?#]|$)/.test(q)) n = q;
+      var extra = new URLSearchParams();
+      var fit = sp.get('fit'); if (fit) extra.set('fit', fit);
+      var v = sp.get('v'); if (v) extra.set('v', v);
+      if (IS_APP) extra.set('app', '1');
+      var qs = extra.toString();
+      if (qs) n += (n.indexOf('?') > -1 ? '&' : '?') + qs;
+    } catch (e) {}
+    return n;
+  }
+  var NEXT = nextUrl();
+  try { sessionStorage.setItem(SEEN, '1'); } catch (e) {}
+
+  /* manutenção/atualização: aparece logo, antes de carregar o site */
+  var MAINT_CACHE = 'xf-maint-status';
+  var MAINT_URL = '/manutencao.html?next=' + encodeURIComponent(NEXT);
+  function maintActive(s) { return !!(s && s.active !== false && s.mode !== 'off'); }
+  function stateOf(j) {
+    if (!j || typeof j !== 'object') return null;
+    if (j.status && typeof j.status === 'object') return j.status;
+    return ('mode' in j || 'active' in j) ? j : null;
+  }
+  function readMaintCache() {
+    try {
+      var c = JSON.parse(localStorage.getItem(MAINT_CACHE) || 'null');
+      return !!(c && c.active === true && c.status && typeof c.status === 'object' && Date.now() - Number(c.ts || 0) < 30000);
+    } catch (e) { return false; }
+  }
+  function writeMaintCache(s) {
+    try { localStorage.setItem(MAINT_CACHE, JSON.stringify({ active: maintActive(s), mode: s.mode || '', ts: Date.now(), status: s })); } catch (e) {}
+  }
+  if (readMaintCache()) { location.replace(MAINT_URL); return; }
+  try {
+    fetch('/api/sources?action=maintenance-status', { cache: 'no-store', credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (j) {
+        var s = stateOf(j);
+        if (!s) return;
+        writeMaintCache(s);
+        if (maintActive(s)) location.replace(MAINT_URL);
+      }).catch(function () {});
+  } catch (e) {}
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function appVersion() {
+    try {
+      var b = window.XFNative;
+      if (b && typeof b.getAppVersion === 'function') {
+        var v = b.getAppVersion();
+        if (v) return String(v);
+      }
+    } catch (e) {}
+    try {
+      var q = new URLSearchParams(location.search).get('appv');
+      if (q) return q;
+    } catch (e) {}
+    return 'Web';
+  }
+  var VA = document.getElementById('va');
+  if (VA) VA.innerHTML = '<b>App:</b> ' + esc(appVersion());
+
+  /* aquece a próxima página enquanto processa */
+  try { var pf = document.createElement('link'); pf.rel = 'prefetch'; pf.href = NEXT; document.head.appendChild(pf); } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sp = $('sp'), lb = $('lb'), pc = $('pc'), bar = $('bar'), fill = $('fill');
+  var items = Array.prototype.slice.call($('st').children);
+  var T0 = Date.now(), finished = false;
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function setP(p) {
+    p = Math.max(0, Math.min(1, p));
+    fill.style.transform = 'scaleX(' + p + ')';
+    pc.textContent = Math.round(p * 100) + '%';
+    bar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+  }
+  function label(t) { lb.textContent = t; lb.style.animation = 'none'; void lb.offsetWidth; lb.style.animation = ''; }
+  function mark(i, state, txt) {
+    var li = items[i]; if (!li) return;
+    li.className = state;
+    if (txt != null) li.querySelector('em').textContent = txt;
+  }
+
+  /* ---------- tarefas reais ---------- */
+  function conn() {
+    if (navigator.onLine === false) return Promise.resolve({ ok: false, txt: 'Sem internet' });
+    return Promise.resolve({ ok: true, txt: 'Online' });
+  }
+  function updates() {
+    var vs = $('vs');
+    var cached = '';
+    try { cached = sessionStorage.getItem('xf-site-ver') || ''; } catch (e) {}
+    if (cached) { vs.className = ''; vs.innerHTML = '<b>Site:</b> ' + esc(cached); }
+    var work = fetch('/sw.js', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (txt) {
+      var m = txt.match(/VERSION\s*=\s*'([^']+)'/);
+      var v = m ? m[1].replace(/^xf-/, '') : '';
+      if (v) {
+        try { sessionStorage.setItem('xf-site-ver', v); } catch (e) {}
+        vs.className = '';
+        vs.innerHTML = '<b>Site:</b> ' + esc(v);
+      }
+      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
+      return { ok: true, txt: v || 'Em dia' };
+    }).catch(function () {
+      if (!cached) { vs.className = ''; vs.innerHTML = '<b>Site:</b> —'; }
+      return { ok: false, txt: 'Sem acesso' };
+    });
+    return Promise.race([work, sleep(700).then(function () { return { ok: true, txt: cached || 'Em dia' }; })]);
+  }
+  /* Firebase de verdade: baixa e inicia agora, para as páginas já abrirem com ele pronto */
+  var FB_DB = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+  var fb = import('/js/auth.js').catch(function () { return null; });
+  function account() {
+    var logged = false;
+    try { logged = localStorage.getItem('xf-auth') === 'in'; } catch (e) {}
+    var fallback = { ok: true, txt: logged ? 'Conectada' : 'Visitante' };
+    var work = fb.then(function (m) {
+      if (!m || !m.configured) return fallback;
+      return m.whenReady().then(function () {
+        return { ok: true, txt: m.currentUser() ? 'Conectada' : 'Visitante' };
+      });
+    }).catch(function () { return fallback; });
+    return Promise.race([work, sleep(20000).then(function () { return fallback; })]);
+  }
+  function catalog() {
+    /* aquece o banco de dados (abre a conexão) e o módulo de favoritos */
+    var warm = fb.then(function (m) {
+      if (!m || !m.configured) return;
+      var favs = import('/js/favorites.js').catch(function () {});
+      var db = import(FB_DB).then(function (d) {
+        return new Promise(function (resolve) {
+          var off = null, t = setTimeout(resolve, 8000);
+          try {
+            off = d.onValue(d.ref(m.database(), '.info/connected'), function (snap) {
+              if (snap.val()) { clearTimeout(t); try { off && off(); } catch (e) {} resolve(); }
+            });
+          } catch (e) { clearTimeout(t); resolve(); }
+        });
+      }).catch(function () {});
+      return Promise.all([favs, db]);
+    }).catch(function () {});
+    return Promise.all([fonts, Promise.race([warm, sleep(20000)])]).then(function () { return { ok: true, txt: 'Pronto' }; });
+  }
+  /* telas principais: guarda no service worker para abrirem na hora */
+  function screens() {
+    if (!IS_APP) return Promise.resolve({ ok: true, txt: 'Web' });
+    var pages = [
+      '/index.html?app=1&nosplash=1',
+      '/explorar.html?app=1',
+      '/generos.html?app=1',
+      '/favoritos.html?app=1',
+      '/downloads.html?app=1',
+      '/notificacoes.html?app=1',
+      '/conta.html?app=1',
+      '/configuracoes.html?app=1',
+      '/episodios.html?app=1',
+      '/pessoa.html?app=1',
+      '/detalhes.html?app=1'
+    ];
+    var load = function () {
+      return Promise.all(pages.map(function (u) {
+        return fetch(u, { cache: 'reload', credentials: 'same-origin' }).catch(function () {});
+      })).then(function () { return { ok: true, txt: pages.length + ' telas' }; });
+    };
+    var start = Promise.resolve();
+    if ('serviceWorker' in navigator) start = navigator.serviceWorker.ready.then(function () {}, function () {});
+    return Promise.race([
+      start.then(load),
+      sleep(12000).then(function () { return { ok: true, txt: 'Parcial' }; })
+    ]);
+  }
+
+  /* fontes do tema escolhido: carrega agora para o site já abrir com a letra certa */
+  var fonts = Promise.resolve();
+
+  /* todas começam juntas; a tela mostra uma por vez */
+  var jobs = [conn(), updates(), account(), catalog(), screens()];
+  var LABELS = ['Verificando a conexão…', 'Buscando atualizações…', 'Conectando ao Firebase…', 'Preparando o catálogo…', 'Preparando as telas…'];
+
+  function go() {
+    if (finished) return; finished = true;
+    sp.classList.add('out');
+    setTimeout(function () { location.replace(NEXT); }, 240);
+  }
+
+  async function run() {
+    for (var i = 0; i < jobs.length; i++) {
+      var t0 = Date.now();
+      mark(i, 'on'); label(LABELS[i]);
+      setP(i / jobs.length + 0.04);
+      var r = await jobs[i];
+      var wait = MIN_STEP - (Date.now() - t0);
+      if (wait > 0) await sleep(wait);
+      mark(i, r.ok ? 'ok' : 'bad', r.txt);
+      setP((i + 1) / jobs.length);
+    }
+    label('Tudo pronto');
+    sp.classList.add('ready');
+    var rest = MIN_TOTAL - (Date.now() - T0);
+    if (rest > 0) await sleep(rest);
+    await sleep(300);
+    go();
+  }
+
+  run().catch(go);
+  setTimeout(function () { if (!finished) sp.classList.add('slow'); }, 7000);
+  setTimeout(go, HARD_MAX);
+  $('skip').addEventListener('click', function (e) { e.preventDefault(); go(); });
+  /* voltar pelo histórico: não deixa a tela de abertura presa */
+  addEventListener('pageshow', function (e) { if (e.persisted) location.replace(NEXT); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Player — XcreenFlix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/player/player.css">
+<link rel="stylesheet" href="/player/skin.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XcreenFlix"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/css/shimmer.css"><style id="xf-err">
+/* tela de erro do embed: card com ícone animado (só transform/opacity) */
+.err{--acr:255 90 95;background:radial-gradient(70% 55% at 50% 42%,rgb(var(--acr)/.16),#000 72%),#000;padding:22px}
+.err[data-k=notfound],.err[data-k=key],.err[data-k=invalid]{--acr:244 180 62}
+.err[data-k=blocked]{--acr:167 139 250}
+.err .ecard{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(360px,100%);padding:26px 22px 22px;border-radius:26px;border:1px solid rgb(var(--acr)/.28);background:linear-gradient(160deg,#1d1d24,#0f0f13);box-shadow:0 26px 60px -20px #000,0 0 0 1px #ffffff0d inset,0 18px 50px -22px rgb(var(--acr)/.55);animation:exIn .38s cubic-bezier(.2,.9,.3,1.15) both}
+.err .eart{position:relative;display:grid;place-items:center;width:104px;height:104px;margin-bottom:6px}
+.err .ering{position:absolute;inset:14px;border-radius:50%;border:1.5px solid rgb(var(--acr)/.7);opacity:0;animation:exPing 2.8s ease-out infinite}
+.err .ering.r2{animation-delay:1.4s}
+.err .eico{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:22px;color:rgb(var(--acr));background:linear-gradient(160deg,rgb(var(--acr)/.22),rgb(var(--acr)/.07));border:1px solid rgb(var(--acr)/.4);animation:exFloat 3.2s ease-in-out infinite}
+.err .eico svg{display:none;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.err[data-k=notfound] .i-notfound,.err[data-k=key] .i-key,.err[data-k=blocked] .i-blocked,.err[data-k=video] .i-video,.err[data-k=error] .i-error,.err[data-k=invalid] .i-error{display:block}
+.err[data-k=notfound] .i-notfound{animation:exSway 2.6s ease-in-out infinite}
+.err[data-k=key] .i-key{animation:exShake 2.4s ease-in-out infinite}
+.err[data-k=blocked] .i-blocked,.err[data-k=video] .i-video{animation:exPulse 2s ease-in-out infinite}
+.err[data-k=error] .i-error,.err[data-k=invalid] .i-error{animation:exSway 2.2s ease-in-out infinite}
+.err .ecard strong{font-size:20px;font-weight:800;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.err .ecard p{margin:0;max-width:300px;font-size:14px;line-height:1.55;color:#b9b9c2;white-space:pre-line}
+.err .eact{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;margin-top:14px}
+.err .ecard button{position:relative;overflow:hidden;padding:13px 20px;border-radius:14px;border:0;font-size:15px;font-weight:800;color:#16120a;background:rgb(var(--acr));box-shadow:0 10px 24px -10px rgb(var(--acr)/.8)}
+.err .ecard button:active{transform:scale(.97)}
+.err .ecard button span{position:relative}
+.err .ecard button::after{content:"";position:absolute;inset:0;transform:translate3d(-130%,0,0);background:linear-gradient(100deg,transparent 30%,#ffffff66 50%,transparent 70%);animation:exShine 3.4s ease-in-out 1s infinite;pointer-events:none}
+.err .ecard .bk{background:none;color:#d8d8de;border:1px solid #ffffff2e;box-shadow:none;font-weight:600}
+.err .ecard .bk::after{display:none}
+@keyframes exIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes exFloat{50%{transform:translateY(-5px)}}
+@keyframes exPing{0%{transform:scale(.7);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@keyframes exSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes exShake{0%,60%,100%{transform:translateX(0)}10%,30%,50%{transform:translateX(-3px)}20%,40%{transform:translateX(3px)}}
+@keyframes exPulse{50%{transform:scale(1.12)}}
+@keyframes exShine{0%,55%{transform:translate3d(-130%,0,0)}100%{transform:translate3d(130%,0,0)}}
+@media (prefers-reduced-motion:reduce){.err .ecard,.err .ering,.err .eico,.err .eico svg,.err .ecard button::after{animation:none!important}.err .ering{display:none}}
+</style>
+</head>
+<body>
+<div id="player" class="player xpl paused loading notready">
+  <video id="v" playsinline webkit-playsinline preload="metadata"></video>
+
+  <div class="ui">
+    <header class="top">
+      <div class="tl">
+        <button class="ib" id="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+        <div class="ttl"><strong id="title">XcreenFlix</strong><span id="ep"></span></div>
+      </div>
+      <div class="tr">
+        <span class="xpl-srv" id="srvTag" hidden></span>
+        <button class="ib" id="lock" aria-label="Bloquear"><svg viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"/></svg></button>
+      </div>
+    </header>
+
+    <div class="side l">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.31 23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"/></svg>
+      <div class="vsw" id="briW" aria-label="Brilho"><div class="vs"><i id="briF"></i></div></div>
+    </div>
+    <div class="side r">
+      <svg viewBox="0 0 24 24" aria-hidden="true" id="volIco"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <div class="vsw" id="volW" aria-label="Volume"><div class="vs"><i id="volF"></i></div></div>
+    </div>
+
+    <div class="mid">
+      <button class="skip" id="rew" aria-label="Voltar 10 segundos"><svg viewBox="0 0 48 48"><path d="M24 8V2L15 10l9 8v-6c7.2 0 13 5.8 13 13s-5.8 13-13 13-13-5.8-13-13h-4c0 9.4 7.6 17 17 17s17-7.6 17-17-7.6-17-17-17z"/><text x="24" y="31" text-anchor="middle" font-size="13" font-weight="700" font-family="Roboto,Arial,sans-serif">10</text></svg></button>
+      <button class="pp" id="pp" aria-label="Reproduzir ou pausar">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <span class="spin"></span>
+      </button>
+      <button class="skip" id="fwd" aria-label="Avançar 10 segundos"><svg viewBox="0 0 48 48"><g transform="translate(48 0) scale(-1 1)"><path d="M24 8V2L15 10l9 8v-6c7.2 0 13 5.8 13 13s-5.8 13-13 13-13-5.8-13-13h-4c0 9.4 7.6 17 17 17s17-7.6 17-17-7.6-17-17-17z"/></g><text x="24" y="31" text-anchor="middle" font-size="13" font-weight="700" font-family="Roboto,Arial,sans-serif">10</text></svg></button>
+    </div>
+
+    <footer class="bot">
+      <div class="seek">
+        <time id="cur">00:00</time>
+        <div class="bar" id="bar" role="slider" aria-label="Progresso"><div class="trk"><b class="buf"></b><b class="fill"></b></div><i class="knob"></i></div>
+        <time id="dur">00:00</time>
+      </div>
+      <div class="acts embed-acts">
+        <button id="spd" class="xpl-act"><svg viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></svg><span id="spdT">1.0×</span></button>
+        <button id="srvBtn" class="xpl-act" hidden><svg viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg><span>Servidores</span></button>
+        <button class="xpl-act" id="rot" aria-label="Girar tela"><svg viewBox="0 0 24 24"><path d="M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z"/></svg></button>
+        <button class="xpl-act" id="zm" aria-label="Zoom do vídeo"><svg viewBox="0 0 24 24"><path d="M19 12h-2v3h-3v2h5v-5zM7 9h3V7H5v5h2V9zm14-6H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 16.01H3V4.99h18v14.02z"/></svg></button>
+        <button class="xpl-act fs" id="fs" aria-label="Tela cheia">
+          <svg class="i-enter" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          <svg class="i-exit" viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <button class="unlock" id="unlock"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>Desbloquear</button>
+  <div class="flash l" id="flL">−10 s</div><div class="flash r" id="flR">+10 s</div>
+  <div class="srv" id="srv" hidden>
+  <div class="srv-card" role="dialog" aria-modal="true" aria-labelledby="srvH">
+    <div class="srv-grab" aria-hidden="true"></div>
+    <header class="srv-head">
+      <span class="srv-poster" aria-hidden="true"></span>
+      <span class="srv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
+      <div class="srv-meta">
+        <small class="srv-kick" id="srvKick">XcreenFlix · Reprodução</small>
+        <h2 id="srvH">Selecione o servidor</h2>
+        <div class="srv-t" id="srvT"></div>
+      </div>
+    </header>
+    <div class="srv-list" id="srvL"></div>
+    <p class="srv-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></svg>Você pode trocar de servidor depois, pelo botão Servidores.</p>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+  <div class="err" id="err" data-k="error" hidden><div class="ecard" role="alert"><div class="eart"><i class="ering"></i><i class="ering r2"></i><div class="eico"><svg class="i-notfound" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M9 9l4 4M13 9l-4 4"/></svg><svg class="i-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l3 3M14 9l2 2"/></svg><svg class="i-blocked" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg><svg class="i-video" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/><path d="M4 4l16 16"/></svg><svg class="i-error" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17.5v.01"/></svg></div></div><strong id="errH">Algo deu errado</strong><p id="errT"></p><div class="eact"><button id="retry"><span>Tentar de novo</span></button><button class="bk" id="errBack">Voltar</button></div></div></div>
+</div>
+
+<script src="/js/download-launcher.js?v=6"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const P=new URLSearchParams(location.search);
+const HASH_RAW=String(location.hash||'').replace(/^#/,'');
+const HASH_Q=HASH_RAW.includes('?')?HASH_RAW.slice(HASH_RAW.indexOf('?')+1):HASH_RAW;
+const H=new URLSearchParams(HASH_Q);
+const PARENT_ORIGIN=(()=>{try{return (location.ancestorOrigins&&location.ancestorOrigins[0])||document.referrer||''}catch(e){return document.referrer||''}})();
+const player=$('#player'),v=$('#v');
+const RATES=[0.5,0.75,1,1.25,1.5,1.75,2];
+const store=(k,val)=>{try{if(val===undefined)return localStorage.getItem(k);if(val===null)localStorage.removeItem(k);else localStorage.setItem(k,val)}catch(e){return null}};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+/* ---------- parâmetros ----------
+   ?src=URL_DO_VIDEO (mp4, webm ou m3u8)  &title=Nome  &ep=EP 1x12
+   (ou &season=1&episode=12, /tv/1396/1/12)  &start=segundos  &poster=URL */
+const EMBED=P.get('token')||H.get('token')||'';
+const SITE_KEY=P.get('key')||P.get('site')||P.get('site_key')||H.get('key')||H.get('site')||H.get('site_key')||'';
+const PATH_MATCH=location.pathname.match(/^\/(movie|tv)\/(\d+)(?:\/(\d+))?(?:\/(\d+))?\/?$/i);
+const HASH_MATCH=HASH_RAW?HASH_RAW.match(/(?:^|\/)(movie|tv)\/(\d+)(?:\/(\d+))?(?:\/(\d+))?/i):null;
+const ROUTE=PATH_MATCH||HASH_MATCH;
+const PATH_TMDB=ROUTE?ROUTE[2]:'';
+const PATH_KIND=ROUTE?(ROUTE[1].toLowerCase()==='movie'?'filmes':'series'):'';
+const PATH_SEASON=ROUTE?ROUTE[3]||'':'';
+const PATH_EPISODE=ROUTE?ROUTE[4]||'':'';
+const SEASON=P.get('season')||P.get('temporada')||PATH_SEASON;
+const EPISODE=P.get('episode')||P.get('episodio')||PATH_EPISODE||(PATH_KIND==='series'&&SEASON?'1':'');
+const SIMPLE_ID=P.get('id')||P.get('slug')||H.get('id')||H.get('slug')||'';
+const QUERY_TMDB=P.get('tmdb')||P.get('tmdb_id')||H.get('tmdb')||H.get('tmdb_id')||'';
+const TMDB_ID=QUERY_TMDB||PATH_TMDB||(!SITE_KEY&&!EMBED&&/^\d+$/.test(SIMPLE_ID)?SIMPLE_ID:'');
+let SRC=P.get('src')||P.get('url')||P.get('video')||'';
+let TITLE=P.get('title')||P.get('titulo')||'XcreenFlix';
+let EP=P.get('ep')||'';
+if(!EP&&SEASON&&EPISODE)EP=`EP ${SEASON}x${EPISODE}`;
+let POS_KEY='xf:pos:'+(P.get('pos')||TITLE+'|'+EP);
+let BRAND=String(P.get('brand')||P.get('client')||'').trim().slice(0,30);
+const syncMeta=()=>{$('#title').textContent=TITLE;$('#ep').textContent=EP;const k=$('#srvKick');if(k)k.textContent=(BRAND||'XcreenFlix')+' · Reprodução';document.title=`${TITLE}${EP?' — '+EP:''} — ${BRAND||'XcreenFlix'}`};
+syncMeta();
+if(P.get('poster'))v.poster=P.get('poster');
+const isHls=(u,fmt)=>/m3u8|hls/i.test(String(fmt||''))||/\.m3u8(\?|#|$)/i.test(String(u||''));
+let FMT=P.get('fmt')||'';
+let SOURCES=[],CUR=-1,YEAR='';
+let IS_HLS=isHls(SRC,FMT);
+try{const u=new URL(SRC,location.origin);if(u.origin!==location.origin||!u.pathname.startsWith('/api/play'))SRC=''}catch(e){SRC=''}
+function applySources(j){
+  /* dublado primeiro; dentro do mesmo grupo mantém a ordem original */
+  SOURCES=j.sources.map((x,i)=>({...x,_i:i})).sort((a,b)=>{
+    const rank=x=>{
+      const p=String(x.server||'').toLowerCase();
+      if(p==='orblue')return x.audio==='dub'?3:x.audio==='sub'?4:9;
+      if(p==='hyper')return x.audio==='dub'?2:x.audio==='sub'?2.5:9;
+      return x.audio==='dub'?0:x.audio==='sub'?1:5;
+    };
+    return rank(a)-rank(b)||a._i-b._i;
+  });
+  /* 1 principal por idioma + Hyper + Orblue dublado (4) e legendado (5) */
+  {const seen=new Set();SOURCES=SOURCES.filter(x=>{
+    const p=String(x.server||'').toLowerCase();
+    const provider=p==='hyper'?'hyper':p==='orblue'?'orblue':'main';
+    const k=provider+':'+(x.audio||'x');
+    if(seen.has(k))return false;
+    seen.add(k);return true;
+  }).slice(0,5)}
+  if(j.brand)BRAND=String(j.brand).slice(0,30);
+  TITLE=j.title||TITLE;
+  EP=j.season&&j.episode?`EP ${j.season}x${j.episode}`:EP;
+  POS_KEY='xf:pos:'+TITLE+'|'+EP;
+  if(j.poster){v.poster=j.poster;player.style.setProperty('--bg','url('+JSON.stringify(String(j.poster))+')')}
+  YEAR=j.year||'';
+  syncMeta();
+  return SOURCES.length>0;
+}
+function syncSrvTag(){
+  const tag=$('#srvTag');if(!tag)return;
+  const x=SOURCES[CUR];
+  if(!x){tag.hidden=true;tag.textContent='';return}
+  const au=x.audio==='dub'?'DUB':x.audio==='sub'?'LEG':'';
+  tag.textContent=['Servidor '+(CUR+1),au].filter(Boolean).join(' · ');
+  tag.hidden=false;
+}
+function embedCacheKey(url){return 'xf:embed:src:v2:'+url}
+function readEmbedCache(url){try{const x=JSON.parse(sessionStorage.getItem(embedCacheKey(url))||'null');if(x&&x.j&&x.exp>Date.now()&&Array.isArray(x.j.sources)&&x.j.sources.length)return x.j}catch(e){}return null}
+function writeEmbedCache(url,j){try{sessionStorage.setItem(embedCacheKey(url),JSON.stringify({exp:Date.now()+3*60*1000,j}))}catch(e){}}
+function embedSourcesUrl(){
+  if(EMBED)return '/api/sources?embed='+encodeURIComponent(EMBED)+'&hyper=1&ext=1';
+  let q=null;
+  if(SITE_KEY&&(SIMPLE_ID||TMDB_ID)){
+    q=new URLSearchParams({site:SITE_KEY,hyper:'1',ext:'1'});
+    if(SIMPLE_ID)q.set('id',SIMPLE_ID);
+    if(TMDB_ID)q.set('tmdb',TMDB_ID);
+  }else if(TMDB_ID){
+    q=new URLSearchParams({tmdb:TMDB_ID,hyper:'1',ext:'1'});
+  }else return '';
+  const kind=P.get('kind')||PATH_KIND;
+  if(kind)q.set('kind',kind);
+  if(P.get('type'))q.set('type',P.get('type'));
+  if(SEASON)q.set('season',SEASON);
+  if(EPISODE)q.set('episode',EPISODE);
+  return '/api/sources?'+q.toString();
+}
+const EMBED_NO_RETRY=/invalid_token|invalid_site|invalid_key|domain_not_allowed|origin_not_allowed|missing_scope|forbidden|expired/i;
+async function fetchEmbedSources(url){
+  const cached=readEmbedCache(url);if(cached)return cached;
+  let lastErr=null;
+  for(let i=0;i<4;i++){
+    if(i)await new Promise(r=>setTimeout(r,400*i));
+    let r=null,j={};
+    try{
+      r=await fetch(url,{headers:{Accept:'application/json','X-XF-Embed-Origin':PARENT_ORIGIN},cache:'no-store',referrerPolicy:'origin'});
+      j=await r.json().catch(()=>({}));
+    }catch(e){lastErr=e;continue}
+    if(r.ok&&Array.isArray(j.sources)&&j.sources.length){writeEmbedCache(url,j);return j}
+    const er=new Error(j.message||'Título não encontrado.');er.code=j.error||'';lastErr=er;
+    if(EMBED_NO_RETRY.test(String(j.error||''))||r.status===401||r.status===403)break;
+  }
+  throw lastErr||new Error('Título não encontrado.');
+}
+let EMBED_RESOLVING=null;
+async function resolveEmbed(force){
+  if(SRC&&!force)return true;
+  const url=embedSourcesUrl();if(!url)return false;
+  if(!force&&EMBED_RESOLVING&&EMBED_RESOLVING.url===url)return EMBED_RESOLVING.promise;
+  const promise=fetchEmbedSources(url).then(j=>{
+    if(!applySources(j))throw new Error('Nenhum servidor disponível para este título.');
+    const err=$('#err');if(err)err.hidden=true;
+    return true;
+  }).finally(()=>{if(EMBED_RESOLVING&&EMBED_RESOLVING.url===url&&EMBED_RESOLVING.promise===promise)EMBED_RESOLVING=null});
+  EMBED_RESOLVING={url,promise};
+  return promise;
+}
+async function resolvePlayUrl(src){
+  return src;
+}
+let renewTimer;
+async function renewEmbed(){
+  if(!(EMBED||SITE_KEY||TMDB_ID)||CUR<0)return;
+  const old=SRC,keepId=SOURCES[CUR]&&SOURCES[CUR].id;
+  try{
+    await resolveEmbed(true);
+    const i=SOURCES.findIndex(x=>x.id===keepId);
+    if(i<0){SRC=old;return}
+    CUR=i;SRC=String(SOURCES[i].play||old);FMT=String(SOURCES[i].format||SOURCES[i].type||FMT||'');
+    syncSrvTag();
+    if(SRC!==old&&!v.paused&&!IS_HLS){const pos=v.currentTime;v.src=SRC;v.load();v.addEventListener('loadedmetadata',()=>{try{v.currentTime=pos}catch(e){};v.play().catch(()=>{})},{once:true})}
+  }catch(e){SRC=old}
+}
+function scheduleRenew(){clearTimeout(renewTimer);renewTimer=setTimeout(async()=>{await renewEmbed();scheduleRenew()},4*60*1000)}
+
+/* ---------- utilidades de UI ---------- */
+const fmt=t=>{if(!isFinite(t)||t<0)t=0;t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(s)}`:`${p(m)}:${p(s)}`};
+let msgT;const msg=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>m.classList.remove('on'),1400)};
+const flash=side=>{const e=$(side<0?'#flL':'#flR');e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
+
+let hideT,dragging=0,locked=false;
+const showUI=()=>{player.classList.remove('hide');schedule()};
+const hideUI=()=>{if(!dragging&&!v.paused)player.classList.add('hide')};
+const schedule=()=>{clearTimeout(hideT);if(!v.paused&&!dragging&&!locked)hideT=setTimeout(hideUI,3500)};
+const toggleUI=()=>player.classList.contains('hide')?showUI():(clearTimeout(hideT),player.classList.add('hide'));
+
+/* ---------- seletor de servidor ---------- */
+const audioTxt=x=>x.audio==='dub'?'Dublado':x.audio==='sub'?'Legendado':(x.audio_label||x.language||'');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function downloadName(x,u){
+  const base=(TITLE+(EP?' - '+EP:'')).trim().replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').slice(0,90)||'XcreenFlix';
+  let ext='';
+  try{const m=/\.([a-z0-9]{2,5})$/i.exec(new URL(u).pathname);if(m)ext='.'+m[1].toLowerCase()}catch(e){}
+  const fmt=String((x&&(x.format||x.type))||'').toLowerCase();
+  if(!ext){if(/hls|m3u8/.test(fmt))ext='.m3u8';else ext='.mp4'}
+  return base+ext;
+}
+async function resolveDirectDownload(u){
+  try{
+    const n=new URL(u,location.origin);
+    if(n.origin===location.origin&&n.pathname==='/api/play'&&n.searchParams.get('token')){
+      /* ?json=1 devolve {url} com o link directo (S3); sem isso a API redirecciona
+         para o vídeo e o 1DM recebia o próprio /api/play?token=... */
+      const q=n.search?n.search+'&json=1':'?json=1';
+      const r=await fetch(n.pathname+q,{headers:{Accept:'application/json'},cache:'no-store',referrerPolicy:'origin'});
+      if(r.ok){
+        const j=await r.json().catch(()=>null);
+        if(j&&/^https?:/i.test(String(j.url||'')))return j.url;
+      }
+    }
+  }catch(e){}
+  return u;
+}
+async function downloadServer(i){
+  const x=SOURCES[i],raw=x&&(x.external||x.url||x.direct||x.download||x.play);
+  if(!raw){msg('Download indisponível para este servidor.');return}
+  let u='';
+  try{const n=new URL(raw,location.origin);if(/^https?:$/.test(n.protocol))u=n.href}catch(e){}
+  if(!u){msg('Download indisponível para este servidor.');return}
+  u=await resolveDirectDownload(u);
+  if(typeof window.open1DM==='function')window.open1DM(u,downloadName(x,u));
+  else msg('Não foi possível abrir o 1DM.');
+}
+function showPicker(){
+  player.classList.add('picking');player.classList.remove('loading');
+  const sv=$('#srv'),pst=v.poster||'';
+  sv.classList.remove('sk');
+  sv.classList.toggle('has-poster',!!pst);sv.style.setProperty('--pst',pst?'url("'+pst.replace(/"/g,'%22')+'")':'none');
+  $('#srvT').innerHTML='<span class="t">'+esc(TITLE)+'</span>'+(EP?'<span class="c">'+esc(EP)+'</span>':'')+(YEAR?'<span class="c">'+esc(YEAR)+'</span>':'');
+  $('#srvL').innerHTML=SOURCES.map((x,i)=>{
+    const au=audioTxt(x),cls=x.audio==='dub'?' dub':x.audio==='sub'?' sub':'';
+    const tags=(au?'<i class="srv-tag'+cls+'">'+esc(au)+'</i>':'')+(x.quality?'<i class="srv-tag">'+esc(String(x.quality))+'</i>':'')+(i===0?'<i class="srv-tag main">Principal</i>':'');
+    return `<div class="srv-row" style="--i:${i}"><button class="srv-it${i===0?' main':''}" data-i="${i}"><span class="srv-n">${i+1}</span><span class="srv-tx"><b>Servidor ${i+1}</b><span class="srv-tags">${tags}</span></span><span class="srv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><button class="srv-dl" data-dl="${i}" aria-label="Baixar Servidor ${i+1} com 1DM" title="Baixar com 1DM"><svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM4 19h16v2H4z"/></svg></button></div>`;
+  }).join('');
+  $('#srv').hidden=false;
+  {const f=$('#srvL .srv-it');if(f)setTimeout(()=>f.focus({preventScroll:true}),80)}
+  $('#srvBtn').hidden=SOURCES.length<2;
+}
+function showPickerSkeleton(){
+  player.classList.add('picking');player.classList.remove('loading');
+  const sv=$('#srv');sv.classList.remove('has-poster');sv.classList.add('sk');
+  $('#srvT').innerHTML='<span class="sk-bar" style="width:46%"></span>';
+  $('#srvL').innerHTML='<div class="srv-it main sk-it" aria-hidden="true"><span class="srv-n sk-bar"></span><span class="srv-tx"><span class="sk-bar" style="width:38%;height:16px"></span><span class="sk-bar" style="width:62%;height:14px"></span></span><span class="srv-go sk-bar"></span></div>';
+  sv.hidden=false;
+}
+function pickServer(i){
+  const x=SOURCES[i];if(!x)return;
+  CUR=i;SRC=String(x.play||'');FMT=String(x.format||x.type||'');
+  syncSrvTag();
+  $('#srv').hidden=true;player.classList.remove('picking');
+  v.pause();v.removeAttribute('src');
+  load();
+}
+$('#srvL').addEventListener('click',e=>{
+  const d=e.target.closest('.srv-dl');
+  if(d){e.preventDefault();e.stopPropagation();downloadServer(Number(d.dataset.dl));return}
+  const b=e.target.closest('.srv-it');if(b)pickServer(Number(b.dataset.i));
+});
+$('#srvBtn').onclick=()=>{v.pause();showPicker()};
+
+/* ---------- carregar vídeo ---------- */
+let hls=null,hlsRetryDone=false;
+const HLS_CFG={maxBufferLength:60,maxMaxBufferLength:120,manifestLoadingTimeOut:30000,levelLoadingTimeOut:30000,fragLoadingTimeOut:60000,fragLoadingMaxRetry:4,levelLoadingMaxRetry:4,manifestLoadingMaxRetry:2};
+const loadScript=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function loadHls(){
+  if(window.Hls)return;
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js')}
+  catch(e){await loadScript('https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js')}
+}
+const ERR_TXT={
+  notfound:['Título não encontrado','Não encontramos esse título no catálogo.\nConfira o ID e tente de novo.'],
+  key:['Chave expirada ou inválida','Gere uma nova chave no painel\ne atualize o link do embed.'],
+  blocked:['Site não autorizado','Este domínio não está liberado\npara usar este embed.'],
+  video:['Não foi possível reproduzir',null],
+  invalid:['Link do embed incompleto',null],
+  error:['Algo deu errado',null]};
+function errKind(t,code){const a=String(code||'')+' '+String(t||'');
+  if(/not_found/.test(code)||/n[ãa]o encontrad/i.test(t))return'notfound';
+  if(/expir|invalid_key|invalid_token|invalid_site/i.test(a))return'key';
+  if(/dom[ií]nio|autoriz|forbidden|origin/i.test(a))return'blocked';
+  return'error'}
+function fail(t,kind,code){
+  $('#srv').hidden=true;$('#srv').classList.remove('sk');player.classList.remove('picking');
+  const k=ERR_TXT[kind]?kind:errKind(t,code),d=ERR_TXT[k];
+  $('#err').dataset.k=k;$('#errH').textContent=d[0];$('#errT').textContent=d[1]||t;
+  $('#errBack').style.display=(EMBED||SITE_KEY)?'none':'';
+  $('#err').hidden=false;player.classList.remove('loading','hide')}
+async function load(){
+  $('#err').hidden=true;player.classList.add('loading','notready');
+  if((EMBED||SITE_KEY||TMDB_ID)&&!SRC){
+    try{await resolveEmbed()}
+    catch(e){
+      if(SOURCES.length&&!SRC){showPicker();return}
+      fail(String(e&&e.message||'Título não encontrado.'),'',e&&e.code);return
+    }
+    if(SOURCES.length&&!SRC){showPicker();return}
+  }
+  if(!SRC){
+    const TXT=SITE_KEY?'Informe o ID do catálogo ou o ID TMDB do título.\nExemplos: ?key=SUA_CHAVE&id=15277 ou ?key=SUA_CHAVE&tmdb=550':'Embed inválido.\nUse ?tmdb=550, ?id=550 (TMDB) ou ?key=SUA_CHAVE&id=15277';
+    /* Carga sem ID: não mostra o erro na hora. Fica no carregando e dá um tempo
+       para o link completo chegar; se a URL mudar, recarrega; senão mostra o erro. */
+    /* Sem ID: não mostra o erro de imediato. Mantém o esqueleto enquanto o
+       app/site que incorpora termina de montar o link (query ou hash); se a
+       URL mudar, recarrega sozinho. Só depois de 15s mostra o erro. */
+    if(!window.__xfGrace){
+      window.__xfGrace=1;showPickerSkeleton();
+      const q0=location.pathname+location.search+location.hash;
+      addEventListener('hashchange',()=>{if(location.pathname+location.search+location.hash!==q0)location.reload()});
+      let tries=50;
+      const iv=setInterval(()=>{
+        if(location.pathname+location.search+location.hash!==q0){clearInterval(iv);location.reload();return}
+        if(--tries<=0){clearInterval(iv);fail(TXT,'invalid')}
+      },300);
+      return;
+    }
+    fail(TXT,'invalid');return
+  }
+  scheduleRenew();
+  if(hls){hls.destroy();hls=null}
+  const src=await resolvePlayUrl(SRC);
+  IS_HLS=isHls(src,FMT);
+  if(IS_HLS&&!v.canPlayType('application/vnd.apple.mpegurl')){
+    try{await loadHls()}catch(e){fail('Não foi possível carregar o suporte a streaming (HLS).','video');return}
+    if(window.Hls&&Hls.isSupported()){
+      hls=new Hls(HLS_CFG);
+      hls.on(Hls.Events.ERROR,(_,d)=>{
+        if(!d||!d.fatal)return;
+        if(!hlsRetryDone){
+          hlsRetryDone=true;
+          renewEmbed().catch(()=>{}).then(()=>setTimeout(load,150));
+          return;
+        }
+        fail('Erro ao carregar o vídeo.\nVerifique o link e tente de novo.','video');
+      });
+      hls.loadSource(src);hls.attachMedia(v);
+      v.play().catch(()=>{});return;
+    }
+  }
+  v.dataset.fallback=src!==SRC?SRC:'';
+  v.src=src;v.load();v.play().catch(()=>{});
+}
+
+/* ---------- eventos do vídeo ---------- */
+let lastSave=0;
+const setProgress=r=>{player.style.setProperty('--p',(clamp(r,0,1)*100)+'%')};
+v.addEventListener('loadedmetadata',()=>{
+  player.classList.remove('notready');$('#dur').textContent=fmt(v.duration);
+  const start=Number(P.get('start'))||Number(store(POS_KEY))||0;
+  if(start>10&&isFinite(v.duration)&&start<v.duration-30)v.currentTime=start;
+});
+v.addEventListener('durationchange',()=>{$('#dur').textContent=fmt(v.duration)});
+v.addEventListener('timeupdate',()=>{
+  if(!dragging){$('#cur').textContent=fmt(v.currentTime);setProgress(v.duration?v.currentTime/v.duration:0)}
+  const now=Date.now();
+  if(now-lastSave>5000&&v.duration>60){lastSave=now;store(POS_KEY,String(Math.floor(v.currentTime)))}
+});
+v.addEventListener('progress',()=>{
+  try{const b=v.buffered;if(b.length&&v.duration){player.style.setProperty('--b',(b.end(b.length-1)/v.duration*100)+'%')}}catch(e){}
+});
+['loadstart','waiting','seeking'].forEach(e=>v.addEventListener(e,()=>player.classList.add('loading')));
+['canplay','playing','seeked'].forEach(e=>v.addEventListener(e,()=>{if(v.readyState>=3)player.classList.remove('loading')}));
+v.addEventListener('play',()=>{player.classList.remove('paused');schedule();wake(true)});
+v.addEventListener('pause',()=>{player.classList.add('paused');player.classList.remove('hide');clearTimeout(hideT);wake(false)});
+v.addEventListener('ended',()=>{store(POS_KEY,null);player.classList.remove('hide')});
+v.addEventListener('error',()=>{
+  const fallback=v.dataset.fallback;
+  if(fallback){v.dataset.fallback='';v.src=fallback;v.load();v.play().catch(()=>{});return}
+  if(SRC&&!hls)fail('Não foi possível reproduzir este vídeo.\nVerifique o link e tente de novo.','video');
+});
+v.addEventListener('canplay',function once(){v.removeEventListener('canplay',once);if(v.paused)v.play().catch(()=>{})});
+$('#retry').onclick=()=>{hlsRetryDone=false;load()};
+$('#errBack').onclick=()=>goBack();
+
+/* ---------- controles ---------- */
+const seek=d=>{
+  const max=isFinite(v.duration)?v.duration:1e9;
+  v.currentTime=clamp(v.currentTime+d,0,max);flash(d);showUI();
+};
+$('#pp').onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause();showUI()};
+$('#rew').onclick=()=>seek(-10);
+$('#fwd').onclick=()=>seek(10);
+const goBack=()=>{
+  try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}
+  try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+  let ref='';try{const u=new URL(document.referrer);if(u.origin===location.origin&&u.pathname!==location.pathname)ref=u.href}catch(e){}
+  if(ref){location.href=ref;return}
+  try{if(window.parent!==window&&window.parent.location.origin===location.origin){window.parent.history.back();return}}catch(e){}
+  const t=setTimeout(()=>{location.href='/'},450);
+  addEventListener('pagehide',()=>clearTimeout(t),{once:true});
+  if(history.length>1)history.back();else{clearTimeout(t);location.href='/'}
+};
+$('#back').onclick=goBack;
+
+/* velocidade */
+let ri=2;
+const rateTxt=r=>`${Number.isInteger(r)?r.toFixed(1):r}×`;
+$('#spd').onclick=()=>{ri=(ri+1)%RATES.length;v.playbackRate=RATES[ri];$('#spdT').textContent=rateTxt(RATES[ri]);msg(rateTxt(RATES[ri]));showUI()};
+
+/* bloquear */
+let unlockT;
+const showUnlock=()=>{const u=$('#unlock');u.classList.add('show');clearTimeout(unlockT);unlockT=setTimeout(()=>u.classList.remove('show'),2500)};
+$('#lock').onclick=()=>{locked=true;player.classList.add('locked');clearTimeout(hideT);msg('Controles bloqueados');showUnlock()};
+$('#unlock').onclick=()=>{locked=false;player.classList.remove('locked');$('#unlock').classList.remove('show');showUI()};
+
+/* tela cheia */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function requestFS(){
+  try{
+    const rq=player.requestFullscreen||player.webkitRequestFullscreen;
+    if(rq){const p=rq.call(player);if(p&&p.catch)p.catch(()=>{});return true}
+    if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();return true}
+  }catch(e){}
+  return false;
+}
+function toggleFS(){
+  try{
+    if(fsEl()){
+      const ex=document.exitFullscreen||document.webkitExitFullscreen;
+      if(ex)ex.call(document);
+      try{screen.orientation.unlock()}catch(e){}
+      return;
+    }
+    if(!requestFS())msg('Tela cheia não é suportada neste aparelho');
+  }catch(e){msg('Tela cheia não é suportada neste aparelho')}
+}
+$('#fs').onclick=toggleFS;
+/* girar tela */
+let cssRot=false,rotT=0;
+function setCssRot(on){
+  cssRot=!!on;
+  player.classList.toggle('xf-rot',cssRot);
+  if(cssRot){player.style.width=innerHeight+'px';player.style.height=innerWidth+'px'}
+  else{player.style.removeProperty('width');player.style.removeProperty('height')}
+}
+function syncCssRot(){
+  if(!cssRot)return;
+  if(innerWidth>innerHeight){setCssRot(false);return}
+  player.style.width=innerHeight+'px';player.style.height=innerWidth+'px';
+}
+addEventListener('resize',syncCssRot);
+addEventListener('orientationchange',()=>setTimeout(syncCssRot,180));
+function rotateScreen(){
+  if(cssRot){setCssRot(false);msg('Tela normal');return}
+  const cur=(screen.orientation&&screen.orientation.type)||(innerWidth>innerHeight?'landscape-primary':'portrait-primary');
+  const toLand=!/landscape/.test(cur);
+  if(!toLand&&innerWidth>innerHeight){
+    try{const p=screen.orientation.lock('portrait');if(p&&p.catch)p.catch(()=>{})}catch(e){}
+    msg('Gire o aparelho para vertical');
+    return;
+  }
+  requestFS();
+  let ok=false;
+  const lock=()=>{
+    if(ok)return;
+    try{
+      if(!screen.orientation||!screen.orientation.lock)return;
+      const p=screen.orientation.lock('landscape');
+      if(p&&p.then)p.then(()=>{ok=true}).catch(()=>{});
+    }catch(e){}
+  };
+  lock();setTimeout(lock,260);
+  clearTimeout(rotT);
+  rotT=setTimeout(()=>{if(!ok&&innerWidth<=innerHeight){setCssRot(true);msg('Modo horizontal')}},700);
+}
+$('#rot').onclick=rotateScreen;
+
+/* zoom do vídeo: Ajustar → Preencher (corta as bordas) → Esticar; botão no topo ou gesto de pinça */
+const ZM=[{f:'contain',t:'Ajustar à tela'},{f:'cover',t:'Zoom: preencher a tela'},{f:'fill',t:'Esticar'}];
+let zi=Math.max(0,Math.min(2,parseInt(store('xf:zoom'))||0));
+const applyZoom=say=>{const z=ZM[zi];v.style.objectFit=z.f;player.classList.toggle('zoomed',zi>0);store('xf:zoom',String(zi));if(say)msg(z.t)};
+$('#zm').onclick=()=>{zi=(zi+1)%ZM.length;applyZoom(1);showUI()};
+applyZoom(0);
+{let pd=0,done=false;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ player.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=dist(e.touches);done=false}},{passive:true});
+ player.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pd||done)return;const r=dist(e.touches)/pd;
+   if(r>1.25&&zi===0){zi=1;done=true;applyZoom(1)}else if(r<.8&&zi>0){zi=0;done=true;applyZoom(1)}},{passive:true});
+ player.addEventListener('touchend',e=>{if(e.touches.length<2)pd=0},{passive:true})}
+['fullscreenchange','webkitfullscreenchange'].forEach(e=>document.addEventListener(e,()=>player.classList.toggle('isfs',!!fsEl())));
+
+/* barra de progresso */
+const bar=$('#bar');
+const barRatio=e=>{const r=bar.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)};
+let seekR=0;
+bar.addEventListener('pointerdown',e=>{dragging=1;bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}seekR=barRatio(e);setProgress(seekR);$('#cur').textContent=fmt(seekR*(v.duration||0));clearTimeout(hideT)});
+bar.addEventListener('pointermove',e=>{if(!dragging)return;seekR=barRatio(e);setProgress(seekR);$('#cur').textContent=fmt(seekR*(v.duration||0))});
+const endSeek=()=>{if(!dragging)return;dragging=0;bar.classList.remove('drag');if(isFinite(v.duration))v.currentTime=seekR*v.duration;schedule()};
+bar.addEventListener('pointerup',endSeek);bar.addEventListener('pointercancel',endSeek);
+
+/* sliders verticais: brilho e volume */
+function vslider(wrap,fill,onChange){
+  const track=wrap.querySelector('.vs');let on=false;
+  const calc=e=>{const r=track.getBoundingClientRect();return clamp(1-(e.clientY-r.top)/r.height,0,1)};
+  const set=x=>{fill.style.setProperty('--v',(x*100)+'%');fill.classList.toggle('z',x<=0.02)};
+  wrap.addEventListener('pointerdown',e=>{on=true;dragging=1;try{wrap.setPointerCapture(e.pointerId)}catch(_){}const x=calc(e);set(x);onChange(x);clearTimeout(hideT)});
+  wrap.addEventListener('pointermove',e=>{if(!on)return;const x=calc(e);set(x);onChange(x)});
+  const up=()=>{if(!on)return;on=false;dragging=0;schedule()};
+  wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+  return set;
+}
+const setBriUI=vslider($('#briW'),$('#briF'),x=>{applyBri(x);store('xf:bri',String(x))});
+function applyBri(x){v.style.filter=`brightness(${(0.25+x*1.5).toFixed(2)})`}
+const VOL_UP='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z';
+const VOL_OFF='M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z';
+const setVolUI=vslider($('#volW'),$('#volF'),x=>{v.muted=false;v.volume=x;store('xf:vol',String(x))});
+let firstPlay=true;
+v.addEventListener('play',()=>{
+  if(!firstPlay)return;firstPlay=false;
+  if(v.muted||v.volume<=0.01){v.muted=false;if(v.volume<=0.01)v.volume=1;store('xf:vol',String(v.volume));setVolUI(v.volume)}
+});
+v.addEventListener('volumechange',()=>{
+  const off=v.muted||v.volume===0;
+  $('#volIco').querySelector('path').setAttribute('d',off?VOL_OFF:VOL_UP);
+  setVolUI(v.muted?0:v.volume);
+});
+{const b=parseFloat(store('xf:bri'));const x=isFinite(b)?clamp(b,0,1):0.5;applyBri(x);setBriUI(x);
+ let vo=parseFloat(store('xf:vol'));if(!isFinite(vo)||vo<=0.01)vo=1;
+ v.muted=false;v.volume=clamp(vo,0,1);store('xf:vol',String(v.volume));setVolUI(v.volume)}
+
+/* toque na tela: mostra/oculta controles; duplo toque nas laterais = ±10s */
+let tapT=0,tapX=0,tapTimer;
+player.addEventListener('click',e=>{
+  if(e.target.closest('button,.vsw,.bar,.err,.srv'))return;
+  if(locked){showUnlock();return}
+  const now=Date.now(),x=e.clientX/innerWidth;
+  if(now-tapT<300&&Math.abs(x-tapX)<.2&&(x<.35||x>.65)){clearTimeout(tapTimer);tapT=0;seek(x<.5?-10:10);return}
+  tapT=now;tapX=x;clearTimeout(tapTimer);tapTimer=setTimeout(toggleUI,230);
+});
+['pointerdown','touchstart'].forEach(e=>player.addEventListener(e,()=>{if(!locked&&!player.classList.contains('hide'))schedule()},{passive:true}));
+
+/* teclado (desktop) */
+document.addEventListener('keydown',e=>{
+  if(locked)return;
+  const k=e.key;
+  if(k===' '||k==='k'){e.preventDefault();v.paused?v.play().catch(()=>{}):v.pause()}
+  else if(k==='ArrowLeft')seek(-10);
+  else if(k==='ArrowRight')seek(10);
+  else if(k==='ArrowUp'){e.preventDefault();v.muted=false;v.volume=clamp(v.volume+.1,0,1)}
+  else if(k==='ArrowDown'){e.preventDefault();v.volume=clamp(v.volume-.1,0,1)}
+  else if(k==='f')toggleFS();
+  else if(k==='m')v.muted=!v.muted;
+  else return;
+  showUI();
+});
+
+/* tela sempre ligada durante a reprodução */
+let wl=null;
+async function wake(on){try{if(on&&'wakeLock'in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!v.paused)wake(true)});
+
+/* controles na tela de bloqueio do celular */
+if('mediaSession' in navigator){
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({title:TITLE,artist:EP||'XcreenFlix'});
+    navigator.mediaSession.setActionHandler('play',()=>v.play());
+    navigator.mediaSession.setActionHandler('pause',()=>v.pause());
+    navigator.mediaSession.setActionHandler('seekbackward',()=>seek(-10));
+    navigator.mediaSession.setActionHandler('seekforward',()=>seek(10));
+  }catch(e){}
+}
+
+window.addEventListener('pagehide',()=>{if(v.duration>60&&v.currentTime<v.duration-30)store(POS_KEY,String(Math.floor(v.currentTime)))});
+
+if(EMBED||SITE_KEY){const b=$('#back');if(b)b.style.display='none'}
+if((EMBED||SITE_KEY||TMDB_ID)&&!SRC)showPickerSkeleton();
+load();
+})();
+</script>
+</body>
+</html>

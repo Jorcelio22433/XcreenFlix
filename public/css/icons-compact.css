@@ -1,0 +1,35 @@
+/* XcreenFlix — ícones menores em todas as telas, MENOS a de detalhes (que não carrega este arquivo).
+   Reduz ~10% cada ícone de interface; ilustrações grandes (cartões da Conta/Favoritos, estados vazios) ficam como estão. */
+
+/* topo */
+html body .theme-btn,html body .burger{width:36px;height:36px}
+html body .theme-btn svg,html body .burger svg{width:18px;height:18px}
+html body .nav .search{height:36px}
+html body .nav .search-ico{font-size:17px}
+html body .back svg,html body .top .back svg{width:18px;height:18px}
+html body .xf-sbar svg{width:18px;height:18px}
+
+/* barra de baixo */
+html body .bottom-nav .nav-icon{font-size:17px}
+html body .bottom-nav .ni{width:19px;height:19px}
+
+/* botões de ação (episódios) */
+html body .ep-act svg,html body .eplist .ep-act svg{width:15px;height:15px}
+
+/* conta / favoritos */
+html body .perk svg,html body .gbtn svg{width:20px;height:20px}
+html body .note svg,html body .mrow svg{width:17px;height:17px}
+html body .fav-open svg,html body .fav-remove svg{width:14px;height:14px}
+html body .fav-empty-ico svg{width:26px;height:26px}
+
+/* explorar */
+html body .ex-search svg{width:19px;height:19px}
+html body .ex-fbtn svg{width:20px;height:20px}
+html body .ex-q svg{width:14px;height:14px}
+html body .ex-vw button svg,html body .xp .pl svg,html body .ex-fab svg,html body .ex-ph .x svg{width:16px;height:16px}
+
+/* configurações */
+html body .pf-badge svg{width:22px;height:22px}
+html body .pf-tile svg{width:18px;height:18px}
+html body .pf-btn svg{width:15px;height:15px}
+html body .pf-t .tl svg{width:14px;height:14px}

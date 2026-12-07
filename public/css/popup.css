@@ -1,0 +1,121 @@
+/* XcreenFlix — tela de aviso (título, descrição e botão "Ver vídeo").
+   Segue o design system do app: dourado (--gold), Bricolage Grotesque / Manrope, vidro translúcido e o brilho do shimmer.
+   Sem unidades de viewport no cartão: o tamanho vem do contêiner, por isso a mesma peça serve para o site e para a pré-visualização do admin. */
+
+@property --xfp-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+html.xfp-open,html.xfp-open body{overflow:hidden}
+
+.xfp{
+  --xfp-a:var(--gold,#f4b43e);--xfp-a2:var(--gold2,#ffd27a);--xfp-b2:#ffd27a;--xfp-on:#17120a;
+  --xfp-card:var(--s1,#1d1d21);--xfp-bg:var(--bg,#141417);--xfp-line:var(--line,#34343a);
+  --xfp-tx:var(--text,#f5f5f7);--xfp-mu:var(--mut,#9b9b9b);
+  --xfp-veil:rgba(6,6,8,.5);--xfp-sk:var(--xf-sk,#1a1a1e);--xfp-sk-hi:var(--xf-sk-hi,#ffffff14);
+  position:fixed;inset:0;z-index:700;display:grid;place-items:center;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+  font-family:var(--fb,'Manrope',system-ui,sans-serif);color:var(--xfp-tx);
+  background:var(--xfp-veil);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+  animation:xfpFade .35s ease both;-webkit-tap-highlight-color:transparent
+}
+:root[data-theme=light] .xfp{--xfp-veil:rgba(236,238,243,.46);--xfp-on:#17120a;--xfp-a2:#b7790a}
+.xfp [hidden]{display:none!important}
+.xfp *{box-sizing:border-box}
+
+/* pré-visualização do admin: mesma peça, presa ao "celular" */
+.xfp.xfp-inline{position:absolute;z-index:2}
+.xfp.xfp-still,.xfp.xfp-still .xfp-card,.xfp.xfp-still .xfp-logo{animation-duration:0s}
+
+/* ---------- cartão (vidro) ---------- */
+.xfp-card{
+  position:relative;width:100%;max-width:372px;padding:30px 24px 22px;border-radius:28px;text-align:center;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--xfp-card) 96%,transparent),color-mix(in srgb,var(--xfp-bg) 94%,transparent));
+  border:1px solid color-mix(in srgb,var(--xfp-line) 80%,transparent);
+  box-shadow:var(--e3,0 6px 12px #00000085,0 28px 52px -16px #000000d1),0 0 0 1px #ffffff08 inset;
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  animation:xfpIn .55s cubic-bezier(.2,.8,.2,1) both
+}
+:root[data-theme=light] .xfp-card{background:linear-gradient(165deg,color-mix(in srgb,#fff 97%,transparent),color-mix(in srgb,#f2f4f8 95%,transparent));box-shadow:var(--e3,0 6px 12px #0f172a17,0 26px 48px -16px #0f172a5c)}
+
+/* borda de luz dourada que gira devagar */
+.xfp-beam{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--xfp-ang),transparent 0 62%,var(--xfp-a) 80%,var(--xfp-a2) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:.85;animation:xfpBeam 7s linear infinite}
+
+/* ---------- fechar ---------- */
+.xfp-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;
+  border:1px solid var(--xfp-line);background:color-mix(in srgb,var(--xfp-card) 70%,transparent);color:var(--xfp-mu);cursor:pointer;
+  transition:color .2s,border-color .2s,transform .15s}
+.xfp-x:hover{color:var(--xfp-tx);border-color:var(--xfp-a)}
+.xfp-x:active{transform:scale(.92)}
+.xfp-x svg{width:15px;height:15px}
+
+/* ---------- imagem do site (com shimmer enquanto carrega) ---------- */
+.xfp-logo{position:relative;width:84px;height:84px;margin:2px auto 16px;border-radius:23px;overflow:hidden;background:var(--xfp-sk);
+  box-shadow:0 14px 34px -12px color-mix(in srgb,var(--xfp-a) 70%,transparent),0 0 0 1px #ffffff10 inset;
+  animation:xfpPop .7s .1s cubic-bezier(.2,.9,.25,1.2) both}
+.xfp-logo img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.xfp-logo.ld img{opacity:1}
+.xfp-logo:after{content:"";position:absolute;inset:0;transform:translate3d(-130%,0,0);pointer-events:none;
+  background:linear-gradient(100deg,transparent 25%,var(--xfp-sk-hi) 50%,transparent 75%);animation:xfpSweep 1.4s ease-in-out infinite;will-change:transform}
+.xfp-logo.ld:after{display:none}
+
+/* ---------- selo da marca ---------- */
+.xfp-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;font:700 10.5px/1 var(--fb,'Manrope',system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--xfp-a2);background:color-mix(in srgb,var(--xfp-a) 12%,transparent);border:1px solid color-mix(in srgb,var(--xfp-a) 32%,transparent)}
+.xfp-tag i{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;animation:xfpPing 1.9s infinite}
+
+/* ---------- título (brilho que passa) e texto ---------- */
+.xfp-title{margin:16px 0 0;font:800 24px/1.18 var(--fd,'Bricolage Grotesque',system-ui,sans-serif);letter-spacing:-.025em;color:var(--xfp-tx);overflow-wrap:anywhere}
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .xfp-title{background:linear-gradient(100deg,var(--xfp-tx) 0 38%,var(--xfp-a) 47%,var(--xfp-tx) 56% 100%);background-size:260% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:xfpTitle 5.5s ease-in-out infinite}
+}
+.xfp-rule{display:block;width:40px;height:3px;margin:14px auto 0;border-radius:3px;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--xfp-a),var(--xfp-b2))}
+.xfp-rule:after{content:"";position:absolute;inset:0;transform:translate3d(-130%,0,0);background:linear-gradient(100deg,transparent 25%,#ffffffb0 50%,transparent 75%);animation:xfpSweep 2.6s 1s ease-in-out infinite}
+.xfp-text{margin:14px auto 0;max-width:320px;max-height:212px;overflow:auto;font-size:14.5px;line-height:1.68;color:var(--xfp-mu);white-space:pre-line;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
+
+/* ---------- botões ---------- */
+.xfp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.xfp-actions.solo{grid-template-columns:1fr}
+.xfp-btn{position:relative;overflow:hidden;display:inline-flex;box-sizing:border-box;width:100%;min-width:0;white-space:nowrap;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 16px;border-radius:15px;
+  border:1px solid var(--xfp-line);background:color-mix(in srgb,var(--xfp-card) 60%,transparent);color:var(--xfp-tx);
+  font:800 13.5px/1 var(--fb,'Manrope',system-ui,sans-serif);letter-spacing:.01em;text-decoration:none;cursor:pointer;
+  transition:transform .15s,border-color .2s,filter .2s}
+.xfp-btn:hover{border-color:var(--xfp-a)}
+.xfp-btn:active{transform:scale(.97)}
+.xfp-btn svg{flex:none;width:17px;height:17px}
+.xfp-btn.xfp-primary{border-color:transparent;color:var(--xfp-on);background:linear-gradient(135deg,var(--xfp-a),var(--xfp-b2));
+  box-shadow:0 12px 26px -12px color-mix(in srgb,var(--xfp-a) 80%,transparent),0 1px 0 #ffffff55 inset}
+.xfp-btn.xfp-primary:hover{filter:brightness(1.06)}
+.xfp-btn.xfp-primary:after{content:"";position:absolute;inset:0;transform:translate3d(-130%,0,0);pointer-events:none;
+  background:linear-gradient(100deg,transparent 25%,#ffffff66 50%,transparent 75%);animation:xfpBtn 3.4s 1s ease-in-out 3 both;will-change:transform}
+.xfp :focus-visible{outline:2px solid var(--xfp-a);outline-offset:2px}
+.xfp-card:focus,.xfp-card:focus-visible{outline:none}
+
+/* ---------- pré-visualização: aviso de "tela desativada" ---------- */
+.xfp-off{position:absolute;inset:auto 18px 22px;z-index:3;padding:11px 14px;border-radius:14px;text-align:center;font:700 12px/1.5 var(--fb,'Manrope',system-ui,sans-serif);
+  color:var(--xfp-mu);background:color-mix(in srgb,var(--xfp-card) 88%,transparent);border:1px dashed var(--xfp-line)}
+
+/* ---------- saída ---------- */
+.xfp.out{animation:xfpFadeOut .22s ease forwards}
+.xfp.out .xfp-card{animation:xfpOut .22s ease forwards}
+
+@keyframes xfpFade{from{opacity:0}to{opacity:1}}
+@keyframes xfpFadeOut{to{opacity:0}}
+@keyframes xfpIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes xfpOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes xfpPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes xfpBeam{to{--xfp-ang:360deg}}
+@keyframes xfpSweep{to{transform:translate3d(130%,0,0)}}
+@keyframes xfpBtn{0%,45%{transform:translate3d(-130%,0,0)}100%{transform:translate3d(130%,0,0)}}
+@keyframes xfpTitle{0%,18%{background-position:100% 0}62%,100%{background-position:0 0}}
+@keyframes xfpPing{70%{box-shadow:0 0 0 7px transparent}0%{box-shadow:0 0 0 0 currentColor}}
+
+@media (prefers-reduced-motion:reduce){
+  .xfp,.xfp-card,.xfp-logo,.xfp.out,.xfp.out .xfp-card{animation:none}
+  .xfp-beam,.xfp-title,.xfp-tag i,.xfp-rule:after,.xfp-logo:after,.xfp-btn.xfp-primary:after{animation:none}
+}
+@media (max-width:360px){.xfp-card{padding:26px 18px 18px}.xfp-title{font-size:22px}.xfp-actions{grid-template-columns:1fr}}

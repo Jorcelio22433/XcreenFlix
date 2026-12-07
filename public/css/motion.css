@@ -1,0 +1,12 @@
+/* XcreenFlix — movimento leve.
+   As animações continuam, mas só com opacidade/transform, curtas (≤ 0,3 s) e sem atraso:
+   nada segura um clique nem faz uma lista demorar para aparecer. */
+*,*::before,*::after{animation-delay:0s!important}
+
+/* celular: sem blur sobre listas em rolagem e sem "hover" grudado depois do toque (o aperto :active continua) */
+@media (hover:none),(pointer:coarse){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .card:hover:not(:active) .poster,.catalog-card:hover:not(:active) .poster,.ep-card:hover:not(:active) .ep-still,.xc:hover:not(:active) .xp,.top10-item:hover:not(:active) img,.fav-card:hover:not(:active){transform:none!important;box-shadow:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .sk-b,.xp,.poster{animation-duration:1.4s!important;animation-iteration-count:infinite!important}}

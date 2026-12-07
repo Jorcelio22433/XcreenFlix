@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Entrar · XcreenFlix</title>
+<style>
+:root{color-scheme:dark;--gold:#f4b43e;--bg:#0b0b0c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg);color:#f5f5f7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.card{width:100%;max-width:360px;padding:34px 24px;border:1px solid #ffffff14;border-radius:24px;background:linear-gradient(180deg,#18181c,#101012);box-shadow:0 24px 70px #0009}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:.01em}
+.logo i{display:block;border-left:15px solid var(--gold);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.logo b{color:var(--gold)}
+h1{margin:22px 0 8px;font-size:23px;letter-spacing:-.01em}
+p{margin:0 auto 22px;color:#a3a3ab;line-height:1.55;font-size:14px;max-width:290px}
+button{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--gold);color:#16120a;font:800 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 26px -8px #f4b43e88}
+button:disabled{opacity:.7}
+.msg{min-height:20px;margin-top:14px;font-size:13px;color:#ff8a8a}
+</style>
+<link rel="stylesheet" href="/css/shimmer.css"><link rel="stylesheet" href="/css/icons-compact.css"></head>
+<body>
+<main class="card">
+  <div class="logo"><i></i><span>XCREEN<b>FLIX</b></span></div>
+  <h1>Entrar no app</h1>
+  <p>Escolhe a tua conta Google. Depois voltas automaticamente para o XcreenFlix.</p>
+  <button id="btn" type="button">Continuar com o Google</button>
+  <a id="back" href="#" style="display:none;margin-top:14px;color:var(--gold);font-weight:800;text-decoration:none">Voltar para o app</a>
+  <div class="msg" id="msg" role="status"></div>
+</main>
+<script type="module">
+import { whenReady, onUser, loginGoogle, loginWithIdToken, currentUser, prepareLogin, redirectResult } from '/js/auth.js';
+
+const btn = document.getElementById('btn');
+const msg = document.getElementById('msg');
+const back = document.getElementById('back');
+const appToken = new URLSearchParams(location.hash.replace(/^#/, '')).get('xf_idtoken');
+let sent = false;
+
+function fail(text) {
+  msg.textContent = text || '';
+  btn.disabled = false;
+  btn.textContent = 'Continuar com o Google';
+}
+
+async function backToApp(user) {
+  if (!user || sent) return;
+  sent = true;
+  btn.disabled = true;
+  btn.textContent = 'A voltar para o app…';
+  try {
+    const token = await user.getIdToken();
+    const url = 'xcreenflix://auth#xf_idtoken=' + encodeURIComponent(token);
+    back.href = url;
+    back.style.display = 'inline-block';
+    location.href = url;
+  } catch (e) {
+    sent = false;
+    fail('Não foi possível concluir. Tenta de novo.');
+  }
+}
+
+btn.addEventListener('click', async () => {
+  msg.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'A abrir o Google…';
+  try {
+    await whenReady();
+    const entered = await loginGoogle();
+    const user = currentUser();
+    if (user) await backToApp(user);
+    else if (entered === null) return;
+    else fail('Não foi possível entrar. Tenta de novo.');
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled') {
+      fail('');
+    } else {
+      fail('Não foi possível entrar. Tenta de novo.');
+    }
+  }
+});
+
+if (appToken) {
+  btn.style.display = 'none';
+  whenReady().then(async () => {
+    try {
+      await loginWithIdToken(appToken);
+      location.replace('/conta.html');
+    } catch (e) {
+      fail('Sessão inválida. Tenta entrar de novo.');
+    }
+  });
+} else {
+  whenReady().then(async () => {
+    try {
+      const redirected = await redirectResult();
+      if (redirected) { await backToApp(currentUser()); return; }
+    } catch (e) {
+      fail('Não foi possível concluir o login. Tenta de novo.');
+    }
+    const user = currentUser();
+    if (user) backToApp(user);
+    onUser(user => { if (user) backToApp(currentUser()); });
+  });
+}
+</script>
+</body>
+</html>

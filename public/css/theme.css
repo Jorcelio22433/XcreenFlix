@@ -1,0 +1,55 @@
+/* XcreenFlix — tema e elevação (carregar POR ÚLTIMO em todas as páginas).
+   Camadas, de baixo para cima:
+     fundo da página (--bg)  <  superfície (--s1)  <  elevada (--e2)  <  flutuante (--e3)
+   Todas as sombras vêm dos 4 tokens abaixo (--e1 controles, --e2 painéis, --e3 folhas/menus, --ep pôsteres). */
+
+/* ---------- tokens: escuro ---------- */
+:root{
+  --e1:0 1px 0 #ffffff0f inset,0 1px 2px #00000080,0 4px 10px -3px #00000085;
+  --e2:0 1px 0 #ffffff14 inset,0 2px 4px #00000080,0 14px 28px -10px #000000b8;
+  --e3:0 1px 0 #ffffff17 inset,0 6px 12px #00000085,0 28px 52px -16px #000000d1;
+  --ep:0 2px 4px #00000070,0 12px 22px -10px #000000c2;
+}
+
+/* ---------- tokens: claro (camadas bem separadas) ---------- */
+:root[data-theme=light]{
+  --bg:#eceef3;--s1:#ffffff;--s2:#f2f4f8;--line:#e0e4ec;--text:#12151c;--mut:#576075;
+  --dock:#ffffffed;
+  --e1:0 0 0 1px #0f172a0f,0 1px 2px #0f172a14,0 3px 8px -2px #0f172a1c;
+  --e2:0 0 0 1px #0f172a0d,0 2px 4px #0f172a12,0 12px 24px -10px #0f172a3d;
+  --e3:0 0 0 1px #0f172a0d,0 6px 12px #0f172a17,0 26px 48px -16px #0f172a5c;
+  --ep:0 1px 2px #0f172a24,0 12px 22px -10px #0f172a75;
+}
+:root[data-theme=light] body:before{background:radial-gradient(70% 42% at 88% -6%,#ffffff,transparent 70%),radial-gradient(60% 40% at 0 102%,#dfe3ec,transparent 72%)}
+
+/* ---------- controles: botões, campos, chips, seletores (e1) ---------- */
+.search,.xf-sbar,.top .hbtn,.back,.theme-btn,.top10-filter,.controls .chip,.sort,.season-picker,
+.src-opt,.sheet-list li,.fav-filter,.fav-type,
+.pf-tabs,.pf-btn,.pf-q,.pf-step,.pf-f,.pf-zp,.pf-t,.pf-ta{box-shadow:var(--e1)}
+
+/* ---------- painéis e linhas (e2) ---------- */
+.ep-rows,.ep-empty,.sheet-card,.eplist-row,.ep-row,.sk-eprow,
+.dt-episodes,.info-grid,.src-state .hyper{box-shadow:var(--e2)}
+.sheet-card{box-shadow:var(--e3)}
+
+/* ---------- pôsteres e miniaturas ---------- */
+.poster,.top10-item img{box-shadow:var(--ep)}
+.eplist-thumb,.ep-thumb,.ep-still{box-shadow:var(--e1)}
+
+/* ---------- cabeçalho e menu (tema claro) ---------- */
+:root[data-theme=light] .top{box-shadow:0 1px 0 var(--line),0 12px 28px -18px #0f172a59}
+:root[data-theme=light] .bottom,:root[data-theme=light] .bottom-nav{background:var(--dock);border-color:#0f172a14;box-shadow:0 0 0 1px #0f172a0a,0 18px 36px -12px #0f172a5c}
+
+/* ---------- peças do tema claro que ficavam chapadas ---------- */
+:root[data-theme=light] .fav-filter,:root[data-theme=light] .fav-type,:root[data-theme=light] .search,:root[data-theme=light] .xf-sbar{background:var(--s1)}
+:root[data-theme=light] .ep-empty,:root[data-theme=light] .ep-rows,:root[data-theme=light] .season-picker,:root[data-theme=light] .sort{background:var(--s1)}
+:root[data-theme=light] .sk-eprow{background:var(--s1)}
+:root[data-theme=light] .lst-tags span{background:var(--s1);box-shadow:var(--e1)}
+:root[data-theme=light] .srch-x{background:var(--s2)}
+
+/* ---------- proteção contra página mais larga que o celular ----------
+   Se algum elemento passar da largura da tela, o Chrome do celular diminui o zoom da página inteira e corta a lateral.
+   "clip" (diferente de "hidden") corta o excesso sem criar rolagem e sem contar na largura do documento. */
+html{overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+.nav-inner,.top,.lst-top{min-width:0;max-width:100%}

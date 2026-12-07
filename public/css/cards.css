@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&display=swap');
+/* XcreenFlix — cards (pôster grande, fonte Sofia Sans, TIPO | ÁUDIO ... ANO). Carregado DEPOIS do CSS de cada página. */
+/* v17: cards maiores, fonte Sofia Sans, título em 1 linha e linha TIPO | DUB/LEG ... ANO */
+:root{--fc:'Sofia Sans','Manrope',system-ui,sans-serif}
+.card-info,.info{font-family:var(--fc)}
+.card-title,.title{font-family:var(--fc);font-weight:600;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;min-height:0;-webkit-line-clamp:unset}
+.card-meta.xf-meta{display:flex;align-items:center;gap:7px;margin-top:3px;font:600 13px/1.2 var(--fc);letter-spacing:.01em;color:var(--mut)}
+.xf-k-movie{color:var(--c-movie,#8fd16a)}.xf-k-series{color:var(--c-series,#6db6e6)}.xf-k-anime{color:var(--c-anime,#ffe14d)}.xf-k-dorama{color:var(--c-dorama,#ff8fb1)}.xf-k-novela{color:var(--c-novela,#c79bff)}
+.xf-sep{width:1px;height:12px;background:#ffffff40;flex:none}
+.xf-a-dub{color:#8aa63a}.xf-a-dual{color:#f08a24}.xf-a-sub{color:#5fc7c7}
+.xf-yr{margin-left:auto;color:var(--c-yr,#d9a92f)}
+.catalog-card{flex-basis:clamp(128px,35vw,180px)!important}.carousel .sk-card{flex-basis:clamp(128px,35vw,180px)!important}
+.carousel{gap:10px}
+@media(min-width:761px){.catalog-card,.carousel .sk-card{flex-basis:200px!important}.carousel{gap:16px}.grid:not(#genres){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:30px 18px!important}}
+@media(max-width:760px){
+.grid:not(#genres){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 9px!important}
+.grid:not(#genres) .card-title,.grid:not(#genres) .title{font-size:13.5px}
+.grid:not(#genres) .xf-meta{flex-wrap:wrap;gap:2px 5px;font-size:11px;margin-top:2px}
+.grid:not(#genres) .xf-sep{height:10px}
+}
+@media(max-width:340px){.grid:not(#genres){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* v17b: Top 10 no mesmo estilo dos cards (pôster grande + título + TIPO | ÁUDIO ... ANO) */
+#top10 .top10-list{gap:10px;scroll-snap-type:x proximity}
+.top10-item{position:relative;display:block!important;flex:0 0 clamp(128px,35vw,180px)!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;min-width:0}
+.top10-item img{display:block;width:100%!important;height:auto!important;aspect-ratio:2/3;object-fit:cover;border-radius:12px!important;border:1px solid #ffffff12}
+.top10-item{--w:clamp(128px,35vw,180px)}
+.top10-num{position:absolute;z-index:2;left:6px!important;right:auto!important;top:calc(var(--w)*1.5 - 62px)!important;min-width:0!important;height:auto;padding:0;display:block;font:800 66px/1 var(--fd)!important;letter-spacing:-.05em;border-radius:0;pointer-events:none}
+.top10-copy{display:block;padding:10px 2px 0}
+.top10-copy strong{display:block;font:600 16px/1.25 var(--fc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:761px){.top10-item{--w:200px;flex-basis:200px!important}.top10-num{font-size:84px!important;top:calc(var(--w)*1.5 - 78px)!important}#top10 .top10-list{gap:16px}}
+
+/* v18: medidas da referência (celular) — SÓ catálogo e pesquisa (body.xf-lista) */
+@media(max-width:760px){
+body.xf-lista{--ph:173px}
+body.xf-lista .grid .poster{height:var(--ph)!important;aspect-ratio:auto!important;width:100%}
+body.xf-lista .grid .poster img{width:100%;height:100%;object-fit:cover}
+body.xf-lista .grid .sk-p2{height:var(--ph)!important;aspect-ratio:auto!important}
+body.xf-lista .grid{margin-inline:-8px;gap:12px 9px!important}
+body.xf-lista .grid .card-title,body.xf-lista .grid .title{font-size:13px}
+body.xf-lista .grid .xf-meta{font-size:11px;flex-wrap:wrap;gap:1px 5px}
+}
+
+/* v19: Gêneros — tile com imagem de fundo, nome embaixo à esquerda, seta à direita e elevação */
+html .genre,html .genre.has-art{--text:#fff;--mut:#d6d9e0;color:#fff;min-height:0;aspect-ratio:3/2;padding:12px 14px 12px 12px;justify-content:flex-end;border:1px solid #ffffff1f;border-radius:16px;box-shadow:0 2px 4px #0009,0 14px 26px -10px #000000e6,inset 0 1px 0 #ffffff12;transition:transform .2s}
+html .genre.has-art{background-image:linear-gradient(to top,#000000e0 0%,#00000066 38%,#00000000 72%),var(--art)!important;background-size:cover;background-position:center}
+html .genre:not(.has-art){background-image:linear-gradient(to top,#000000b3 0%,#00000000 70%),linear-gradient(140deg,var(--c1,#1b2230),#0b0d12 80%)}
+html .genre:hover{transform:translateY(-3px);box-shadow:0 4px 8px #000a,0 22px 40px -12px #000,0 0 0 1px var(--gold)}
+.genre .tag,.genre p,.genre-posters,.genre:after{display:none!important}
+.genre>div{position:relative;z-index:1;padding-right:30px}
+.genre h2{margin:0;font:700 15px/1.2 var(--fc);text-shadow:0 1px 6px #000c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.genre .go{font-size:0;right:14px;bottom:15px;width:10px;height:10px;color:#fff}
+.genre .go:after{content:"";display:block;width:9px;height:9px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg);filter:drop-shadow(0 1px 3px #000a)}
+@media(max-width:760px){#genres{margin-inline:-8px;gap:9px!important}}
+
+/* v20: lista de episódios — título 1 linha, sinopse limitada com seta para abrir/fechar */
+.eplist-body strong{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;-webkit-line-clamp:unset!important}
+.eplist-synopsis{display:none!important;margin:10px 0 0!important;overflow-wrap:anywhere}
+.eplist-row.open .eplist-synopsis{display:block!important;animation:xfOpen 0.18s ease-out both}
+@keyframes xfOpen{from{opacity:0;transform:translateY(-4px)}}
+.eplist-row .ep-actions{align-items:center}
+.eplist-row .ep-toggle{margin-left:auto}
+.eplist-row .ep-toggle svg{transition:transform .25s}
+.eplist-row.open .ep-toggle svg{transform:rotate(180deg)}
+.eplist-row.open .ep-toggle{background:rgb(var(--gold-rgb,244 180 62)/0.12);border-color:var(--gold);color:var(--gold)}
+
+/* v22: dentro do card só o TIPO (canto de cima); embaixo: título e, na linha de baixo, ÁUDIO à esquerda e ANO à direita */
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card){position:relative}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta{position:static!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;margin:4px 0 0!important;font:700 11.5px/1.2 var(--fc)!important;letter-spacing:.03em}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta .xf-sep{display:none}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta .xf-k{position:absolute;top:7px;left:7px;z-index:2;display:inline-flex;align-items:center;justify-content:center;text-indent:.06em;padding:3px 8px;border-radius:6px;font:800 10px/1 var(--fc);letter-spacing:.06em;background:#060a14d9;border:1px solid #ffffff22;pointer-events:none;transition:transform .3s}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta .xf-k:empty{display:none}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta .xf-a{padding:2px 7px;border-radius:999px;font-size:10.5px;line-height:1.2;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2e}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta .xf-a{background:color-mix(in srgb,currentColor 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 38%,transparent)}
+:is(.catalog-card,.card,.xc,.top10-item,.xfs-card) .xf-meta .xf-yr{margin-left:auto;font-weight:600;color:var(--mut,#9aa3b5)}
+.catalog-card:hover .xf-k,.card:hover .xf-k,.xfs-card:hover .xf-k{transform:translateY(-5px)}
+
+/* v23: desempenho — entradas leves (só um fade rápido, sem deslizar/zoom e sem atraso em cascata) */
+@keyframes xfFade{from{opacity:0}to{opacity:1}}
+html .rv-in{opacity:1;animation:xfFade 0.2s ease-out both!important;animation-delay:0ms!important}
+html .xc.in{animation:xfFade 0.2s ease-out both!important;animation-delay:0ms!important}
+html .top10-item.rv-in .top10-num,html .top10-item.rv-in:nth-child(-n+3) .top10-num{animation:none!important}
+/* celular: o "hover" fica grudado depois do toque (sombra grande + subida do pôster) e trava a lista — desligado no toque */
+@media (hover:none),(pointer:coarse){
+html :is(.catalog-card,.card,.xc,.ep-card,.top10-item):hover:not(:active) :is(.poster,.ep-still,.xp,img){transform:none!important;box-shadow:none!important}
+html .catalog-card:hover .xf-k,html .card:hover .xf-k{transform:none!important}
+}
+
+/* pesquisa: título dos cards igual ao do Início (Sofia Sans 600) */
+.xfs-card .xfs-title{font:600 13.5px/1.25 var(--fc,system-ui,sans-serif)}
+.xfs-card .xfs-info{padding-top:8px}

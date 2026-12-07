@@ -1,0 +1,12 @@
+{
+  "name": "xcreenflix",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.3.3",
+    "web-push": "^3.6.7"
+  }
+}

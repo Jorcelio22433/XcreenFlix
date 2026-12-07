@@ -1,0 +1,43 @@
+XcreenFlix — Firebase Authentication, perfil e favoritos
+
+CONFIGURAÇÃO INCLUÍDA
+- Projeto Firebase: com-projeto-dos-adm
+- Realtime Database: https://com-projeto-dos-adm-default-rtdb.firebaseio.com
+- Project ID: com-projeto-dos-adm
+- Project number: 1083541488021
+- Android package shown in supplied google-services config: Com.projeco.dos.adm
+- Login Google através de Firebase Authentication.
+- Ao autenticar, cria/atualiza users/{uid}/profile.
+- Módulo favorites.js disponibiliza addFavorite, removeFavorite, listenFavorites e isFavorite.
+- database.rules.json mantém leitura/escrita negadas por padrão e permite cada utilizador autenticado aceder apenas ao próprio nó. Não publicar regras globais .read/.write = true.
+
+ATIVAÇÃO OBRIGATÓRIA NO FIREBASE CONSOLE
+1. Authentication > Sign-in method > ativar Google.
+2. Authentication > Settings > Authorized domains: adicionar xcreenflix.vercel.app.
+3. Realtime Database > Rules: publicar o conteúdo de database.rules.json.
+4. Confirmar que o Realtime Database está ativo no projeto com-projeto-dos-adm.
+5. Na Vercel, configurar FIREBASE_DB_URL e FIREBASE_WEB_API_KEY com os valores deste projeto.
+
+USO DO MÓDULO DE FAVORITOS (num módulo JavaScript):
+import { addFavorite, removeFavorite, listenFavorites } from '/favorites.js';
+
+const unsubscribe = listenFavorites(items => {
+  console.log('Favoritos da conta:', items);
+});
+await addFavorite({ id: 'tmdb_123', title: 'Título', poster: '/imagem.jpg', type: 'movie' });
+await removeFavorite('tmdb_123');
+// Chamar unsubscribe() quando deixar de observar os favoritos.
+
+IMPORTANTE
+- A tela conta.html e o botão Google existentes foram preservados.
+- O módulo de favoritos fica pronto para ser ligado aos botões/cards do catálogo; não foi possível assumir o formato de dados dos cards sem alterar funcionalidades existentes.
+- Visitantes sem login continuam a navegar. A sincronização na nuvem de favoritos exige autenticação.
+- A configuração Firebase Web é pública por desenho; a proteção real dos dados depende das regras publicadas acima.
+- Não foi possível testar autenticação real nem regras contra o projeto Firebase a partir deste ambiente.
+
+
+RATE LIMIT DISTRIBUÍDO
+- O nó xf_rate tem leitura e escrita fechadas para clientes anónimos e utilizadores autenticados.
+- O backend usa transações condicionais REST com ETag/If-Match.
+- O rate limiter distribuído usa FIREBASE_SERVICE_ACCOUNT_JSON com o JSON completo de uma conta de serviço, armazenado apenas nas Environment Variables da Vercel. O backend assina uma assertion JWT e obtém/renova automaticamente o access token OAuth2. Não usar FIREBASE_ADMIN_TOKEN nem Firebase Database Secret. Nunca colocar credenciais no frontend, em ficheiros públicos ou no ZIP distribuído.
+- Os contadores são separados por bucket, identificador hash e janela temporal. A expiração é lógica por janela e há limpeza oportunista da janela anterior.

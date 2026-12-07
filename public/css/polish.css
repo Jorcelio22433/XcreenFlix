@@ -1,0 +1,74 @@
+/* XcreenFlix — acabamento: botões, emenda de cor entre o topo e o resto, brilho (shimmer) */
+
+/* ===== 1. Emenda de cor: a imagem do topo some para TRANSPARENTE e o fundo da página aparece por baixo ===== */
+html .hero:not(#inicio){border-bottom:0!important}
+html .dt-bg,html #inicio .hero-bg,html #inicio .hero-bg-m{
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 100%)}
+html .dt-bg:after{background:linear-gradient(90deg,#000000a6 0,#000000b8 32%,#00000066 70%,#000000a0 100%)!important}
+html[data-theme=light] .dt-bg:after{background:linear-gradient(90deg,#ffffffb8 0,#ffffffd0 32%,#ffffff70 70%,#ffffffa0 100%)!important}
+
+/* ===== 2. Botões ===== */
+html .btn,html .dt-btn,html .load{
+  min-height:50px;padding:0 24px;border-radius:16px;font-weight:800;font-size:15px;letter-spacing:.01em;
+  isolation:isolate;transition:transform .16s cubic-bezier(.3,1.4,.5,1), background .2s, border-color .2s}
+html .btn:active,html .dt-btn:active,html .load:active{transform:scale(.97)}
+/* principal: cor cheia, sem "degrau" escuro embaixo */
+html .btn-primary,html .dt-btn-white,html .load{
+  background:var(--gold,#f4b43e);color:#16120a;border:0;
+  box-shadow:0 10px 22px -8px rgb(var(--gold-rgb,244 180 62)/.6),inset 0 1px 0 #ffffff55}
+/* brilho passa POR TRÁS do texto (antes cobria e deixava a letra cinza) */
+html .btn-primary:after,html .dt-btn-white:after,html .load:after{
+  z-index:-1;background:linear-gradient(100deg,transparent 35%,#ffffff66 50%,transparent 65%)}
+/* secundário: vidro simples */
+html .btn-ghost,html .dt-btn-dark{
+  background:color-mix(in srgb,var(--text,#fff) 8%,transparent);color:var(--text,#fff);
+  border:1px solid var(--line,#ffffff1f);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html .btn-ghost:hover,html .dt-btn-dark:hover{background:color-mix(in srgb,var(--text,#fff) 14%,transparent)}
+/* espaço entre os botões */
+html .dt-cta{display:flex;flex-direction:column;gap:12px}
+html .dt-cta-row{gap:12px}
+html .dt-btn:disabled{opacity:.7}
+html[data-theme=light] .btn-primary,html[data-theme=light] .dt-btn-white,html[data-theme=light] .load{
+  box-shadow:0 10px 22px -8px rgb(var(--gold-rgb,244 180 62)/.55),0 1px 2px #00000026}
+html[data-theme=light] .btn-primary:after,html[data-theme=light] .dt-btn-white:after,html[data-theme=light] .load:after{
+  background:linear-gradient(100deg,transparent 35%,#ffffffb0 50%,transparent 65%)}
+html[data-theme=light] .btn-ghost,html[data-theme=light] .dt-btn-dark{background:#0000000d;border-color:#00000020}
+
+/* ===== 3. Gêneros ===== */
+/* barra de busca: no cabeçalho em coluna ela encolhia (flex:1 virava altura 0) — agora tem a mesma altura das outras telas */
+html .lst-top.col .srch{flex:none;width:100%;height:52px}
+
+/* fundo dos cards sem imagem: mesma receita dos cards com imagem (sombra embaixo p/ o texto) + cor do gênero + brilho na cor de destaque do tema */
+html:not([data-theme=light]) body .gen-grid .genre:not(.has-art){
+  background-image:
+    linear-gradient(to top,#000000d0 0%,#00000066 36%,#00000000 72%),
+    radial-gradient(110% 90% at 88% 0%,rgb(var(--gold-rgb,244 180 62)/.20),transparent 62%),
+    linear-gradient(145deg,color-mix(in srgb,var(--c1,#2c2438) 78%,#fff 22%),color-mix(in srgb,var(--c1,#2c2438) 88%,#000 12%) 65%,color-mix(in srgb,var(--c1,#2c2438) 55%,#000 45%))!important;
+  border-color:var(--line,#ffffff24)!important}
+@supports (color:hsl(from red h s l)){
+  html:not([data-theme=light]) body .gen-grid .genre:not(.has-art){
+    background-image:
+      linear-gradient(to top,#000000d0 0%,#00000066 36%,#00000000 72%),
+      radial-gradient(110% 90% at 88% 0%,rgb(var(--gold-rgb,244 180 62)/.20),transparent 62%),
+      linear-gradient(145deg,hsl(from var(--c1,#2c2438) h s 30%),hsl(from var(--c1,#2c2438) h s 21%) 62%,hsl(from var(--c1,#2c2438) h s 12%))!important}
+}
+html:not([data-theme=light]) body .gen-grid .genre:not(.has-art):after{opacity:.34;filter:grayscale(1) brightness(1.9)}
+
+/* ===== 4. Episódios: sem caixa/linha em volta da lista (a divisão que aparecia) ===== */
+html .dt-episodes{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding-left:0;padding-right:0}
+html .ep-rows{border:0!important;background:none!important;box-shadow:none!important}
+html .hero:not(#inicio),html .dt-head{border:0!important}
+
+/* ===== 5. Segurar o dedo: sem menu de link/imagem e sem seleção (celular) ===== */
+html.xf-lock,html.xf-lock body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.xf-lock a,html.xf-lock img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+html.xf-lock input,html.xf-lock textarea,html.xf-lock [contenteditable]{-webkit-user-select:text;user-select:text}
+
+/* ===== 6. Listas e filtros: tudo na cor do tema (antes: chips/botões cinza-neutro e degradê com laranja fixo) ===== */
+html:not([data-theme=light]) body.xf-lst{--lst-btn:var(--s1,#1d1d21);--lst-glass:color-mix(in srgb,var(--s1,#101012) 94%,transparent)}
+html .lst-chip.active,html .lst-done,html .lst-pbtn.next{
+  background:linear-gradient(180deg,var(--gold2,#ffcf6b),var(--gold,#f4b43e) 58%,var(--gold-d,var(--gold,#e8a22b)));
+  border-color:var(--gold2,#ffd27a)}
+html .lst-badge{background:var(--gold,#f4b43e)}
+html:not([data-theme=light]) .lst-panel{background:color-mix(in srgb,var(--s2,#1d1d21) 94%,var(--gold,#f4b43e) 6%)}
